@@ -1,16 +1,34 @@
 package chap03;
 
+@SuppressWarnings("all")
 public class ErstesBeispiel {
 
+    private final double PI = 3.14159;
+
+
     public static void main(String[] args) {
-        int ersteZahl;                           // Deklaration
-        int zweiteZahl;
-        int ergebnis;
+        int ersteZahl = 0;                           // Deklaration
+        int zweiteZahl = 0;
+        final int ergebnis;
 
-        ersteZahl = 8754;                        // Initialisierung
-        zweiteZahl = 398;
+        float f = (float) 3.14;
 
-        ergebnis = ersteZahl - zweiteZahl;       // Verwendung
+        long l = 5;
+
+        int i = (int) l;
+
+
+        boolean niceWeather = true;
+
+        if ( ersteZahl > 5 || zweiteZahl == 7) {
+
+        }
+
+
+        ersteZahl--; // Initialisierung
+        zweiteZahl = 398444444;
+
+        ergebnis = ersteZahl + zweiteZahl * 54444;       // Verwendung
         System.out.println(" 8754 - 398  = " + ergebnis);
     }
 }
