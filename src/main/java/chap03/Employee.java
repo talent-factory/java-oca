@@ -16,7 +16,6 @@ public class Employee {
     private int salary;
 
     public Employee() {
-
     }
 
     public Employee(String lastName, String firstName, int salary) {

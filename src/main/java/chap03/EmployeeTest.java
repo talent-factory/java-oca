@@ -12,7 +12,7 @@ public class EmployeeTest {
         peter.setLastName("Müller");
 
         System.out.println("Peter's lastname: " + peter.getLastName());
-        
+
         // Daten ausgeben
         System.out.println(billy);
         System.out.println(stevie);

@@ -6,6 +6,7 @@ import chap03.Employee;
 public class MitarbeiterVerwaltung {
 
     public static void main(String[] args) {
+
         Employee[] personalliste = new Employee[4];
 
         personalliste[0] = new Employee("Marx", "Groucho", 8000);
