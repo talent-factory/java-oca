@@ -21,6 +21,15 @@
         </developer>
     </developers>
 
+    <properties>
+        
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>13</maven.compiler.source>
+        <maven.compiler.target>13</maven.compiler.target>
+
+    </properties>
+
+
     <dependencies>
 
         <!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
@@ -38,7 +47,7 @@
             <version>1.18.10</version>
             <scope>provided</scope>
         </dependency>
-        
+
     </dependencies>
-    
+
 </project>
