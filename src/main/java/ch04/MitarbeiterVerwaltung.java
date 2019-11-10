@@ -1,6 +1,6 @@
-package chap04;
+package ch04;
 
-import chap03.Employee;
+import ch03.Employee;
 
 @SuppressWarnings("ForLoopReplaceableByForEach")
 public class MitarbeiterVerwaltung {

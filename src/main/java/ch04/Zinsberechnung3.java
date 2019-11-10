@@ -1,4 +1,4 @@
-package chap04;
+package ch04;
 
 @SuppressWarnings("WeakerAccess")
 public class Zinsberechnung3 {

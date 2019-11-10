@@ -1,4 +1,4 @@
-package chap04;
+package ch04;
 
 @SuppressWarnings("MismatchedReadAndWriteOfArray")
 public class ExceptionTest {

@@ -1,4 +1,4 @@
-package chap03;
+package ch03;
 
 public class Person {
 

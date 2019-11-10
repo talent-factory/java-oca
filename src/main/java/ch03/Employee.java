@@ -1,4 +1,4 @@
-package chap03;
+package ch03;
 
 import lombok.Getter;
 import lombok.Setter;

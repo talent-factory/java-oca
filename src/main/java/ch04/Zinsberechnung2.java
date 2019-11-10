@@ -1,4 +1,4 @@
-package chap04;
+package ch04;
 
 @SuppressWarnings("WeakerAccess")
 public class Zinsberechnung2 {
@@ -11,9 +11,9 @@ public class Zinsberechnung2 {
         // Berechnung des Endkapitals
         endkapital = startkapital *
                 Math.pow((1 + zinssatz / 100), laufzeit);
-
+        
         return endkapital;
-    }
+    }   
 
     public static void main(String[] args) {
         double endkapital;

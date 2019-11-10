@@ -1,4 +1,4 @@
-package chap02;
+package ch02;
 
 /**
  * Dies ist die Dokumentation meiner Klasse...

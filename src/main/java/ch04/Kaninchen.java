@@ -1,4 +1,4 @@
-package chap04;
+package ch04;
 
 public class Kaninchen {
 
