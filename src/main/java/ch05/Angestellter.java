@@ -2,7 +2,7 @@ package ch05;
 
 public class Angestellter extends Mitarbeiter {
 
-    private final int MAX_HIERARCHIE = 5;
+    private final int MAX_HIERARCHY = 5;
     private int hierarchiestufe;
 
     // Konstruktor
@@ -16,7 +16,7 @@ public class Angestellter extends Mitarbeiter {
 
     void befoerdern() {
         // falls noch möglich, befördern
-        if (hierarchiestufe < MAX_HIERARCHIE)
+        if (hierarchiestufe < MAX_HIERARCHY)
             hierarchiestufe++;
     }
 }
