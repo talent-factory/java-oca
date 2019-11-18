@@ -1,26 +1,27 @@
 package ch05;
 
+@SuppressWarnings("WeakerAccess")
 public class Mitarbeiter {
 
-    String m_name;
-    String m_vorname;
-    int m_gehalt;
+    int salary;
+    private String lastName;
+    private String firstName;
 
-    Mitarbeiter(String name, String vorname, int gehalt) {
-        m_name = name;
-        m_vorname = vorname;
-        m_gehalt = gehalt;
+    Mitarbeiter(String lastname, String firstName, int salary) {
+        this.lastName = lastname;
+        this.firstName = firstName;
+        this.salary = salary;
     }
 
-    void datenAusgeben() {
+    public void printDate() {
         System.out.println("\n");
-        System.out.println(" Name    : " + m_name);
-        System.out.println(" Vorname : " + m_vorname);
-        System.out.println(" Gehalt  : " + m_gehalt + " Euro");
+        System.out.println(" Name    : " + lastName);
+        System.out.println(" Vorname : " + firstName);
+        System.out.println(" Gehalt  : " + salary + " Euro");
     }
 
-    void gehaltErhoehen(int erhoehung) {
-        m_gehalt += erhoehung;
+    public void increaseSalary(int increase) {
+        salary += increase;
     }
 
 }

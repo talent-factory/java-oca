@@ -11,19 +11,25 @@ public class MitarbeiterBeispiel {
 
         // Daten ausgeben
         for (Mitarbeiter mitarbeiter : personalListe) {
-            mitarbeiter.datenAusgeben();
+            mitarbeiter.printDate();
         }
 
-        // Gehalt erh�hen
+        // Gehalt erhöhen
         for (Mitarbeiter mitarbeiter : personalListe) {
-            mitarbeiter.gehaltErhoehen(1000);
+            mitarbeiter.increaseSalary(1000);
         }
 
         // Daten ausgeben
         for (Mitarbeiter mitarbeiter : personalListe) {
-            mitarbeiter.datenAusgeben();
+            mitarbeiter.printDate();
         }
 
+        Mitarbeiter mitarbeiter = new Mitarbeiter("Daniel", "Senften", 5);
+        Mitarbeiter daniel = new Angestellter("Daniel", "Senften", 5);
+
+        Angestellter peter = new Angestellter("Peter", "Müller", 6);
+
+        System.out.println("Done.");
     }
 }
 
