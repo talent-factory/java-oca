@@ -7,7 +7,8 @@ public class Tastatureingabe {
 
     public static void main(String[] args) {
 
-        PrintStream cons = System.out;
+        PrintStream cons = System.out;  // Console cons = System.console();
+
         Scanner keyboard = new Scanner(System.in);
 
         try {
