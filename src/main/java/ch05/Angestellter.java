@@ -1,6 +1,6 @@
 package ch05;
 
-public class Angestellter extends Mitarbeiter {
+public abstract class Angestellter extends Mitarbeiter {
 
     private final int MAX_HIERARCHY = 5;
     private int hierarchiestufe;
