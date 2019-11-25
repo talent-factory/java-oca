@@ -1,7 +1,7 @@
 package ch05;
 
 @SuppressWarnings("WeakerAccess")
-public abstract class Mitarbeiter {
+public class Mitarbeiter {
 
     protected int salary;
     private String lastName;
@@ -37,5 +37,7 @@ public abstract class Mitarbeiter {
      * implemenbtiert werden.
      */
     @SuppressWarnings("unused")
-    public abstract int getSalary();
+    public int getSalary() {
+        return salary;
+    }
 }

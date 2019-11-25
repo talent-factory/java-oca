@@ -1,4 +1,4 @@
-package ch05;
+package ch05.call_by_value;
 
 import lombok.Setter;
 import lombok.ToString;
@@ -26,10 +26,10 @@ public class CallMethod {
         System.out.println("Value: " + value);   // 57
 
         Member member = new Member();
-        System.out.println(member);               // Hallo
+        System.out.println(member);              // Hallo
 
         changeMember(member);
-        System.out.println(member);               // Daniel
+        System.out.println(member);              // Daniel
     }
 
     @ToString

@@ -1,24 +1,7 @@
-package ch05;
+package ch05.parameters;
 
-class Dummy {
-    int wert;
-}
-
-@SuppressWarnings("all")
-class Beispiel {
-    int wert;
-
-    int machWas(double para1, Dummy para2) {
-        para1 = 0;
-        para2.wert = 50;
-
-        return 0;
-    }
-}
-
-
-@SuppressWarnings("all")
 public class Parameter {
+
     public static void main(String[] args) {
         System.out.println();
 
