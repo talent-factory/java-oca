@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Setter
 @Getter
-public class Lehrling extends Mitarbeiter {
+public final class Lehrling extends Mitarbeiter {
 
     int abgelegtePruefungen;
 
@@ -16,5 +16,10 @@ public class Lehrling extends Mitarbeiter {
 
         // Initialisierung der eigenen Felder
         abgelegtePruefungen = 0;
+    }
+
+    @Override
+    public int getSalary() {
+        return salary;
     }
 }

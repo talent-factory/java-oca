@@ -6,10 +6,10 @@ public class MitarbeiterBeispiel {
         Mitarbeiter[] personalListe = new Mitarbeiter[3];
 
         personalListe[0] = new Chef("Groucho", "Marx", 8000);
-        personalListe[1] = new Angestellter("hico", "Marx", 4000);
+        personalListe[1] = new Junior("hico", "Marx", 4000);
         personalListe[2] = new Lehrling("Harpo", "Marx", 1000);
 
-        // Daten ausgeben
+        // Daten ausgeben               
         for (Mitarbeiter mitarbeiter : personalListe) {
             mitarbeiter.printDate();
         }
@@ -24,10 +24,9 @@ public class MitarbeiterBeispiel {
             mitarbeiter.printDate();
         }
 
-        Mitarbeiter mitarbeiter = new Mitarbeiter("Daniel", "Senften", 5);
-        Mitarbeiter daniel = new Angestellter("Daniel", "Senften", 5);
-
-        Angestellter peter = new Angestellter("Peter", "Müller", 6);
+        Mitarbeiter chef = new Chef("Daniel", "Senften", 5);
+        Mitarbeiter daniel = new Junior("Daniel", "Senften", 5);
+        Lehrling peter = new Lehrling("Peter", "Müller", 6);
 
         System.out.println("Done.");
     }

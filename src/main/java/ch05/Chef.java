@@ -13,4 +13,9 @@ public class Chef extends Mitarbeiter {
     public void increaseSalary(int increase) {
         salary += 2 * increase;
     }
+
+    @Override
+    public int getSalary() {
+        return salary;
+    }
 }
