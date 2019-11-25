@@ -1,5 +1,6 @@
 package ch05;
 
+@SuppressWarnings("all")
 public abstract class Angestellter extends Mitarbeiter {
 
     private final int MAX_HIERARCHY = 5;

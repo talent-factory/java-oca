@@ -1,5 +1,6 @@
 package ch05;
 
+@SuppressWarnings("unused")
 public class MitarbeiterBeispiel {
     public static void main(String[] args) {
 

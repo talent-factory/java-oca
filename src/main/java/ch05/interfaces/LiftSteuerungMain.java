@@ -1,4 +1,4 @@
-package ch05;
+package ch05.interfaces;
 
 @SuppressWarnings("ResultOfMethodCallIgnored")
 public class LiftSteuerungMain {

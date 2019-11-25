@@ -1,4 +1,4 @@
-package ch05;
+package ch05.interfaces;
 
 import lombok.Getter;
 import lombok.Setter;

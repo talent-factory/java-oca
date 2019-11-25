@@ -1,31 +1,13 @@
-package ch05;
-
-class Punkt {
-    double x, y, z;
-}
-
-class Tauscher {
-    void koordinatenTausch(Punkt[] pliste) {
-        double tmp;
-
-        for (int i = 0; i < pliste.length; i++) {
-            // x und y vertauschen
-            tmp = pliste[i].x;
-            pliste[i].x = pliste[i].y;
-            pliste[i].y = tmp;
-        }
-    }
-}
+package ch05.call_by_value;
 
 public class Tauschprogramm {
+
     public static void main(String[] args) {
         int i;
         Tauscher tausche = new Tauscher();
 
         // Array von 3 Punkten anlegen
         Punkt[] liste = new Punkt[3];  // zuerst das
-        // Array mit den
-        // Referenzen
 
         // Nun Liste mit Punkt-Objekten initialisieren
         for (i = 0; i < liste.length; i++)
@@ -53,4 +35,5 @@ public class Tauschprogramm {
                     liste[i].x + "  y = " + liste[i].y);
         }
     }
+
 }
