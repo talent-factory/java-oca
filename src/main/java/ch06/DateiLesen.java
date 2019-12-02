@@ -1,28 +1,29 @@
 package ch06;
 
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
 public class DateiLesen {
 
     public static void main(String[] args) throws IOException {
-        FileReader eingabestream = new FileReader("src/main/resources/john_maynard.txt");
-        StringBuilder text = new StringBuilder(10);
-        int gelesen;
-        boolean ende = false;
 
-        // lese Zeichen, bis Dateiende erreicht ist
-        while (!ende) {
-            gelesen = eingabestream.read();
+        String directory = "src/main/resources/";
 
-            if (gelesen == -1)
-                ende = true;
-            else
+        try (FileReader eingabestream =
+                     new FileReader(directory + "john_maynard.txt")) {
+
+            StringBuilder text = new StringBuilder(10);
+            int gelesen = 0;
+
+            // lese Zeichen, bis Dateiende erreicht ist
+            while (gelesen != -1) {
+                gelesen = eingabestream.read();
                 text.append((char) gelesen);
+            }
+            System.out.print(text);
+        } catch (FileNotFoundException ignored) {
         }
-        System.out.printf("\n");
-        System.out.printf(text.toString());
 
-        eingabestream.close();
     }
 }
