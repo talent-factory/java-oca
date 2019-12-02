@@ -8,20 +8,18 @@ public class DateiLesen {
 
     public static void main(String[] args) throws IOException {
 
+        String directory = "src/main/resources/";
+
         try (FileReader eingabestream =
-                     new FileReader("src/main/resources/john_maynard.txt")) {
+                     new FileReader(directory + "john_maynard.txt")) {
 
             StringBuilder text = new StringBuilder(10);
-            int gelesen;
+            int gelesen = 0;
 
             // lese Zeichen, bis Dateiende erreicht ist
-            while (true) {
+            while (gelesen != -1) {
                 gelesen = eingabestream.read();
-
-                if (gelesen == -1)
-                    break;
-                else
-                    text.append((char) gelesen);
+                text.append((char) gelesen);
             }
             System.out.print(text);
         } catch (FileNotFoundException ignored) {

@@ -1,5 +1,6 @@
 package ch03;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -8,7 +9,8 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public class Employee {
+@EqualsAndHashCode
+public class Employee implements Comparable<Employee> {
 
     private String lastName = "<not yet defined>";
     private String firstName = "<not yet defined>";
@@ -26,5 +28,10 @@ public class Employee {
 
     public void increaseSalary(int increase) {
         salary += increase;
+    }
+
+    @Override
+    public int compareTo(Employee o) {
+        return (this.equals(o)) ? 0 : -1;
     }
 }
