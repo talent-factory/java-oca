@@ -63,7 +63,7 @@ public class LookAndFeel extends JFrame implements ActionListener {
         bildlauf.setPreferredSize(new Dimension(20, 100));
         zelle4.add(bildlauf);
 
-        // Schaltfl�che
+        // Schaltfläche
         JButton schalter = new JButton("Klick mich", icon);
         zelle5.add(schalter);
 

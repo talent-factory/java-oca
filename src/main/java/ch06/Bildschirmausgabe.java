@@ -3,7 +3,8 @@ package ch06;
 public class Bildschirmausgabe {
 
     public static void main(String[] args) {
-        System.out.printf("\n");
+
+        System.out.print("\n");
 
         String ware = "Heft";
         double preis = 1.75;

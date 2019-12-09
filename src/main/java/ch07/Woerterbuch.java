@@ -2,6 +2,7 @@ package ch07;
 
 import java.io.Console;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Woerterbuch {
@@ -9,7 +10,8 @@ public class Woerterbuch {
     Console cons = System.console();
     cons.printf("\n");
 
-    HashMap<String, DictionaryItem> tabelle = new HashMap<String, DictionaryItem>();
+    Map<String, DictionaryItem> tabelle = new HashMap<>();
+
     tabelle.put("gehen", new DictionaryItem("walk", "Verb"));
     tabelle.put("laufen", new DictionaryItem("run", "Verb"));
     tabelle.put("schwimmen", new DictionaryItem("swim", "Verb"));

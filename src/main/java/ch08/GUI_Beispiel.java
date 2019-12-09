@@ -5,8 +5,9 @@ import java.awt.*;
 
 public class GUI_Beispiel extends JFrame {
 
-    // der Konstruktor legt drei Schaltflächen an
-    GUI_Beispiel(String titel) {
+    // Der Konstruktor legt drei Schaltflächen an
+    public GUI_Beispiel(String titel) {
+
         super(titel); // Fenstertitel
 
         // Schaltflächen erzeugen

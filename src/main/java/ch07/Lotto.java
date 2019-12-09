@@ -12,22 +12,13 @@ class Lotto {
 
         System.out.println("\n Die Ziehung der Lottozahlen \n");
 
-        while (true) {
+        while (anzahl++ < 6) {
 
             // Zahl zwischen 0 (inkl.) und 50 (exkl.)
-            zahl = generator.nextInt(50);
-            if (zahl == 0)
-                // 0 brauchen wir nicht
-                continue;
+            zahl = generator.nextInt(49) + 1;
 
             // Zahl ausgeben
             System.out.println(" Gezogene Zahl: " + zahl);
-
-            // Sind sechs Zahlen gezogen worden? Dann Ende.
-            anzahl++;
-
-            if (anzahl == 6)
-                break;
         }
     }
 }

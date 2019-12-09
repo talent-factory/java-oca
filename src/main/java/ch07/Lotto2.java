@@ -2,23 +2,23 @@ package ch07;// Verbesserung von Lotto.java: Keine Doubletten
 
 import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 class Lotto2 {
 
     public static void main(String[] args) {
 
         boolean eingefuegt;
-        int i, zahl, anzahl = 0;
+        int zahl, anzahl = 0;
+
         Random generator = new Random();
-        HashSet<Integer> gezogen = new HashSet<>();
+        Set<Integer> gezogen = new HashSet<>();
 
         System.out.println("\n Die Ziehung der Lottozahlen \n");
 
-        while (true) {
-            zahl = generator.nextInt(50);
+        while (anzahl < 6) {
 
-            if (zahl == 0)       // 0 brauchen wir nicht
-                continue;
+            zahl = generator.nextInt(49) + 1;
 
             // versuchen, die Zahl in die Menge einzufuegen
             // falls nicht moeglich -> neue Zahl erzeugen
@@ -30,11 +30,7 @@ class Lotto2 {
             // Zahl ausgeben
             System.out.println(" Gezogene Zahl: " + zahl);
 
-            // Sind 6 Zahlen gezogen worden? Dann Ende.
             anzahl++;
-
-            if (anzahl == 6)
-                break;
         }
     }
 }
