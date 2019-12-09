@@ -1,10 +1,12 @@
 package ch07;
 
 import ch03.Employee;
+import lombok.extern.java.Log;
 
 import java.util.Set;
 import java.util.TreeSet;
 
+@Log
 public class SetExample {
 
     public static void main(String[] args) {
@@ -15,7 +17,7 @@ public class SetExample {
         employees.add(new Employee("Müller", "Peter", 6_000));
 
         for (Employee employee : employees) {
-            System.out.println(employee);
+            log.info(employee.toString());
         }
 
     }
