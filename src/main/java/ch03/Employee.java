@@ -1,15 +1,9 @@
 package ch03;
 
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.Data;
 
 @SuppressWarnings("all")
-@Getter
-@Setter
-@ToString
-@EqualsAndHashCode
+@Data
 public class Employee implements Comparable<Employee> {
 
     private String lastName = "<not yet defined>";
