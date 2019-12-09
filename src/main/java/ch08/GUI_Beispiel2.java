@@ -34,7 +34,8 @@ public class GUI_Beispiel2 extends JFrame {
          * ActionListener für die Schaltflächen registrieren. Es wird jedes Mal eine neue
          * Instanz angelegt. Man kann aber auch eine Instanz mehrfach verwenden.
          */
-        hansel.addActionListener(new MyActionListener());
+        hansel.addActionListener(e -> System.exit(0));
+
         and.addActionListener(new MyActionListener());
         gretel.addActionListener(new MyActionListener());
     }
@@ -43,12 +44,13 @@ public class GUI_Beispiel2 extends JFrame {
 
         // Eine Instanz der Klasse anlegen und anzeigen
         GUI_Beispiel2 fenster = new GUI_Beispiel2("GUI mit Ereignisbehandlung");
+
         fenster.pack();
         fenster.setVisible(true);
     }
 
     private static class MyWindowListener extends WindowAdapter {
-        public void windowClosing(WindowEvent e) {
+        public void windowIconified(WindowEvent e) {
             System.exit(0);   // Das Programm beenden
         }
     }
@@ -58,4 +60,5 @@ public class GUI_Beispiel2 extends JFrame {
             System.out.println("Ereignis hat stattgefunden.");
         }
     }
+
 }

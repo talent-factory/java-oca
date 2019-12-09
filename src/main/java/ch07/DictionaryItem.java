@@ -2,11 +2,11 @@ package ch07;
 
 class DictionaryItem {
 
-  String word, type;
+    String word, type;
 
-  DictionaryItem(String word, String type) {
-    this.word = word;
-    this.type = type;
-  }
+    DictionaryItem(String word, String type) {
+        this.word = word;
+        this.type = type;
+    }
 
 }

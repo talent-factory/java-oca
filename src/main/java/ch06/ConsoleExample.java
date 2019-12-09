@@ -1,6 +1,6 @@
 package ch06;
 
-import java.io.Console;
+import java.io.PrintStream;
 
 /**
  * Beispiel auf Seite 116
@@ -13,7 +13,7 @@ public class ConsoleExample {
 
     public static void main(String[] args) {
 
-        Console console = System.console();
+        PrintStream console = System.out;
         console.printf("Liebe Grüsse aus Bern.\n");
     }
 }
