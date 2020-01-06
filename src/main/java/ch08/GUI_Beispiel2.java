@@ -36,8 +36,10 @@ public class GUI_Beispiel2 extends JFrame {
          */
         hansel.addActionListener(e -> System.exit(0));
 
-        and.addActionListener(new MyActionListener());
-        gretel.addActionListener(new MyActionListener());
+        ActionListener listener = new MyActionListener();
+
+        and.addActionListener(listener);
+        gretel.addActionListener(listener);
     }
 
     public static void main(String[] args) {
