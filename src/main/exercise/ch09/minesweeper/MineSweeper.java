@@ -2,33 +2,26 @@ package ch09.minesweeper;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Random;
 
 @SuppressWarnings("all")
-public class MineSweeper extends JFrame {
+public class MineSweeper {
 
     // Will be used for redrawing the GUI component.
-    private static MineSweeper mineSweeper;
-    // Number of squares to be drawn on the board
-    private final int GRID_SIZE;
-    // Space in pixels bettween squares drawn on the board
-    private final int SPACING = 1;
-    // Size in pixels of an indiwidual square used on our board
-    private final int SQUARE_SIZE = 40;
-    // Startposition (upper left corner) of the board
-    private final int X_OFFSET = 0, Y_OFFSET = 22;
+    private static JFrame mineSweeper;
+
     // Current position of the mouse pointer
-    private double mousePositionX, mousePositionY;
+    private int mousePositionX, mousePositionY;
 
+    // Arrays to be used with the game
+    private int[][] mines;
+    private int[][] neighbours;
+    private boolean[][] revealed;
 
-    public MineSweeper(final int squares) {
-
-        GRID_SIZE = squares;
-
+    public MineSweeper() {
+        initArrays();
         initUI();
-
-        mineSweeper = this;
     }
 
     public static void main(String[] args) {
@@ -39,7 +32,49 @@ public class MineSweeper extends JFrame {
         } catch (Exception ignored) {
         }
 
-        new MineSweeper(size);
+        new MineSweeper();
+    }
+
+    private void initArrays() {
+
+        /*
+         * Damit die Berechnung der einzelnen Positionen einfacher wird
+         * ist unser Array jeweils um eine Position in alle Richtungen
+         * grösser.
+         */
+        mines = new int[Constants.GRID_SIZE + 2][Constants.GRID_SIZE + 2];
+        neighbours = new int[Constants.GRID_SIZE + 2][Constants.GRID_SIZE + 2];
+        revealed = new boolean[Constants.GRID_SIZE + 2][Constants.GRID_SIZE + 2];
+
+        // Random number generator
+        Random random = new Random();
+
+        // Verteilen der Minen
+        for (int row = 1; row < Constants.GRID_SIZE; row++) {
+            for (int col = 1; col < Constants.GRID_SIZE; col++) {
+
+                // Approximately 20% of all squares are mines
+                if (random.nextInt(100) < 20) {
+                    mines[row][col] = 1;
+                } else {
+                    mines[row][col] = 0;
+                }
+            }
+        }
+
+        // Zählen der Nachbarn
+        for (int row = 1; row < Constants.GRID_SIZE; row++) {
+            for (int col = 1; col < Constants.GRID_SIZE; col++) {
+                neighbours[row][col] = mines[row - 1][col - 1] +
+                        mines[row - 1][col] +
+                        mines[row - 1][col + 1] +
+                        mines[row][col - 1] +
+                        mines[row][col + 1] +
+                        mines[row + 1][col - 1] +
+                        mines[row + 1][col] +
+                        mines[row + 1][col + 1];
+            }
+        }
     }
 
     /**
@@ -47,21 +82,19 @@ public class MineSweeper extends JFrame {
      * Komponenten.
      */
     private void initUI() {
-        int width = X_OFFSET +
-                (GRID_SIZE * SQUARE_SIZE) + SPACING;
-        int height = Y_OFFSET +
-                (GRID_SIZE * SQUARE_SIZE) + SPACING;
+        mineSweeper = new JFrame("MineSweeper");
+        mineSweeper.setPreferredSize(new Dimension(Constants.WIDTH, Constants.HEIGHT));
+        mineSweeper.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        mineSweeper.setResizable(false);
 
-        this.setTitle("Minesweeper");
-        this.setSize(width, height);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(false);
+        mineSweeper.setContentPane(
+                new Board(mineSweeper.getWidth(), mineSweeper.getHeight()));
 
-        Board board = new Board(width, height);
-        this.setContentPane(board);
+        mineSweeper.addMouseListener(new MouseAdapter());
+        mineSweeper.addMouseMotionListener(new MouseAdapter());
 
-        this.addMouseMotionListener(new Move());
-        this.setVisible(true);
+        mineSweeper.pack();
+        mineSweeper.setVisible(true);
     }
 
     /**
@@ -82,18 +115,37 @@ public class MineSweeper extends JFrame {
             graphics.fillRect(0, 0, width, height);
 
 
-            for (int row = 0; row < GRID_SIZE; row++) {
-                for (int col = 0; col < GRID_SIZE; col++) {
+            for (int row = 0; row < Constants.GRID_SIZE; row++) {
+                for (int col = 0; col < Constants.GRID_SIZE; col++) {
 
-                    int y = (row * SQUARE_SIZE) + SPACING;
-                    int x = (col * SQUARE_SIZE) + SPACING;
+                    int y = (row * Constants.SQUARE_SIZE) + Constants.SPACING;
+                    int x = (col * Constants.SQUARE_SIZE) + Constants.SPACING;
 
                     // Initial color of all squares
                     graphics.setColor(Color.LIGHT_GRAY);
 
-                    graphics.fillRect(x, y,
-                            SQUARE_SIZE - SPACING, SQUARE_SIZE - SPACING);
+                    // Show mines
+                    if (mines[row][col] == 1) {
+                        graphics.setColor(Color.YELLOW);
+                    }
 
+                    // Show the square as we move around
+                    if (row == mousePositionY && col == mousePositionX) {
+                        graphics.setColor(Color.RED);
+                    }
+
+                    graphics.fillRect(x, y,
+                            Constants.SQUARE_SIZE - Constants.SPACING,
+                            Constants.SQUARE_SIZE - Constants.SPACING);
+
+                    // Show number of mines
+                    if (revealed[row][col]) {
+                        graphics.setColor(Color.BLACK);
+                        graphics.setFont(new Font("Arial", Font.BOLD, 20));
+                        graphics.drawString("" + neighbours[row][col],
+                                x + Constants.SQUARE_SIZE / 2 - 5,
+                                y + Constants.SQUARE_SIZE / 2 + 5);
+                    }
                 }
             }
         }
@@ -102,11 +154,28 @@ public class MineSweeper extends JFrame {
     /**
      * Callback-Methoden für jede Mausbewegung auf unserem Board.
      */
-    private class Move extends MouseAdapter {
+    private class MouseAdapter extends java.awt.event.MouseAdapter {
 
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            int col = (int) ((e.getPoint().getX() - Constants.X_OFFSET) / Constants.SQUARE_SIZE);
+            int row = (int) ((e.getPoint().getY() - Constants.Y_OFFSET) / Constants.SQUARE_SIZE);
+
+            System.out.println("Clicked: [" + row + "," + col + "]");
+
+            if (mines[row][col] == 1) {
+                System.out.println("Game over!");
+                System.exit(0);
+            }
+
+            revealed[row][col] = true;
+            mineSweeper.repaint();
+        }
+
+        @Override
         public void mouseMoved(MouseEvent e) {
-            mousePositionX = e.getPoint().getX();
-            mousePositionY = e.getPoint().getY();
+            mousePositionX = (int) ((e.getPoint().getX() - Constants.X_OFFSET) / Constants.SQUARE_SIZE);
+            mousePositionY = (int) ((e.getPoint().getY() - Constants.Y_OFFSET) / Constants.SQUARE_SIZE);
 
             System.out.println("Position: [" + mousePositionX + "," + mousePositionY + "]");
             mineSweeper.repaint();
