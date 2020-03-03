@@ -1,16 +1,16 @@
 package mh;
 
-public class MH_6_4_Flip2 {
+public class MH_6_4_Flip {
 
     public static void main(String[] args) {
         String o = "-";
         String[] sa = new String[4];
 
-        for (int i = 0; i < args.length; i++){
-            sa[i]=args[i];
+        for (int i = 0; i < args.length; i++) {
+            sa[i] = args[i];
         }
 
-        for (String n: sa) {
+        for (String n : sa) {
             switch (n.toLowerCase()) {
                 case "yellow":
                     o += "y";
@@ -29,6 +29,6 @@ public class MH_6_4_Flip2 {
 class Test {
     public static void main(String[] args) {
         String[] list = {"RED", "Green", "YeLLow"};
-        MH_6_4_Flip2.main(list);
+        MH_6_4_Flip.main(list);
     }
 }

@@ -4,6 +4,10 @@ public class Manager extends Employee implements Interviewer, Trainable {
 
     private int teamSize;
 
+    public Manager(String name) {
+        super(name);
+    }
+
     public void reportProjectStatus() {
     }
 
@@ -22,11 +26,4 @@ public class Manager extends Employee implements Interviewer, Trainable {
         return ("I am " + this);
     }
 
-}
-
-class Foo {
-    public static void main(String rags[]) {
-        Interviewer m = new Manager();
-        m.submitInterviewStatus();
-    }
 }
