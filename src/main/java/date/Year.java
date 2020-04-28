@@ -1,8 +1,8 @@
 package date;
 
-import lombok.Getter;
+import lombok.Data;
 
-@Getter
+@Data
 public class Year {
 
     private int year;
@@ -19,18 +19,17 @@ public class Year {
         this.year = year;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+    public static void main(String[] args) {
 
-        Year year1 = (Year) o;
+        Year first = new Year(2019);
+        System.out.println(first);     // Impliziter Aufruf von toString()
 
-        return year == year1.year;
-    }
+        Year second = new Year(2019);
+        System.out.println(second);
 
-    @Override
-    public int hashCode() {
-        return year;
+        if (first.equals(second)) {
+            System.out.println("Identical");
+        } else
+            System.out.println("Not identical");
     }
 }
