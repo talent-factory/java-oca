@@ -1,6 +1,6 @@
 package stdlib;
 
-/******************************************************************************
+/*
  *  Compilation:  javac BinaryStdOut.java
  *  Execution:    java BinaryStdOut
  *  Dependencies: none
@@ -11,7 +11,7 @@ package stdlib;
  *
  *  The bytes written are not aligned.
  *
- ******************************************************************************/
+ */
 
 import java.io.BufferedOutputStream;
 import java.io.IOException;
@@ -32,6 +32,7 @@ import java.io.IOException;
  * @author Robert Sedgewick
  * @author Kevin Wayne
  */
+@SuppressWarnings("All")
 public final class BinaryStdOut {
     private static BufferedOutputStream out;  // output stream (standard output)
     private static int buffer;                // 8-bit buffer of bits to write
