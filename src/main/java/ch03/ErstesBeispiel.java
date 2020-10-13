@@ -7,6 +7,10 @@ public class ErstesBeispiel {
 
 
     public static void main(String[] args) {
+
+        String firstName = "Daniel";
+
+        char zeichen = 'c';
         int ersteZahl = 0;                           // Deklaration
         int zweiteZahl = 0;
         final int ergebnis;
@@ -18,7 +22,7 @@ public class ErstesBeispiel {
         int i = (int) l;
 
 
-        boolean niceWeather = true;
+        boolean niceWeather = false;
 
         if ( ersteZahl > 5 || zweiteZahl == 7) {
 
