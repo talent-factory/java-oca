@@ -13,6 +13,6 @@ public class HalloWelt {
      * @param args Argumente, die beim Aufruf übergeben werden
      */
     public static void main(String[] args) {
-        System.out.println("Hallo " + args[0]);
+        System.out.println("Hallo  " + args[0]);
     }
 }
