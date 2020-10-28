@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement />
+  <nodes>
+    <node x="0.0" y="256.0">ch05.hierarchie.Lehrling</node>
+    <node x="314.0" y="0.0">ch03.Mitarbeiter</node>
+    <node x="604.0" y="282.5">ch05.hierarchie.Chef</node>
+    <node x="310.0" y="256.0">ch05.hierarchie.Angestellter</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="ch05.hierarchie.Chef" target="ch03.Mitarbeiter">
+      <point x="0.0" y="-50.5" />
+      <point x="716.0" y="231.0" />
+      <point x="535.6666666666667" y="231.0" />
+      <point x="88.66666666666669" y="103.0" />
+    </edge>
+    <edge source="ch05.hierarchie.Angestellter" target="ch03.Mitarbeiter">
+      <point x="0.0" y="-77.0" />
+      <point x="0.0" y="103.0" />
+    </edge>
+    <edge source="ch05.hierarchie.Lehrling" target="ch03.Mitarbeiter">
+      <point x="0.0" y="-77.0" />
+      <point x="145.0" y="231.0" />
+      <point x="358.3333333333333" y="231.0" />
+      <point x="-88.66666666666669" y="103.0" />
+    </edge>
+  </edges>
+  <settings layout="Hierarchic Group" zoom="1.0" x="240.5" y="64.5" />
+  <SelectedNodes>
+    <node>ch03.Mitarbeiter</node>
+  </SelectedNodes>
+  <Categories>
+    <Category>Methods</Category>
+    <Category>Constructors</Category>
+    <Category>Fields</Category>
+  </Categories>
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+
