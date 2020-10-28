@@ -5,7 +5,7 @@ public class IchZaehlMich {
     static int m_klassenvariable = 0;
     int m_instanzvariable = 0;
 
-    IchZaehlMich() {
+    public IchZaehlMich() {
         m_instanzvariable++;
         m_klassenvariable++;
         System.out.print(" Inst.variable = " + m_instanzvariable);

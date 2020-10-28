@@ -1,10 +1,13 @@
 package ch03;
 
+import lombok.Data;
+
 @SuppressWarnings({"SameParameterValue", "unused"})
+@Data
 public class Mitarbeiter {
 
-    private final String lastName;
-    private final String firstName;
+    private String lastName;
+    private String firstName;
     protected int salary;
 
     public Mitarbeiter(String lastName, String firstName,
@@ -14,14 +17,16 @@ public class Mitarbeiter {
         this.salary = salary;
     }
 
+    public Mitarbeiter(String lastName, String firstName) {
+        this(lastName, firstName, 5000);
+    }
+
     public void datenAusgeben() {
-        System.out.println("\n");
-        System.out.println("Name   : " + lastName);
-        System.out.println("Vorname: " + firstName);
-        System.out.println("Gehalt : CHF " + salary + ".--");
+        System.out.println(toString());
     }
 
     public void increaseSalary(int increase) {
         salary += increase;
     }
+
 }

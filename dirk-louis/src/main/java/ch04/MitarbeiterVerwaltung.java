@@ -14,7 +14,7 @@ public class MitarbeiterVerwaltung {
         mitarbeiterzahl = 4;
 
         // alle Mitarbeiter ausgeben
-        for (int i = 0; i < personalliste.length; i++)
-            personalliste[i].datenAusgeben();
+        for (Mitarbeiter mitarbeiter : personalliste)
+            mitarbeiter.datenAusgeben();
     }
 }

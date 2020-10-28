@@ -195,7 +195,7 @@ import java.util.regex.Pattern;
  * <a href = "http://bugs.sun.com/bugdatabase/view_bug.do?bug_id=4508058">byte-order mask</a>.
  * If the input begins with the optional byte-order mask, {@code StdIn}
  * will have an extra character {@code \}{@code uFEFF} at the beginning.
- * p>
+ * <p>
  * <b>Reference.</b>
  * For additional documentation,
  * see <a href="https://introcs.cs.princeton.edu/15inout">Section 1.5</a> of

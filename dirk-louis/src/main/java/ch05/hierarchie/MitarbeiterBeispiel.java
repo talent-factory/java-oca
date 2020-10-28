@@ -1,18 +1,21 @@
-package ch05;
+package ch05.hierarchie;
+
+import ch03.Mitarbeiter;
 
 @SuppressWarnings("unused")
 public class MitarbeiterBeispiel {
+
     public static void main(String[] args) {
 
-        Mitarbeiter[] personalListe = new Mitarbeiter[3];
+        Mitarbeiter[] personalListe = new Mitarbeiter[4];
 
         personalListe[0] = new Chef("Groucho", "Marx", 8000);
-        personalListe[1] = new Junior("hico", "Marx", 4000);
+        personalListe[1] = new Junior("Hico", "Marx", 4000);
         personalListe[2] = new Lehrling("Harpo", "Marx", 1000);
 
-        // Daten ausgeben               
+        // Daten ausgeben
         for (Mitarbeiter mitarbeiter : personalListe) {
-            mitarbeiter.printDate();
+            mitarbeiter.datenAusgeben();
         }
 
         // Gehalt erhöhen
@@ -22,7 +25,7 @@ public class MitarbeiterBeispiel {
 
         // Daten ausgeben
         for (Mitarbeiter mitarbeiter : personalListe) {
-            mitarbeiter.printDate();
+            mitarbeiter.datenAusgeben();
         }
 
         Mitarbeiter chef = new Chef("Daniel", "Senften", 5);

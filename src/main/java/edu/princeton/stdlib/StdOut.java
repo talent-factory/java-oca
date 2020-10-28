@@ -40,8 +40,8 @@ import java.util.Locale;
  *  </pre>
  * <p>
  * b>Differences with System.out.</b>
- * he behavior of {@code StdOut} is similar to that of {@link System#out},
- * ut there are a few technical differences:
+ * The behavior of {@code StdOut} is similar to that of {@link System#out},
+ * but there are a few technical differences:
  * <ul>
  * <li> {@code StdOut} coerces the character-set encoding to UTF-8,
  *      which is a standard character encoding for Unicode.
