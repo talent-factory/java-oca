@@ -7,7 +7,8 @@ public class PersonenTest {
         System.out.println("PersonenTest");
 
         int value = 5;
-        Person peter = new Person();
+        SpezialisiertePerson peter =
+                new SpezialisiertePerson("Peter", "Pan");
 
     }
 }
