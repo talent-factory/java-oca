@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement />
+  <nodes>
+    <node x="96.5" y="-76.0">ch03.Person</node>
+    <node x="0.0" y="96.0">ch03.SpezialisiertePerson</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="ch03.SpezialisiertePerson" target="ch03.Person">
+      <point x="0.0" y="-23.0" />
+      <point x="0.0" y="23.0" />
+    </edge>
+  </edges>
+  <settings layout="Hierarchic Group" zoom="1.0" x="282.5" y="79.5" />
+  <SelectedNodes>
+    <node>ch03.Person</node>
+  </SelectedNodes>
+  <Categories />
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+
