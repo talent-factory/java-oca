@@ -12,7 +12,7 @@ public class Chef extends Mitarbeiter {
         super(lastName, firstName, salary);
     }
 
-    // beim Gehalt erhöht der Chef mehr
+    @Override
     public void increaseSalary(int increase) {
         salary += 2 * increase;
     }
