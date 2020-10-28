@@ -7,7 +7,7 @@ package edu.princeton;
  *
  *  Reads in a sequence of real numbers, and computes their average.
  *
- *  % java-introcs Average
+ *  % java Average
  *  10.0 5.0 6.0
  *  3.0 7.0 32.0
  *  <Ctrl-d>
