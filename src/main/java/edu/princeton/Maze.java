@@ -1,8 +1,11 @@
-import stdlib.StdDraw;
-import stdlib.StdRandom;
+package edu.princeton;
+
+import edu.princeton.stdlib.StdDraw;
+import edu.princeton.stdlib.StdRandom;
 
 public class Maze {
-    private int n;                 // dimension of maze
+
+    private final int n;           // dimension of maze
     private boolean[][] north;     // is there a wall to north of cell i, j
     private boolean[][] east;
     private boolean[][] south;

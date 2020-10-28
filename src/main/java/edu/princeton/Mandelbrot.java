@@ -1,4 +1,6 @@
-/******************************************************************************
+package edu.princeton;
+
+/*
  *  Compilation:  javac Mandelbrot.java
  *  Execution:    java Mandelbrot xc yc size
  *  Dependencies: StdDraw.java
@@ -7,10 +9,10 @@
  *
  *  % java Mandelbrot -0.5 0 2
  *
- ******************************************************************************/
+ */
 
-import adt.Complex;
-import stdlib.Picture;
+import edu.princeton.adt.Complex;
+import edu.princeton.stdlib.Picture;
 
 import java.awt.*;
 
@@ -47,4 +49,5 @@ public class Mandelbrot {
         }
         picture.show();
     }
+
 }

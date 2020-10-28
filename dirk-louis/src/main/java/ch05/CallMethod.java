@@ -1,7 +1,7 @@
 package ch05;
 
-import lombok.Setter;
-import lombok.ToString;
+import edu.princeton.stdlib.StdOut;
+import lombok.Data;
 
 @SuppressWarnings("all")
 public class CallMethod {
@@ -10,31 +10,30 @@ public class CallMethod {
      * Java ist IMMER call-by-value
      */
     private static void increaseValue(int value) {
-        value = value + 100;
+        value += 100;
     }
 
     private static void changeMember(final Member member) {
-        // member = new Member(); Zuweisung ist nicht erlaubt (final)
+        // member = new Member(); // Zuweisung ist nicht erlaubt (final)
         member.setName("Daniel");
     }
 
     public static void main(String[] args) {
 
         int value = 57;
-        System.out.println("Value: " + value);   // 57
+        StdOut.printf("Value: %d\n", value); // 57
 
         increaseValue(value);
-        System.out.println("Value: " + value);   // 57
+        StdOut.printf("Value: %d\n", value); // 57
 
         Member member = new Member();
-        System.out.println(member);              // Hallo
+        StdOut.println(member);              // Hallo
 
         changeMember(member);
-        System.out.println(member);              // Daniel
+        StdOut.println(member);              // Daniel
     }
 
-    @ToString
-    @Setter
+    @Data
     private static class Member {
         private String name = "Hallo";
     }

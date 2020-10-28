@@ -1,6 +1,6 @@
-package adt;
+package edu.princeton.adt;
 
-/******************************************************************************
+/*
  *  Compilation:  javac Complex.java
  *  Execution:    java Complex
  *
@@ -27,13 +27,15 @@ package adt;
  *  |a|          = 7.810249675906654
  *  tan(a)       = -6.685231390246571E-6 + 1.0000103108981198i
  *
- ******************************************************************************/
+ */
 
-import stdlib.StdOut;
+import edu.princeton.stdlib.StdOut;
 
 import java.util.Objects;
 
+@SuppressWarnings("unused")
 public class Complex {
+
     private final double re;   // the real part
     private final double im;   // the imaginary part
 
@@ -47,8 +49,7 @@ public class Complex {
     public static Complex plus(Complex a, Complex b) {
         double real = a.re + b.re;
         double imag = a.im + b.im;
-        Complex sum = new Complex(real, imag);
-        return sum;
+        return new Complex(real, imag);
     }
 
     // sample client for testing

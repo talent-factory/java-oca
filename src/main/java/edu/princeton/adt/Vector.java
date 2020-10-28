@@ -1,8 +1,8 @@
-package adt;
+package edu.princeton.adt;
 
-import stdlib.StdOut;
+import edu.princeton.stdlib.StdOut;
 
-/******************************************************************************
+/*
  *  Compilation:  javac Vector.java
  *  Execution:    java Vector
  *
@@ -25,12 +25,13 @@ import stdlib.StdOut;
  *
  *  Note that java.util.Vector is an unrelated Java library class.
  *
- ******************************************************************************/
+ */
 
+@SuppressWarnings("unused")
 public class Vector {
 
     private final int n;         // length of the vector
-    private double[] data;       // array of vector's components
+    private final double[] data; // array of vector's components
 
     // create the zero vector of length n
     public Vector(int n) {
@@ -44,8 +45,7 @@ public class Vector {
 
         // defensive copy so that client can't alter our copy of data[]
         this.data = new double[n];
-        for (int i = 0; i < n; i++)
-            this.data[i] = data[i];
+        System.arraycopy(data, 0, this.data, 0, n);
     }
 
     // test client

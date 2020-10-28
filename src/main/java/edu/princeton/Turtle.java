@@ -1,15 +1,18 @@
-/******************************************************************************
+package edu.princeton;
+
+/*
  *  Compilation:  javac Turtle.java
  *  Execution:    java Turtle
  *
  *  Data type for turtle graphics using standard draw.
  *
- ******************************************************************************/
+ */
 
-import stdlib.StdDraw;
+import edu.princeton.stdlib.StdDraw;
 
 import java.awt.*;
 
+@SuppressWarnings("unused")
 public class Turtle {
     private double x, y;     // turtle is at (x, y)
     private double angle;    // facing this many degrees counterclockwise from the x-axis

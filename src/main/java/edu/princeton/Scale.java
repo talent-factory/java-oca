@@ -9,9 +9,7 @@ package edu.princeton;
  *  and the scaled version to the screen.
  *
  *  % java Scale mandrill.jpg 200 300
- *
- *
- ******************************************************************************/
+ */
 
 import edu.princeton.stdlib.Picture;
 
