@@ -7,9 +7,8 @@ package ch03;
  */
 public class HalloWelt {
 
-    // Beginn des Hauptprogramms
     public static void main(String[] args) {
-        System.out.print("Hallo Welt ");
-        System.out.println("Mein erstes Programm :-)");
-    }  // Ende des Hauptprogramms
-}  // Ende des Programms
+        System.out.print("Hallo Welt - ");
+        System.out.println("Mein erstes Programm.");
+    }
+}

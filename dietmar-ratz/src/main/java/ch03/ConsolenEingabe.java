@@ -14,6 +14,7 @@ public class ConsolenEingabe {
         System.out.print("Geben sie eine Zahl ein: ");
         int eingabe = scanner.nextInt();
 
-        System.out.println("\nIhre Eingabe war: " + eingabe);
+        System.out.println();
+        System.out.println("Ihre Eingabe war: " + eingabe);
     }
 }
