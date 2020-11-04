@@ -7,21 +7,21 @@ public class Tastatureingabe {
 
     public static void main(String[] args) {
 
-        PrintStream cons = System.out;  // Console cons = System.console();
+        PrintStream out = System.out;  // Console cons = System.console();
 
-        Scanner keyboard = new Scanner(System.in);
+        Scanner in = new Scanner(System.in);
 
         try {
-            cons.print(" Geben Sie Ihren Nachnamen ein: ");
-            String name = keyboard.nextLine();
+            out.print(" Geben Sie Ihren Nachnamen ein: ");
+            String name = in.nextLine();
 
-            cons.print(" Geben Sie Ihr Alter ein      : ");
-            int alter = keyboard.nextInt();
+            out.print(" Geben Sie Ihr Alter ein      : ");
+            int alter = in.nextInt();
 
-            cons.print("\n");
-            cons.printf(" %d Jahre?", alter);
-            cons.printf(" Hast du auch nicht geflunkert, %s?\n", name);
-        } catch (NumberFormatException e) {
+            out.print("\n");
+            out.printf(" %d Jahre?", alter);
+            out.printf(" Hast du auch nicht geflunkert, %s?\n", name);
+        } catch (Exception e) {
             System.err.println("\n Fehler! Zahleneingabe kann nicht eingelesen werden.");
         }
     }
