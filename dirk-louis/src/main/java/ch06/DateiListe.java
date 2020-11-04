@@ -2,6 +2,7 @@ package ch06;
 
 import java.io.File;
 
+@SuppressWarnings("ThrowablePrintedToSystemOut")
 public class DateiListe {
 
     public static void main(String[] args) {

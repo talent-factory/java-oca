@@ -7,9 +7,8 @@ public class StringExample {
         var x = 5;
 
 
-        Integer s = 5;
+        int s = 5, t = s;
 
-        Integer t = s;
         System.out.println("s: " + s + ", t: " + t);
 
         t = 6;
