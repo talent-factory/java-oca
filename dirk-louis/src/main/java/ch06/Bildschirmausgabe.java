@@ -7,11 +7,11 @@ public class Bildschirmausgabe {
         System.out.print("\n");
 
         String ware = "Heft";
-        double preis = 1.75;
-        System.out.printf(" 1 %10s kostet %.2f Euro \n", ware, preis);
+        double preis = 1234.75643;
+        System.out.printf(" 1 '%10s' kostet %7.2f Euro \n", ware, preis);
 
         ware = "Füller";
         preis = 0.55;
-        System.out.printf(" 1 %10s kostet %.2f Euro \n", ware, preis);
+        System.out.printf(" 1 '%10s' kostet %7.2f Euro \n", ware, preis);
     }
 }

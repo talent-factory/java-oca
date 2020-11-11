@@ -1,5 +1,3 @@
-package edu.princeton;
-
 import edu.princeton.stdlib.BinaryStdIn;
 import edu.princeton.stdlib.BinaryStdOut;
 

@@ -1,5 +1,3 @@
-package edu.princeton;
-
 /*
  *  Compilation:  javac Average.java
  *  Execution:    java Average < data.txt
