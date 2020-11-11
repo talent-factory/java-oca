@@ -6,6 +6,9 @@ import lombok.Data;
 @Data
 public class Mitarbeiter {
 
+    private static int counter;
+
+    private int id; // Mitarbeiternummer
     private String lastName;
     private String firstName;
     protected int salary;
@@ -15,6 +18,7 @@ public class Mitarbeiter {
         this.lastName = lastName;
         this.firstName = firstName;
         this.salary = salary;
+        this.id = ++counter;
     }
 
     public Mitarbeiter(String lastName, String firstName) {
