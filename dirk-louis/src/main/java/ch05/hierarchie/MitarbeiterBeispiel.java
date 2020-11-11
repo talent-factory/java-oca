@@ -7,13 +7,13 @@ public class MitarbeiterBeispiel {
 
     public static void main(String[] args) {
 
-        Mitarbeiter[] personalListe = new Mitarbeiter[4];
+        Mitarbeiter[] personalListe = new Mitarbeiter[3];
 
         personalListe[0] = new Chef("Groucho", "Marx", 8000);
         personalListe[1] = new Junior("Hico", "Marx", 4000);
         personalListe[2] = new Lehrling("Harpo", "Marx", 1000);
 
-        // Daten ausgeben
+        System.out.println("\nDaten ausgeben:");
         for (Mitarbeiter mitarbeiter : personalListe) {
             mitarbeiter.datenAusgeben();
         }
@@ -23,7 +23,7 @@ public class MitarbeiterBeispiel {
             mitarbeiter.increaseSalary(1000);
         }
 
-        // Daten ausgeben
+        System.out.println("\nDaten ausgeben:");
         for (Mitarbeiter mitarbeiter : personalListe) {
             mitarbeiter.datenAusgeben();
         }
