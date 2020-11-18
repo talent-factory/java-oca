@@ -1,24 +1,33 @@
-package ch07;// Verbesserung von Lotto.java: Keine Doubletten
+package ch07;
 
 import java.util.HashSet;
 import java.util.Random;
-import java.util.Set;
 
+/**
+ * Listing 7.1, S.142
+ * <p>
+ * Einsatz des Zufallszahlengenerators, Verbesserung: Keine Doubletten
+ */
 class Lotto2 {
-
     public static void main(String[] args) {
 
         boolean eingefuegt;
-        int zahl, anzahl = 0;
-
+        int i, zahl, anzahl = 0;
         Random generator = new Random();
-        Set<Integer> gezogen = new HashSet<>();
+
+        /*
+         * Mit einem Set (Menge) stellen wir sicher, dass jeder Eintrag nur
+         * 1x vorkommt (Definition einer Menge).
+         */
+        HashSet<Integer> gezogen = new HashSet<>();
 
         System.out.println("\n Die Ziehung der Lottozahlen \n");
 
-        while (anzahl < 6) {
+        while (true) {
+            zahl = generator.nextInt(50);
 
-            zahl = generator.nextInt(49) + 1;
+            if (zahl == 0)       // 0 brauchen wir nicht
+                continue;
 
             // versuchen, die Zahl in die Menge einzufuegen
             // falls nicht moeglich -> neue Zahl erzeugen
@@ -30,7 +39,11 @@ class Lotto2 {
             // Zahl ausgeben
             System.out.println(" Gezogene Zahl: " + zahl);
 
+            // Sind 6 Zahlen gezogen worden? Dann Ende.
             anzahl++;
+
+            if (anzahl == 6)
+                break;
         }
     }
 }

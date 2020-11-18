@@ -1,7 +1,12 @@
-package ch07;// Einsatz des Zufallszahlengenerators
+package ch07;
 
 import java.util.Random;
 
+/**
+ * Listing 7.1, S.142
+ * <p>
+ * Einsatz des Zufallszahlengenerators
+ */
 class Lotto {
 
     public static void main(String[] args) {
@@ -12,13 +17,21 @@ class Lotto {
 
         System.out.println("\n Die Ziehung der Lottozahlen \n");
 
-        while (anzahl++ < 6) {
-
+        while (true) {
             // Zahl zwischen 0 (inkl.) und 50 (exkl.)
-            zahl = generator.nextInt(49) + 1;
+            zahl = generator.nextInt(50);
+            if (zahl == 0)
+                // 0 brauchen wir nicht
+                continue;
 
             // Zahl ausgeben
             System.out.println(" Gezogene Zahl: " + zahl);
+
+            // Sind sechs Zahlen gezogen worden? Dann Ende.
+            anzahl++;
+
+            if (anzahl == 6)
+                break;
         }
     }
 }
