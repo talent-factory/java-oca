@@ -9,7 +9,7 @@ public class ConsolenEingabe {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new java.util.Scanner(System.in);
 
         System.out.print("Geben sie eine Zahl ein: ");
         int eingabe = scanner.nextInt();
