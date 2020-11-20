@@ -6,14 +6,21 @@ import edu.princeton.stdlib.StdOut;
  */
 public class IO {
 
-    public static double readDouble(String prompt) {
-        StdOut.print(prompt);
-        return StdIn.readDouble();
-    }
-
     public static int readInt(String prompt) {
-        StdOut.print(prompt);
-        return StdIn.readInt();
+        int value;
+        while (true) {
+            StdOut.print(prompt);
+            try {
+                value = StdIn.readInt();
+                break;
+            } catch (Exception ignored) {
+            }
+        }
+        return value;
     }
 
+    public static void main(String[] args) {
+        int value = readInt("Bitte Zahl eingeben: ");
+        System.out.println("Zahl: " + value);
+    }
 }
