@@ -3,6 +3,7 @@ package ch07;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 /**
@@ -41,8 +42,14 @@ public class DateTimeValues {
 
         LocalTime time = LocalTime.now();
         System.out.println(time);
-        
+
+        // Verwenden der 'alten' Formatklassen
         SimpleDateFormat formatter = new SimpleDateFormat("dd.MM.yyyy");
         System.out.println(formatter.format(convertToDate(date)));
+
+        // Verwenden der 'neuen' Formatklassen
+        // https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/format/DateTimeFormatter.html
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        System.out.println(date.format(dateTimeFormatter));
     }
 }
