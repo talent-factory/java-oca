@@ -1,7 +1,7 @@
 package ch05;
 
-import edu.princeton.stdlib.StdOut;
 import lombok.Data;
+import stdlib.StdOut;
 
 @SuppressWarnings("all")
 public class CallMethod {
