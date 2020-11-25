@@ -1,4 +1,4 @@
-package ch2;
+package ch02;
 
 /**
  * Gibt die Summe zweier Zahlen auf dem Bildschirm aus.
