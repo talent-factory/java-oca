@@ -9,6 +9,7 @@ import java.util.Date;
 /**
  * Abschnitt 7.2, S.143
  */
+@SuppressWarnings("unused")
 public class DateTimeValues {
 
     /**
