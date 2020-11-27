@@ -1,6 +1,6 @@
-package ch03.ch03.ch01;
+package ch03.s3.p2;
 
-@SuppressWarnings("unused")
+@SuppressWarnings({"unused", "OctalInteger"})
 public class Unterstrich {
 
     public static void main(String[] args) {

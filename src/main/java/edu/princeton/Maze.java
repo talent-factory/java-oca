@@ -1,7 +1,7 @@
 package edu.princeton;
 
-import edu.princeton.stdlib.StdDraw;
-import edu.princeton.stdlib.StdRandom;
+import stdlib.StdDraw;
+import stdlib.StdRandom;
 
 public class Maze {
 

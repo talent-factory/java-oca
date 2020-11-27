@@ -1,4 +1,4 @@
-package ch03.ch03.ch01;
+package ch03.s3.p1;
 
 public class Longtst {
     public static void main(String[] args) {

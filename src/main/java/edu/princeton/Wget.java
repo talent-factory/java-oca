@@ -1,8 +1,5 @@
 package edu.princeton;
 
-import edu.princeton.stdlib.In;
-import edu.princeton.stdlib.Out;
-
 /*
  *  Compilation:  javac-introcs Wget.java
  *  Execution:    java-introcs Wget url
@@ -13,6 +10,9 @@ import edu.princeton.stdlib.Out;
  *  % java Wget https://introcs.cs.princeton.edu/java/data/codes.csv
  *
  */
+
+import stdlib.In;
+import stdlib.Out;
 
 public class Wget {
 

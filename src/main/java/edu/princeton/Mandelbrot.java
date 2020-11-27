@@ -12,7 +12,7 @@ package edu.princeton;
  */
 
 import edu.princeton.adt.Complex;
-import edu.princeton.stdlib.Picture;
+import stdlib.Picture;
 
 import java.awt.*;
 

@@ -1,5 +1,6 @@
-package ch03.ch03.ch01;
+package ch03.s3.p1;
 
+@SuppressWarnings("OctalInteger")
 public class BinaereLiterale {
 
     public static void main(String[] args) {

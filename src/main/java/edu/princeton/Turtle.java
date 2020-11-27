@@ -8,7 +8,7 @@ package edu.princeton;
  *
  */
 
-import edu.princeton.stdlib.StdDraw;
+import stdlib.StdDraw;
 
 import java.awt.*;
 

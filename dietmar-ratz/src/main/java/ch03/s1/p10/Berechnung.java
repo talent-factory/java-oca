@@ -1,4 +1,4 @@
-package ch03.a03;/* Beispiel: berechnet 7 + 11 */
+package ch03.s1.p10;/* Beispiel: berechnet 7 + 11 */
 
 /**
  * Aufgabe: 3.3, s.51

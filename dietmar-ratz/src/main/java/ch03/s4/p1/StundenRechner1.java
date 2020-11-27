@@ -1,19 +1,14 @@
-package ch03.ch04;
+package ch03.s4.p1;
 
-public class StundenRechner2 {
+public class StundenRechner1 {
 
     public static void main(String[] args) {
-
-        int anzahlStunden = 12;
-        int stundenLohn = 15;
-
         System.out.print("Arbeitsstunden: ");
-        System.out.println(anzahlStunden);
+        System.out.println(18);
         System.out.print("Stundenlohn in EUR: ");
-        System.out.println(stundenLohn);
+        System.out.println(15);
         System.out.print("Damit habe ich letzte Woche ");
-        System.out.print(anzahlStunden * stundenLohn);
+        System.out.print(18 * 15);
         System.out.println(" EUR verdient.");
-
     }
 }
