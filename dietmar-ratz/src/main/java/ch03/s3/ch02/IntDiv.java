@@ -1,4 +1,4 @@
-package ch03.ch03.ch02;
+package ch03.s3.ch02;
 
 public class IntDiv {
 

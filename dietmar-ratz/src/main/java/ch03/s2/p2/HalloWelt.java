@@ -1,4 +1,4 @@
-package ch03;
+package ch03.s2.p2;
 
 /**
  * Ausgaben auf der Konsole.
