@@ -29,7 +29,7 @@ package edu.princeton.adt;
  *
  */
 
-import edu.princeton.stdlib.StdOut;
+import stdlib.StdOut;
 
 import java.util.Objects;
 

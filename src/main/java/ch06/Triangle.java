@@ -1,7 +1,7 @@
 package ch06;
 
-import edu.princeton.stdlib.StdIn;
-import edu.princeton.stdlib.StdOut;
+import stdlib.StdIn;
+import stdlib.StdOut;
 
 import static java.lang.Math.pow;
 import static java.lang.Math.sqrt;

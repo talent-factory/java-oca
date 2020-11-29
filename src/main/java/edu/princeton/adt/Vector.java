@@ -1,6 +1,5 @@
 package edu.princeton.adt;
 
-import edu.princeton.stdlib.StdOut;
 
 /*
  *  Compilation:  javac Vector.java
@@ -26,6 +25,8 @@ import edu.princeton.stdlib.StdOut;
  *  Note that java.util.Vector is an unrelated Java library class.
  *
  */
+
+import stdlib.StdOut;
 
 @SuppressWarnings("unused")
 public class Vector {

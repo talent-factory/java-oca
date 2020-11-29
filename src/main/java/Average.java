@@ -16,8 +16,9 @@
  *
  */
 
-import edu.princeton.stdlib.StdIn;
-import edu.princeton.stdlib.StdOut;
+
+import stdlib.StdIn;
+import stdlib.StdOut;
 
 public class Average {
     public static void main(String[] args) {

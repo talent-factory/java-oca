@@ -1,4 +1,4 @@
-package ch02;
+package ch02.s2;
 
 /**
  * Geben Sie das folgende Progreamm in Ihren Computer ein und bringen

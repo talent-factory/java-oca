@@ -1,5 +1,3 @@
-import edu.princeton.stdlib.BinaryStdIn;
-import edu.princeton.stdlib.BinaryStdOut;
 
 /*
  *  Compilation:  javac Copy.java
@@ -13,6 +11,9 @@ import edu.princeton.stdlib.BinaryStdOut;
  *  % diff mandrill.jpg copy.jpg
  *
  */
+
+import stdlib.BinaryStdIn;
+import stdlib.BinaryStdOut;
 
 public class Copy {
 
