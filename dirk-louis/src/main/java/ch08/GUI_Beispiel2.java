@@ -33,7 +33,7 @@ public class GUI_Beispiel2 extends JFrame {
     GUI_Beispiel2(String titel) {
         super(titel);
 
-        // Schaltfl�chen erzeugen
+        // Schaltflächen erzeugen
         JButton haensel = new JButton("Hänsel");
         JButton und = new JButton("und");
         JButton gretel = new JButton("Gretel");
@@ -47,7 +47,7 @@ public class GUI_Beispiel2 extends JFrame {
         add(gretel);
 
         // den Frame bei einem WindowListener anmelden
-        addWindowListener(new MeinWindowLauscher());
+        this.addWindowListener(new MeinWindowLauscher());
 
         // ActionListener für die Schaltflächen registrieren
         // Es wird jedes Mal eine neue Instanz angelegt. Man
