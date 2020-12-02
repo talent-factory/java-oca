@@ -1,9 +1,10 @@
 package ch08;
 
-import java.awt.*;
 import javax.swing.*;
+import java.awt.*;
 
 public class GUI_Beispiel extends JFrame {
+
     // der Konstruktor legt drei Schaltflächen an
     GUI_Beispiel(String titel) {
         super(titel);                      // Fenstertitel
@@ -16,7 +17,7 @@ public class GUI_Beispiel extends JFrame {
         // Einen Layout-Manager zum Anordnen der Schalter festlegen
         setLayout(new FlowLayout());
 
-        // zum JFrame hinzuf�gen
+        // zum JFrame hinzufügen
         add(haensel);
         add(und);
         add(gretel);

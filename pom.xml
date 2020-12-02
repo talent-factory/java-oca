@@ -16,6 +16,7 @@
     <modules>
         <module>dirk-louis</module>
         <module>dietmar-ratz</module>
+        <module>gui</module>
     </modules>
 
     <developers>

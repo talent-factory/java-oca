@@ -58,7 +58,7 @@ public class LookAndFeel extends JFrame implements ActionListener {
         String[] elemente = {"Rot", "Grün", "Blau", "Rosa", "Schwarz", "Weiss",
                 "Magenta", "Gelb", "Azurblau"};
         JList<String> liste = new JList<>(elemente);
-        liste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        liste.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         JScrollPane listenScrollPane = new JScrollPane(liste);
         listenScrollPane.setPreferredSize(new Dimension(70, 100));
         zelle2.add(listenScrollPane);
@@ -72,11 +72,11 @@ public class LookAndFeel extends JFrame implements ActionListener {
         bildlauf.setPreferredSize(new Dimension(20, 100));
         zelle4.add(bildlauf);
 
-        // Schaltfl�che
+        // Schaltfläche
         JButton schalter = new JButton("Klick mich", icon);
         zelle5.add(schalter);
 
-        // Kontrollk�stchen
+        // Kontrollkästchen
         JCheckBox opt1 = new JCheckBox("Schafe", false);
         JCheckBox opt2 = new JCheckBox("Ziegen", false);
         zelle6.add(opt1);
@@ -87,11 +87,15 @@ public class LookAndFeel extends JFrame implements ActionListener {
 
         JRadioButton opt3 = new JRadioButton("Rot", false);
         JRadioButton opt4 = new JRadioButton("Grün", false);
+        JRadioButton opt5 = new JRadioButton("Blau", true);
+
         gruppe.add(opt3);
         gruppe.add(opt4);
+        gruppe.add(opt5);
 
         zelle7.add(opt3);
         zelle7.add(opt4);
+        zelle7.add(opt5);
 
         // Textkomponenten
         JTextField text2 = new JTextField(10);
