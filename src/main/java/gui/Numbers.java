@@ -18,10 +18,23 @@ import java.util.Stack;
 public class Numbers extends JFrame implements ActionListener {
 
     /**
-     * Dieses Label beinhaltet unsere Resultat der Rechnung.
+     * Dies ist unser UPN Stack für die Rechenoperationen.
      */
-    private final JLabel display = new JLabel();
+    private final Stack<Double> register = new Stack<>();
 
+    /**
+     * Dieses Feld beinhaltet unsere Resultat der Rechnung. Der Benutzer hat
+     * auch die Möglichkeit, an dieser Stelle über die Tastatur einen Wert
+     * einzugeben und mit er [Return] Taste den Wert im Register (Stack) zu
+     * speichern.
+     */
+    private final JTextField display = new JTextField();
+
+    /**
+     * Konstruktor unseres UPN Rechners.
+     *
+     * @param title Titel des Rechners
+     */
     public Numbers(String title) {
         super(title);
         initGUI();
@@ -32,28 +45,49 @@ public class Numbers extends JFrame implements ActionListener {
      */
     private void initGUI() {
 
-        setLayout(new GridLayout(5, 1));
-        Stack<JPanel> stack = new Stack<>();
+        GridBagLayout layout = new GridBagLayout();
+        GridBagConstraints constraints = new GridBagConstraints();
 
-        display.setFont(new java.awt.Font("Tahoma", Font.BOLD, 20));
-        display.setHorizontalAlignment(SwingConstants.RIGHT);
-        add(display);
+        setFont(new Font("SansSerif", Font.PLAIN, 14));
+        setLayout(layout);
 
-        int number = 1;
-        while (number < 10) {
-            JPanel panel = new JPanel();
-            panel.setLayout(new GridLayout(1, 3));
-            for (int i = number; i < number + 3; i++) {
-                addButton(panel, i);
-            }
-            stack.push(panel);
-            number += 3;
-        }
+        constraints.fill = GridBagConstraints.BOTH;
 
-        while (!stack.isEmpty())
-            add(stack.pop());
+        constraints.weightx = 0.0;
+        constraints.gridwidth = GridBagConstraints.REMAINDER; //end row
+        makeLabel(layout, constraints);
 
-        addButton(this, 0);
+        constraints.weightx = 1.0;
+        constraints.gridwidth = 1;
+        makeButton("7", layout, constraints);
+        makeButton("8", layout, constraints);
+        makeButton("9", layout, constraints);
+        makeButton(" ", layout, constraints);
+        constraints.gridwidth = 0;
+        makeButton(" ", layout, constraints);
+
+        constraints.gridwidth = 1;
+        makeButton("4", layout, constraints);
+        makeButton("5", layout, constraints);
+        makeButton("6", layout, constraints);
+        makeButton("*", layout, constraints);
+        constraints.gridwidth = 0;
+        makeButton("/", layout, constraints);
+
+        constraints.gridwidth = 1;
+        makeButton("1", layout, constraints);
+        makeButton("2", layout, constraints);
+        makeButton("3", layout, constraints);
+        makeButton("+", layout, constraints);
+        constraints.gridwidth = 0;
+        makeButton("-", layout, constraints);
+
+        constraints.gridwidth = 2;
+        makeButton("0", layout, constraints);
+        constraints.gridwidth = 1;
+        makeButton(".", layout, constraints);
+        constraints.gridwidth = 0;
+        makeButton("Enter", layout, constraints);
 
         // Was machen wir, wenn ein Window-Ereignis eintritt?
         addWindowListener(new WindowAdapter() {
@@ -64,16 +98,27 @@ public class Numbers extends JFrame implements ActionListener {
         });
     }
 
-    /**
-     * Fügt dem Container einen Knopft mit der angegebenen Zahl hinzu.
-     *
-     * @param container auf welchem der Knopf positioniert werden soll
-     * @param number    darzustellende Zahl
-     */
-    private void addButton(Container container, int number) {
-        JButton button = new JButton("" + number);
+    private void makeButton(
+            String name,
+            GridBagLayout layout,
+            GridBagConstraints constraints) {
+        JButton button = new JButton(name);
         button.addActionListener(this);
-        container.add(button);
+        layout.setConstraints(button, constraints);
+        add(button);
+    }
+
+    private void makeLabel(
+            GridBagLayout layout,
+            GridBagConstraints constraints) {
+        display.setFont(new java.awt.Font("Tahoma", Font.BOLD, 20));
+        display.setHorizontalAlignment(SwingConstants.RIGHT);
+        display.addActionListener(e -> {
+            register.push(Double.parseDouble(display.getText()));
+            display.setText("");
+        });
+        layout.setConstraints(display, constraints);
+        add(display);
     }
 
     /**
@@ -82,20 +127,26 @@ public class Numbers extends JFrame implements ActionListener {
      * @param args wird nicht verwendet.
      */
     public static void main(String[] args) {
-        Numbers numbers = new Numbers("Meine Nummern");
+        Numbers numbers = new Numbers("UPN Rechner");
 
+        numbers.setResizable(false);
         numbers.pack();
+
         numbers.setVisible(true);
     }
 
     /**
-     * Diese Klasse kommt zum Einsatz, sobald eine Taste mit einer Ziffer
-     * betätigt wird. Der aktuell dargestellte Text wird durch die Zahl der
-     * gedrückten Teste ergänzt.
+     * Diese Methode kommt zum Einsatz, sobald eine Taste mit einer Ziffer
+     * betätigt wird. Der aktuell dargestellte Wert wird durch die Zahl der
+     * gedrückten Taste ergänzt.
      */
     @Override
     public void actionPerformed(ActionEvent e) {
-        display.setText(display.getText() + e.getActionCommand());
+        String displayValue = display.getText();
+        double newValue = (displayValue.equals(""))
+                ? 0.0 : Double.parseDouble(displayValue);
+        newValue = newValue * 10.0 + Double.parseDouble(e.getActionCommand());
+        display.setText("" + newValue);
     }
 }
 
