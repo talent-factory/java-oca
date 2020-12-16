@@ -1,3 +1,3 @@
 [submodule "introcs"]
 	path = introcs
-	url = git@gitlab.com:talent-factory/public/introcs.git
+	url = https://gitlab.com/talent-factory/public/introcs.git
