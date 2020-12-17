@@ -4,23 +4,15 @@ import lombok.extern.java.Log;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.util.Stack;
 
 /**
  * Diese Klasse stellt die Zahlen 0..9 in einer schachbrettähnlichen
  * Form dar.
  */
 @Log
-public class Numbers extends JFrame implements ActionListener {
-
-    /**
-     * Dies ist unser UPN Stack für die Rechenoperationen.
-     */
-    private final Stack<Double> register = new Stack<>();
+public class Numbers extends JFrame {
 
     /**
      * Dieses Feld beinhaltet unsere Resultat der Rechnung. Der Benutzer hat
@@ -29,6 +21,7 @@ public class Numbers extends JFrame implements ActionListener {
      * speichern.
      */
     private final JTextField display = new JTextField();
+    private final Operations operations = new Operations(display);
 
     /**
      * Konstruktor unseres UPN Rechners.
@@ -103,7 +96,7 @@ public class Numbers extends JFrame implements ActionListener {
             GridBagLayout layout,
             GridBagConstraints constraints) {
         JButton button = new JButton(name);
-        button.addActionListener(this);
+        button.addActionListener(operations);
         layout.setConstraints(button, constraints);
         add(button);
     }
@@ -113,10 +106,7 @@ public class Numbers extends JFrame implements ActionListener {
             GridBagConstraints constraints) {
         display.setFont(new java.awt.Font("Tahoma", Font.BOLD, 20));
         display.setHorizontalAlignment(SwingConstants.RIGHT);
-        display.addActionListener(e -> {
-            register.push(Double.parseDouble(display.getText()));
-            display.setText("");
-        });
+        display.addActionListener(operations);
         layout.setConstraints(display, constraints);
         add(display);
     }
@@ -135,18 +125,5 @@ public class Numbers extends JFrame implements ActionListener {
         numbers.setVisible(true);
     }
 
-    /**
-     * Diese Methode kommt zum Einsatz, sobald eine Taste mit einer Ziffer
-     * betätigt wird. Der aktuell dargestellte Wert wird durch die Zahl der
-     * gedrückten Taste ergänzt.
-     */
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        String displayValue = display.getText();
-        double newValue = (displayValue.equals(""))
-                ? 0.0 : Double.parseDouble(displayValue);
-        newValue = newValue * 10.0 + Double.parseDouble(e.getActionCommand());
-        display.setText("" + newValue);
-    }
 }
 

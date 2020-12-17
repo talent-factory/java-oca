@@ -1,6 +1,5 @@
 package ch10.s2.p9;
 
-@SuppressWarnings("ConfusingArgumentToVarargsMethod")
 public class RateMal {
 
     public static void ausgabe(Object... eingabe) {
@@ -23,7 +22,7 @@ public class RateMal {
     }
 
     public static void main(String[] args) {
-        ausgabe(tueWas(Boolean.TRUE, Boolean.FALSE));
-        ausgabe(tueWas("welt", "schoene", "du", "hallo"));
+        ausgabe((Object[]) tueWas(Boolean.TRUE, Boolean.FALSE));
+        ausgabe((Object[]) tueWas("welt", "schoene", "du", "hallo"));
     }
 }
