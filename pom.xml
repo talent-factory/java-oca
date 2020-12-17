@@ -71,6 +71,12 @@
             <version>16.0.1</version>
         </dependency>
 
+        <dependency>
+            <groupId>cs.princeton.edu</groupId>
+            <artifactId>introcs</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
     </dependencies>
 
 </project>
