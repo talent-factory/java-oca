@@ -13,9 +13,11 @@
         <name>Talent Factory AG</name>
         <url>https://www.talent-factory.ch/</url>
     </organization>
+
     <modules>
         <module>dirk-louis</module>
         <module>dietmar-ratz</module>
+        <module>introcs</module>
     </modules>
 
     <developers>
