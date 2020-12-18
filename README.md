@@ -38,4 +38,4 @@ tätigen.
 
 In diesem Moduel referenzieren wir ein Externes Projekt (IntroCS).
 
-`$ git clone --recursive git@gitlab.com:talent-factory/education/java-oca.git`
+`$ git clone --recursive git@gitlab.com:talent-factory/public/java-oca.git`
