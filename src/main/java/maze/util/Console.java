@@ -60,27 +60,16 @@ public class Console {
                 var choice = scanner.nextInt();
                 scanner.nextLine();
                 switch (choice) {
-                    case 0:
+                    case 0 -> {
                         exit();
                         return;
-                    case 1:
-                        generate();
-                        break;
-                    case 2:
-                        load();
-                        break;
-                    case 3:
-                        save();
-                        break;
-                    case 4:
-                        display();
-                        break;
-                    case 5:
-                        findEscape();
-                        break;
-                    default:
-                        System.out.println("Incorrect option. Please try again");
-                        break;
+                    }
+                    case 1 -> generate();
+                    case 2 -> load();
+                    case 3 -> save();
+                    case 4 -> display();
+                    case 5 -> findEscape();
+                    default -> System.out.println("Incorrect option. Please try again");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Incorrect option. Please try again");

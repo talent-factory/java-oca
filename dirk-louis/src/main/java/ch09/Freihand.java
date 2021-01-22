@@ -5,13 +5,19 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.util.Stack;
 
 public class Freihand extends JFrame {
-    Leinwand paintArea;     // Hier wird gezeichnet
-    ButtonGroup buttonGroup;   // liefert die zur Zeit ausgew�hlte Form
+
+    Leinwand paintArea;        // Hier wird gezeichnet
+    ButtonGroup buttonGroup;   // liefert die zur Zeit ausgewählte Form
     int yPosition, xPosition;
 
-    // Im Konstruktor wird eine anvas-Malfl�che angelegt sowie
+    // Positionen für das Dreieck
+    Stack<Integer> xPositions = new Stack<>();
+    Stack<Integer> yPositions = new Stack<>();
+
+    // Im Konstruktor wird eine Malfläche angelegt sowie
     // eine ButtonGroup-Gruppe mit
     // zur Auswahl stehenden Zeichenformen
     Freihand(String titel) {
@@ -20,14 +26,14 @@ public class Freihand extends JFrame {
         // Einen Layout-Manager anlegen
         setLayout(new FlowLayout());
 
-        // Die Malfl�che anlegen
+        // Die Malfläche anlegen
         paintArea = new Leinwand();
         add(paintArea);
 
-        // Panel-Container f�r Schaltfl�chen anlegen
+        // Panel-Container für Schaltflächen anlegen
         JPanel panel = new JPanel();
         // Gitter mit 3 Zeilen, 1 Spalte
-        panel.setLayout(new GridLayout(4, 1, 20, 20));
+        panel.setLayout(new GridLayout(5, 1, 20, 20));
 
         // Optionsfelder zur Auswahl der Formen anlegen
         buttonGroup = new ButtonGroup();
@@ -37,24 +43,28 @@ public class Freihand extends JFrame {
         JRadioButton opt2 = new JRadioButton("Scheibe", false);
         JRadioButton opt3 = new JRadioButton("Rechteck", false);
         JRadioButton opt4 = new JRadioButton("Freihand", false);
+        JRadioButton opt5 = new JRadioButton("Dreieck", false);
 
-        // 2. Befehlsnamen f�r Optionsfelder festlegen
+        // 2. Befehlsnamen für Optionsfelder festlegen
         opt1.setActionCommand("Kreis");
         opt2.setActionCommand("Scheibe");
         opt3.setActionCommand("Rechteck");
         opt4.setActionCommand("Freihand");
-
+        opt5.setActionCommand("Dreieck");
+        
         // 3. Optionsfelder in ButtonGroup-Gruppe aufnehmen
         buttonGroup.add(opt1);
         buttonGroup.add(opt2);
         buttonGroup.add(opt3);
         buttonGroup.add(opt4);
+        buttonGroup.add(opt5);
 
         // 4. Optionsfelder in Panel aufnehmen
         panel.add(opt1);
         panel.add(opt2);
         panel.add(opt3);
         panel.add(opt4);
+        panel.add(opt5);
 
         add(panel);
 
@@ -74,6 +84,7 @@ public class Freihand extends JFrame {
 
     @SuppressWarnings("DuplicatedCode")
     class Leinwand extends JPanel {
+
         // der Konstruktor implementiert die Mausbehandlung und setzt
         // Hintergrund und Vordergrund (=Zeichen)farbe
         Leinwand() {
@@ -91,7 +102,7 @@ public class Freihand extends JFrame {
             String label;
             ButtonModel aktuell = null;
 
-            // welche Form ist gerade ausgew�hlt?
+            // welche Form ist gerade ausgewählt?
             aktuell = buttonGroup.getSelection();
 
             // entsprechend handeln
@@ -100,19 +111,33 @@ public class Freihand extends JFrame {
 
             int w = (int) (Math.random() * 300);
             int h = (int) (Math.random() * 300);
+
             label = aktuell.getActionCommand();
 
-            if (label.equals("Kreis"))
+            if (label.equals("Kreis")) {
                 g.drawOval(xPosition, yPosition, w, h);
+            }
 
-            if (label.equals("Scheibe"))
+            if (label.equals("Scheibe")) {
                 g.fillOval(xPosition, yPosition, w, h);
+            }
 
-            if (label.equals("Rechteck"))
+            if (label.equals("Rechteck")) {
                 g.drawRect(xPosition, yPosition, w, h);
+            }
+
+            if (label.equals("Dreieck")) {
+                xPositions.push(xPosition);
+                yPositions.push(yPosition);
+                if (xPositions.size() == 3) {
+                    int[] x = {xPositions.pop(), xPositions.pop(), xPositions.pop()};
+                    int[] y = {yPositions.pop(), yPositions.pop(), yPositions.pop()};
+                    g.drawPolygon(x, y, 3);
+                }
+            }
         }
 
-        // Diese Methode liefert die minimale Grösse der anvas
+        // Diese Methode liefert die minimale Grösse
         public Dimension getMinimumSize() {
             return new Dimension(300, 300);
         }
@@ -135,6 +160,7 @@ public class Freihand extends JFrame {
         }
 
         class MeinMausMotionAdapter extends MouseMotionAdapter {
+
             public void mouseDragged(MouseEvent e) {
                 ButtonModel aktuell;
                 String label;
@@ -164,4 +190,4 @@ public class Freihand extends JFrame {
         }
     }  // Ende von Leinwand
 
-} // Ende von Freihand 
+} // Ende von Freihand
