@@ -28,8 +28,10 @@ public class FunkPlotter extends JFrame {
         // Schaltflächen anlegen und in Panel aufnehmen
         JButton f1 = new JButton("tan(x)");
         JButton f2 = new JButton("x^3");
+        JButton f3 = new JButton("sin(x)");
         add(f1);
         add(f2);
+        add(f3);
 
         // Das Ereignisbehandlung für die Schaltflächen
         class MeinActionLauscher implements ActionListener {
@@ -38,10 +40,11 @@ public class FunkPlotter extends JFrame {
 
                 label = e.getActionCommand();
 
-                if (label.equals("tan(x)"))
-                    function = 1;
-                else
-                    function = 2;
+                switch (label) {
+                    case "tan(x)" -> function = 1;
+                    case "x^3" -> function = 2;
+                    case "sin(x)" -> function = 3;
+                }
 
                 // Neuzeichnen veranlassen
                 paintArea.repaint();
@@ -51,6 +54,7 @@ public class FunkPlotter extends JFrame {
         // Die Lausch-Objekte anlegen
         f1.addActionListener(new MeinActionLauscher());
         f2.addActionListener(new MeinActionLauscher());
+        f3.addActionListener(new MeinActionLauscher());
 
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
     }
@@ -78,7 +82,7 @@ public class FunkPlotter extends JFrame {
         public void paintComponent(Graphics g) {
             super.paintComponent(g);
 
-            double x, y;
+            double x, y = 0;
             int xpos, ypos;
 
             // Ursprung umsetzen
@@ -101,10 +105,12 @@ public class FunkPlotter extends JFrame {
                 return;
 
             for (x = -3.0; x <= 3; x += 0.005) {
-                if (function == 1)
-                    y = Math.tan(x);
-                else
-                    y = Math.pow(x, 3);
+
+                switch (function) {
+                    case 1 -> y = Math.tan(x);
+                    case 2 -> y = Math.pow(x, 3);
+                    case 3 -> y = Math.sin(x);
+                }
 
                 xpos = (int) (x * 50);
                 ypos = (int) (-y * 50);
