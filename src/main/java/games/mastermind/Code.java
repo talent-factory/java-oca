@@ -6,14 +6,14 @@ package games.mastermind;
  */
 public class Code {
 
-    public static final int LENGTH = 4;
+    static final int LENGTH = 4;
     private final Pin[] pins;
 
     /**
      * Initislisieren einer neuen Spielkombination basierend auf der
      * übergebenen Liste (Array) von Farbstiften,
      *
-     * @param pins Liste der Farbstiften
+     * @param pins Liste der Farbstifte
      */
     public Code(Pin[] pins) {
         this.pins = pins;
