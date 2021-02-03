@@ -2,6 +2,7 @@ package inout;
 
 import lombok.extern.java.Log;
 
+@SuppressWarnings("divzero")
 @Log
 public class Logging {
 

@@ -50,17 +50,10 @@ public class PingPong_v9 {
 
         int choice = IOTools.readInteger("Ihre Wahl:");
         switch (choice) {
-            case 1:
-                Ping();
-                break;
-            case 2:
-                Pong();
-                break;
-            case 3:
-                PingPong();
-                break;
-            default:
-                System.out.println("Eingabefehler!");
+            case 1 -> Ping();
+            case 2 -> Pong();
+            case 3 -> PingPong();
+            default -> System.out.println("Eingabefehler!");
         }
     }
 

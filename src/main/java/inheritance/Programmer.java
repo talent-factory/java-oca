@@ -4,7 +4,7 @@ public class Programmer extends Employee {
 
     private String[] programmingLanguages;
 
-    {
+    static {
         System.out.println("Initializing Programmer");
     }
 

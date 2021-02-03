@@ -9,7 +9,7 @@ public class Employee {
     private String phone;
     private float experience;
 
-    {
+    static {
         counter++;
         System.out.println("Initializing Employee");
     }

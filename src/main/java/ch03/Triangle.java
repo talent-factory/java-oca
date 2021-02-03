@@ -1,10 +1,12 @@
 package ch03;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * Abbild eines Dreeieckes.
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class Triangle extends Figure {
 

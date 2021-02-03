@@ -11,7 +11,7 @@ import java.util.List;
  */
 public class Pole {
 
-    protected static int numberOfDiscs; // Anzahl Scheiben
+    static int numberOfDiscs; // Anzahl Scheiben
     private final int position;         // Position/Koordinate der Stange
     private final List<Disc> discs = new ArrayList<>();
 

@@ -1,7 +1,9 @@
 package ch03;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class Circle extends Figure {
 

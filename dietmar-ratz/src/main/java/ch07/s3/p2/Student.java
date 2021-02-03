@@ -153,30 +153,20 @@ public class Student {
      */
     public String toString() {
         String res = name + " (" + nummer + ")\n";
-        switch (fach) {
-            case MATHEMATIKSTUDIUM:
-                return res + "  ein Mathestudent " +
-                        "(oder auch zwei, oder drei).";
-            case INFORMATIKSTUDIUM:
-                return res + "  ein Informatikstudent.";
-            case ARCHITEKTURSTUDIUM:
-                return res + "  angehender Architekt.";
-            case WIRTSCHAFTLICHESSTUDIUM:
-                return res + "  ein Wirtschaftswissenschaftler.";
-            case BIOLOGIESTUDIUM:
-                return res + "  Biologie ist seine Staerke.";
-            case GESCHICHTSSTUDIUM:
-                return res + "   sollte Geschichte nicht mit Geschichten " +
-                        "verwechseln.";
-            case GERMANISTIKSTUDIUM:
-                return res + "  wird einmal Germanist gewesen tun sein.";
-            case POLITOLOGIESTUDIUM:
-                return res + "  kommt bestimmt einmal in den Bundestag.";
-            case PHYSIKSTUDIUM:
-                return res + "  studiert schon relativ lange Physik.";
-            default:
-                return res + "  keine Ahnung, was der Mann studiert.";
-        }
+        return switch (fach) {
+            case MATHEMATIKSTUDIUM -> res + "  ein Mathestudent " +
+                    "(oder auch zwei, oder drei).";
+            case INFORMATIKSTUDIUM -> res + "  ein Informatikstudent.";
+            case ARCHITEKTURSTUDIUM -> res + "  angehender Architekt.";
+            case WIRTSCHAFTLICHESSTUDIUM -> res + "  ein Wirtschaftswissenschaftler.";
+            case BIOLOGIESTUDIUM -> res + "  Biologie ist seine Staerke.";
+            case GESCHICHTSSTUDIUM -> res + "   sollte Geschichte nicht mit Geschichten " +
+                    "verwechseln.";
+            case GERMANISTIKSTUDIUM -> res + "  wird einmal Germanist gewesen tun sein.";
+            case POLITOLOGIESTUDIUM -> res + "  kommt bestimmt einmal in den Bundestag.";
+            case PHYSIKSTUDIUM -> res + "  studiert schon relativ lange Physik.";
+            default -> res + "  keine Ahnung, was der Mann studiert.";
+        };
     }
 
 
