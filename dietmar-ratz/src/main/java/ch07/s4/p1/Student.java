@@ -163,29 +163,19 @@ public class Student {
     public String toString() {
         String res = name + " (" + nummer + ")\n";
 
-        switch (fach) {
-            case MATHEMATIKSTUDIUM:
-                return res + "  studiert Mathematik.";
-            case INFORMATIKSTUDIUM:
-                return res + "  studiert Informatik.";
-            case ARCHITEKTURSTUDIUM:
-                return res + "  sollte sich fuer Gebaeude interessieren.";
-            case WIRTSCHAFTLICHESSTUDIUM:
-                return res + "  findet man oft in der Wirtschaft.";
-            case BIOLOGIESTUDIUM:
-                return res + "  kennt sich auch im Tierreich aus.";
-            case GESCHICHTSSTUDIUM:
-                return res + "   sollte Geschichte nicht mit Geschichten " +
-                        "verwechseln.";
-            case GERMANISTIKSTUDIUM:
-                return res + "  wollte frueher Medizin studieren.";
-            case POLITOLOGIESTUDIUM:
-                return res + "  kommt bestimmt einmal in den Bundestag.";
-            case PHYSIKSTUDIUM:
-                return res + "  studiert schon relativ lange Physik.";
-            default:
-                return res + "  fragt sich, was er/sie studieren soll.";
-        }
+        return switch (fach) {
+            case MATHEMATIKSTUDIUM -> res + "  studiert Mathematik.";
+            case INFORMATIKSTUDIUM -> res + "  studiert Informatik.";
+            case ARCHITEKTURSTUDIUM -> res + "  sollte sich fuer Gebaeude interessieren.";
+            case WIRTSCHAFTLICHESSTUDIUM -> res + "  findet man oft in der Wirtschaft.";
+            case BIOLOGIESTUDIUM -> res + "  kennt sich auch im Tierreich aus.";
+            case GESCHICHTSSTUDIUM -> res + "   sollte Geschichte nicht mit Geschichten " +
+                    "verwechseln.";
+            case GERMANISTIKSTUDIUM -> res + "  wollte frueher Medizin studieren.";
+            case POLITOLOGIESTUDIUM -> res + "  kommt bestimmt einmal in den Bundestag.";
+            case PHYSIKSTUDIUM -> res + "  studiert schon relativ lange Physik.";
+            default -> res + "  fragt sich, was er/sie studieren soll.";
+        };
     }
 
 

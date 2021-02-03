@@ -207,17 +207,12 @@ public class LookAndFeel extends JFrame implements ActionListener {
                     "Sind Sie mit Java zufrieden? ");
 
             switch (antwort) {
-                case JOptionPane.YES_OPTION:
-                    JOptionPane.showMessageDialog(this,
-                            "Ihre Antwort war: JA ");
-                    break;
-                case JOptionPane.NO_OPTION:
-                    JOptionPane.showMessageDialog(this,
-                            "Ihre Antwort war: NEIN ");
-                    break;
-                default:
-                    JOptionPane.showMessageDialog(this,
-                            "Sie haben nicht geantwortet. ");
+                case JOptionPane.YES_OPTION -> JOptionPane.showMessageDialog(this,
+                        "Ihre Antwort war: JA ");
+                case JOptionPane.NO_OPTION -> JOptionPane.showMessageDialog(this,
+                        "Ihre Antwort war: NEIN ");
+                default -> JOptionPane.showMessageDialog(this,
+                        "Sie haben nicht geantwortet. ");
             }
         }
     }

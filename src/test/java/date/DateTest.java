@@ -33,12 +33,10 @@ class DateTest {
     public void test3() {
 
         assertThrows(IllegalArgumentException.class,
-                () -> {
-                    date = new Date(
-                            30,
-                            Month.FEB,
-                            2020);
-                });
+                () -> date = new Date(
+                        30,
+                        Month.FEB,
+                        2020));
     }
 
     @Test
