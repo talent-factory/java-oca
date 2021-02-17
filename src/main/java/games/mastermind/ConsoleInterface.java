@@ -37,8 +37,7 @@ public class ConsoleInterface implements Interface {
                 return new Code(input);
             } else
                 showErrorText(validator.getErrorText());
-        }
-        while (true);
+        } while (true);
     }
 
     /**
