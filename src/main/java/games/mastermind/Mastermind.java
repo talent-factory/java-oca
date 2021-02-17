@@ -3,7 +3,7 @@ package games.mastermind;
 public class Mastermind {
 
     public Code secretCode;
-    public ConsoleInterface userInterface = new ConsoleInterface();
+    public Interface userInterface = new ConsoleInterface();
 
     /**
      * Startfunktion unseres Spiels.
