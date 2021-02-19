@@ -1,5 +1,7 @@
 package ch14.s1.p1;
 
+import ch14.s2.p4.ButtonListener;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -13,27 +15,27 @@ public class Farbwechsel extends JFrame {
 
     Container c;           // Container dieses Frames
     JButton button;        // Knopf
+    JTextField text;
 
     public Farbwechsel() { // Konstruktor
         // Container bestimmen
         c = getContentPane();
         // Button erzeugen und dem Container hinzufuegen
         button = new JButton("Hintergrundfarbe wechseln");
+        text = new JTextField("", 15);
+
         c.add(button, BorderLayout.NORTH);
+        c.add(text, BorderLayout.CENTER);
 
-        // Listener-Objekt erzeugen und beim Button registrieren
-        ButtonListener bL = new ButtonListener();
-        button.addActionListener(bL);
-    }
-
-    // Innere Button-Listener-Klasse
-    class ButtonListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            // Hintergrundfarbe des Containers zufaellig aendern
-            float zufall = (float) Math.random();
-            Color grauton = new Color(zufall, zufall, zufall);
-            c.setBackground(grauton);  // Zugriff auf c moeglich, da
-        }                            // ButtonListener innere Klasse
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                float zufall = (float) Math.random();
+                Color grauton = new Color(zufall, zufall, zufall);
+                c.setBackground(grauton);
+                text.setText("Zufallszahl: " + zufall);
+            }
+        });
     }
 
     public static void main(String[] args) {
@@ -43,4 +45,5 @@ public class Farbwechsel extends JFrame {
         fenster.setVisible(true);
         fenster.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
+
 }
