@@ -27,4 +27,8 @@ public class Math {
         return getValue(a) + getValue(b);
     }
 
+    public static void printString() {
+        System.out.print("abc");
+    }
+
 }

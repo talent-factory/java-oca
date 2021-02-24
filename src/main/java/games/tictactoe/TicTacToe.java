@@ -24,7 +24,7 @@ public class TicTacToe {
         do {
             playerMove(currentPlayer);
             board.paint();
-            updateGame(currentPlayer);
+            updateGameState(currentPlayer);
 
             switch (currentState) {
                 case CROSS_WON -> out.println("'X' won! Bye!");
@@ -40,7 +40,7 @@ public class TicTacToe {
 
     }
 
-    private void updateGame(Content currentPlayer) {
+    private void updateGameState(Content currentPlayer) {
         if (board.hasWon(currentPlayer)) {  // check for win
             currentState = (currentPlayer == Content.CROSS)
                     ? GameState.CROSS_WON
