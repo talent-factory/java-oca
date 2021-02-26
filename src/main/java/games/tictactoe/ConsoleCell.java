@@ -5,27 +5,10 @@ import lombok.Data;
 import static java.lang.System.out;
 
 /**
- * Abbild einer einzelnen Zelle.
+ * Abbild einer einzelnen Zelle, wobei die Ausgabe auf der Konsole
+ * sein wird.
  */
-@Data
-public class Cell {
-
-    // Zelleninhalt
-    private Content content;
-
-    /**
-     * Erstellen einer neuen Zelle.
-     */
-    public Cell() {
-        clear();
-    }
-
-    /**
-     * Löscht den Inhalt dieser Zelle
-     */
-    public void clear() {
-        content = Content.EMPTY;
-    }
+public class ConsoleCell extends AbstractCell {
 
     /**
      * Ausgabe der aktuellen Zelle.

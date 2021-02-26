@@ -2,29 +2,31 @@ package games.tictactoe;
 
 import lombok.Data;
 
-import static java.lang.System.out;
-
 /**
  * Abbild des Spielfeldes.
  */
 @Data
-public class Board {
+public abstract class AbstractBoard {
 
     static final int ROWS = 3;
     static final int COLS = 3;
 
-    private Cell[][] cells;
+    protected AbstractCell[][] cells;
     private int currentRow, currentCol;
 
     /**
      * Initiales, leeres Spielfeld.
      */
-    public Board() {
-        cells = new Cell[ROWS][COLS];
+    public AbstractBoard(GUIType type) {
+        cells = new AbstractCell[ROWS][COLS];
         for (int row = 0; row < ROWS; row++)
             for (int col = 0; col < COLS; col++)
-                cells[row][col] = new Cell();
+                cells[row][col] = (type == GUIType.Console)
+                        ? new ConsoleCell()
+                        : new SwingCell();
     }
+
+    public abstract void paint();
 
     /**
      * Initialisieren des Spielfeldes.
@@ -33,23 +35,6 @@ public class Board {
         for (int row = 0; row < ROWS; row++)
             for (int col = 0; col < COLS; col++)
                 cells[row][col].clear();
-    }
-
-    /**
-     * Zeichnet das aktuelle Spielfeld.
-     */
-    public void paint() {
-        for (int row = 0; row < ROWS; row++) {
-            for (int col = 0; col < COLS; col++) {
-                cells[row][col].paint();
-                if (col < COLS - 1)
-                    out.print("|");
-            }
-            out.println();
-            if (row < ROWS - 1)
-                out.println("-----------");
-        }
-        out.println();
     }
 
     public boolean hasWon(Content currentPlayer) {
@@ -68,7 +53,7 @@ public class Board {
                         && cells[1][1].getContent() == currentPlayer
                         && cells[2][2].getContent() == currentPlayer)
 
-                || 
+                ||
                 (currentRow + currentCol == 2
                         && cells[0][2].getContent() == currentPlayer
                         && cells[1][1].getContent() == currentPlayer
