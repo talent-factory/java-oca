@@ -1,8 +1,8 @@
-package ch09.minesweeper;
+package games.minesweeper;
 
 public interface Constants {
 
-    int GRID_SIZE = 20;
+    int GRID_SIZE = 15;
     int SQUARE_SIZE = 40;
     int SPACING = 1;
     int X_OFFSET = 0, Y_OFFSET = 22;

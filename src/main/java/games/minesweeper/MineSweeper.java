@@ -1,11 +1,10 @@
-package ch09.minesweeper;
+package games.minesweeper;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.util.Random;
 
-@SuppressWarnings("all")
 public class MineSweeper {
 
     // Will be used for redrawing the GUI component.
@@ -22,17 +21,6 @@ public class MineSweeper {
     public MineSweeper() {
         initArrays();
         initUI();
-    }
-
-    public static void main(String[] args) {
-        // Default value, if no valid argiment is given
-        int size = 8;
-        try {
-            size = Integer.parseInt(args[0]);
-        } catch (Exception ignored) {
-        }
-
-        new MineSweeper();
     }
 
     private void initArrays() {
@@ -75,6 +63,17 @@ public class MineSweeper {
                         mines[row + 1][col + 1];
             }
         }
+    }
+
+    public static void main(String[] args) {
+        // Default value, if no valid argiment is given
+        int size = 8;
+        try {
+            size = Integer.parseInt(args[0]);
+        } catch (Exception ignored) {
+        }
+
+        new MineSweeper();
     }
 
     /**
