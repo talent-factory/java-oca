@@ -2,6 +2,8 @@ package ch12.s4;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  * Erzeuge ein einfaches Swing-Fenster mit einem Textlabel
@@ -9,7 +11,7 @@ import java.awt.*;
 public class FrameMitText extends JFrame {
 
     Container c;          // Container dieses Frames
-    JLabel beschriftung;  // Label, das im Frame erscheinen soll
+    JButton beschriftung;  // Label, das im Frame erscheinen soll
 
     public FrameMitText() {  // Konstruktor
         // Bestimme die Referenz auf den eigenen Container
@@ -17,7 +19,13 @@ public class FrameMitText extends JFrame {
         // Setze das Layout
         c.setLayout(new FlowLayout());
         // Erzeuge das Labelobjekt mit Uebergabe des Labeltextes
-        beschriftung = new JLabel("Label-Text im Frame");
+        beschriftung = new JButton("Label-Text im Frame");
+        beschriftung.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+               System.out.println("Knopf gedrückt.");
+            }
+        });
         // Fuege das Label dem Frame hinzu
         c.add(beschriftung);
     }

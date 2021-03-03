@@ -9,16 +9,18 @@ public class TicTacToe {
 
     private static final Scanner in = new Scanner(System.in);
 
-    private final Board board;      // Das Spielfeld
+    private final AbstractBoard board;      // Das Spielfeld
     private GameState currentState; // Aktueller Zustand des Spiels
     private Content currentPlayer;  // Aktueller Spieler
 
     /**
      * Kunstruktore, welcher das komplette Spiel initialisiert.
      */
-    public TicTacToe() {
+    public TicTacToe(GUIType type) {
 
-        board = new Board();
+        board = (type == GUIType.Console)
+                ? new ConsoleBoard(type)
+                : new SwingBoard(type);
         initGame();
 
         do {
@@ -84,7 +86,7 @@ public class TicTacToe {
      * @return TRUE, falls diese Position gültig ist
      */
     private boolean isValid(int row, int col) {
-        return row >= 0 && row < Board.ROWS && col >= 0 && col < Board.COLS
+        return row >= 0 && row < AbstractBoard.ROWS && col >= 0 && col < AbstractBoard.COLS
                 && board.getCells()[row][col].getContent() == Content.EMPTY;
     }
 

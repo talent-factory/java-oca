@@ -1,12 +1,10 @@
 package inheritance;
 
-public class Employee {
+public class Employee extends Person {
 
     static int counter = 0;
 
-    private String name;
-    private String address;
-    private String phone;
+
     private float experience;
 
     static {
@@ -15,20 +13,8 @@ public class Employee {
     }
 
     public Employee(String name) {
-        this.name = name;
+        setName(name);
         System.out.println("Employee #" + counter + " initialized: " + name);
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String toString() {
-        return name;
     }
 
 }

@@ -8,6 +8,6 @@ public class Main {
      * @param args wird nicht verwendet.
      */
     public static void main(String[] args) {
-        new TicTacToe();
+        new TicTacToe(GUIType.Swing);
     }
 }
