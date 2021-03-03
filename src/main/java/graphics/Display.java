@@ -11,10 +11,17 @@ import java.awt.*;
 public class Display extends JFrame {
 
     /**
+     * Die Liste der dargestellten Figur-Objekte
+     */
+    private Compositum content;
+
+    /**
      * Konstruktor. Initialisiert das Fenster in der Mitte des Bildschirms und erzeugt ein
      * JFrame-Objekt, auf welchem die Figuren gezeichnet werden.
      */
-    public Display() {
+    public Display(Compositum compositum) {
+
+        this.content = compositum;
 
         Dimension windowSize = new Dimension(600, 600);
         setSize(windowSize);
@@ -29,10 +36,6 @@ public class Display extends JFrame {
         setTitle("Zeichenbrett");
         setResizable(false);
         setVisible(true);
-    }
-
-    public static void main(String[] args) {
-        new Display();
     }
 
     /**
@@ -51,12 +54,24 @@ public class Display extends JFrame {
     }
 
     /**
-     * Zeichnet eine beliebige Figur. Im aktuell vorlilegenden Fall ist dies
-     * ein einfaches Rechteck.
+     * Zeichnet alle Figuren.
      *
      * @param graphics Referenz auf das Graphics-Objekt zum zeichnen.
      */
     private void draw(Graphics graphics) {
-        graphics.drawRect(10, 10, 100, 100);
+        for (Component component : content.getComponents()) {
+            if (component instanceof Figure) {
+                Figure figure = (Figure) component;
+                figure.draw(graphics);
+            }
+        }
     }
+
+    /**
+     * Zeichnet alle Figuren auf dem Display.
+     */
+    public void display() {
+        repaint();
+    }
+
 }
