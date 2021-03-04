@@ -13,13 +13,13 @@ public class Display extends JFrame {
     /**
      * Die Liste der dargestellten Figur-Objekte
      */
-    private Rectangle figure;
+    private final Figure figure;
 
     /**
      * Konstruktor. Initialisiert das Fenster in der Mitte des Bildschirms und erzeugt ein
      * JFrame-Objekt, auf welchem die Figuren gezeichnet werden.
      */
-    public Display(Rectangle figure) {
+    public Display(Figure figure) {
 
         this.figure = figure;
 
