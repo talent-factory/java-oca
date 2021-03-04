@@ -1,4 +1,4 @@
-package graphics;
+package graphics.v2;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,7 +13,7 @@ public class Display extends JFrame {
     /**
      * Die Liste der dargestellten Figur-Objekte
      */
-    private Compositum content;
+    private final Compositum content;
 
     /**
      * Konstruktor. Initialisiert das Fenster in der Mitte des Bildschirms und erzeugt ein
