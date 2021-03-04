@@ -1,5 +1,6 @@
-package graphics;
+package graphics.v2;
 
+import graphics.Position;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

@@ -1,10 +1,13 @@
-package graphics;
+package graphics.v2;
 
+import graphics.Position;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.awt.*;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 public abstract class Figure extends Container {
 
     /**
