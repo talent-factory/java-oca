@@ -1,7 +1,5 @@
 package graphics.v1;
 
-import graphics.Position;
-
 import java.awt.*;
 
 public abstract class Figure {
@@ -10,7 +8,7 @@ public abstract class Figure {
      * Position der Figur(en) auf dem Display. Pro Zeichnungselement wird
      * jeweils ein Referenzpunkt angenommen.
      */
-    protected Position position;
+    protected Point point = new Point();
 
     /**
      * Das Objekt zeichnet sich selbst.

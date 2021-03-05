@@ -1,6 +1,5 @@
 package graphics.v1;
 
-import graphics.Position;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -22,19 +21,20 @@ public class Rectangle extends Figure {
      * @param width  Breite des Rechteckes
      */
     public Rectangle(int height, int width) {
-        this(new Position(), height, width);
+        this(new Point(), height, width);
     }
 
     /**
      * Erstellen eines neuen Rechteckes. Die Position [x,y] entspricht
      * der oberen, linken Ecke des Rechteckes.
      *
-     * @param position Position des Rechteckes auf dem Display
+     * @param point Position des Rechteckes auf dem Display
      * @param height   Länge des Rechteckes
      * @param width    Breite des Rechteckes
      */
-    public Rectangle(Position position, int height, int width) {
-        this.position = position;
+    public Rectangle(Point point, int height, int width) {
+        this.point.x = point.x;
+        this.point.y = point.y;
         this.height = height;
         this.width = width;
     }
@@ -49,14 +49,14 @@ public class Rectangle extends Figure {
      * @param width  Breite des Rechteckes
      */
     public Rectangle(int x, int y, int height, int width) {
-        this(new Position(x, y), height, width);
+        this(new Point(x, y), height, width);
     }
 
     @Override
     public void draw(Graphics graphics) {
         graphics.drawRect(
-                position.getX(),
-                position.getY(),
+                point.x,
+                point.y,
                 width, height);
     }
 

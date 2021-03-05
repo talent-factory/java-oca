@@ -1,5 +1,6 @@
 package graphics.v2;
 
+@SuppressWarnings("DuplicatedCode")
 public class Drawing {
 
     public static void main(String[] args) {

@@ -1,6 +1,5 @@
 package graphics.v2;
 
-import graphics.Position;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -21,17 +20,17 @@ public class Circle extends Figure {
      * @param radius Radius des Kreises
      */
     public Circle(int radius) {
-        this(new Position(), radius);
+        this(new Point(), radius);
     }
 
     /**
      * Erstellen eines neuen Kreises.
      *
-     * @param position Position des Kreises auf dem Display
+     * @param point Position des Kreises auf dem Display
      * @param radius   Radius des Kreises
      */
-    public Circle(Position position, int radius) {
-        this.setPosition(position);
+    public Circle(Point point, int radius) {
+        this.setLocation(point);
         this.radius = radius;
     }
 
@@ -43,15 +42,15 @@ public class Circle extends Figure {
      * @param radius Radius des Kreises
      */
     public Circle(int x, int y, int radius) {
-        this(new Position(x, y), radius);
+        this(new Point(x, y), radius);
     }
 
     @Override
     public void draw(Graphics graphics) {
         int diameter = radius * 2;
         graphics.drawOval(
-                position.getX() - radius,
-                position.getY() - radius,
+                getX() - radius,
+                getY() - radius,
                 diameter, diameter);
     }
 
