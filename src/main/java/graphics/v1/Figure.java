@@ -1,11 +1,9 @@
 package graphics.v1;
 
 import graphics.Position;
-import lombok.Data;
 
 import java.awt.*;
 
-@Data
 public abstract class Figure {
 
     /**

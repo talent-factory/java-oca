@@ -34,7 +34,7 @@ public class Rectangle extends Figure {
      * @param width    Breite des Rechteckes
      */
     public Rectangle(Position position, int height, int width) {
-        this.setPosition(position);
+        this.position = position;
         this.height = height;
         this.width = width;
     }
