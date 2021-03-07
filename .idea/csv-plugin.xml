@@ -59,6 +59,20 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="/src/main/java/graphics/v3/Compositum.java">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/src/main/java/graphics/v3/Line.java">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="/src/main/java/testing/Math.java">
           <value>
             <Attribute>
