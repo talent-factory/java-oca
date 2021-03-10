@@ -7,6 +7,6 @@ public class Drawing {
         Figure figure = new Rectangle(200, 250, 100, 150);
         Display drawing = new Display(figure);
 
-        drawing.display();
+        drawing.display();  // Redundant in this context
     }
 }

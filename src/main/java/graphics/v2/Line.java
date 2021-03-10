@@ -1,6 +1,5 @@
 package graphics.v2;
 
-import graphics.Position;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -13,7 +12,7 @@ public class Line extends Figure {
     /**
      * Endposition der Linie auf dem Display.
      */
-    private final Position end;
+    private final Point end;
 
     /**
      * Erstellen einer neuen Linie. Die Position [x,y] entspricht der
@@ -22,8 +21,8 @@ public class Line extends Figure {
      * @param start Startposition der Linie auf dem Display
      * @param end   Endposition der Linie auf dem Display
      */
-    public Line(Position start, Position end) {
-        this.setPosition(start);
+    public Line(Point start, Point end) {
+        this.setLocation(start);
         this.end = end;
     }
 
@@ -37,14 +36,14 @@ public class Line extends Figure {
      * @param endY Endposition der Linie auf dem Display
      */
     public Line(int x, int y, int endX, int endY) {
-        this(new Position(x, y), new Position(endX, endY));
+        this(new Point(x, y), new Point(endX, endY));
     }
 
     @Override
     public void draw(Graphics graphics) {
         graphics.drawLine(
-                position.getX(), position.getY(),
-                end.getX(), end.getY());
+                getX(), getY(),
+                end.x, end.y);
     }
 
 }
