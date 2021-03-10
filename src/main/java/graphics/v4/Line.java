@@ -46,4 +46,14 @@ public class Line extends Figure {
                 end.x, end.y);
     }
 
+    /**
+     * Für die Historisierung müssen wir die 'deep copy' Funktion sicherstellen.
+     *
+     * @return exakte Kopie (keine Referenz) des Objektes
+     */
+    @Override
+    public Line clone() {
+        return new Line(getLocation(), end.getLocation());
+    }
+
 }

@@ -59,4 +59,14 @@ public class Rectangle extends Figure {
                 width, height);
     }
 
+    /**
+     * Für die Historisierung müssen wir die 'deep copy' Funktion sicherstellen.
+     *
+     * @return exakte Kopie (keine Referenz) des Objektes
+     */
+    @Override
+    public Rectangle clone() {
+        return new Rectangle(getLocation(), height, width);
+    }
+
 }

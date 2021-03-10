@@ -2,7 +2,7 @@ package graphics.v4;
 
 import java.awt.*;
 
-@SuppressWarnings("DuplicatedCode")
+@SuppressWarnings("all")
 public class Compositum extends Container {
 
     /**
@@ -30,5 +30,15 @@ public class Compositum extends Container {
                 }
             }
         }
+    }
+
+    @Override
+    public Compositum clone() {
+        Compositum clone = new Compositum();
+        for (int i = 0; i < getComponents().length; i++) {
+            Component component = getComponents()[i];
+            clone.add(((Figure) component).clone());
+        }
+        return clone;
     }
 }

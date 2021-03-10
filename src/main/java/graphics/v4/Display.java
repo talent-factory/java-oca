@@ -13,7 +13,7 @@ public class Display extends JFrame {
     /**
      * Die Liste der dargestellten Figur-Objekte
      */
-    private final Compositum content;
+    private Compositum content;
 
     /**
      * Konstruktor. Initialisiert das Fenster in der Mitte des Bildschirms und erzeugt ein
@@ -74,4 +74,21 @@ public class Display extends JFrame {
         repaint();
     }
 
+    /**
+     * Erstellt ein neues Zustandsobt gemäss Memento-Pattern
+     *
+     * @return Aktueller Zustand
+     */
+    public CompositumState createState() {
+        return new CompositumState(content);
+    }
+
+    /**
+     * Macht die letzte Statusänderung wieder rükgängig.
+     *
+     * @param state Letzter Zustand
+     */
+    public void undo(CompositumState state) {
+        content = state.getContent();
+    }
 }

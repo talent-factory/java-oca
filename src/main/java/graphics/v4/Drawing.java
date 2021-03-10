@@ -7,6 +7,7 @@ public class Drawing {
 
         Compositum content = new Compositum();
         Display drawing = new Display(content);
+        History history = new History();
 
         Figure square = new Rectangle(100, 100, 100, 100);
         Figure rectangle = new Rectangle(200, 250, 100, 150);
@@ -19,10 +20,19 @@ public class Drawing {
         content.add(line);
 
         drawing.display();
-        for (int i = 0; i < 100; i++) {
+
+        int LOOP_COUNT = 100;
+        for (int i = 0; i < LOOP_COUNT; i++) {
             content.setLocation(1, 1); // Move 1 Pixel
+            history.push(drawing.createState());
             drawing.display();
             Thread.sleep(50);
+        }
+
+        for (int i = 0; i < LOOP_COUNT; i++) {
+            Thread.sleep(50);
+            drawing.undo(history.pop());
+            drawing.display();
         }
     }
 }

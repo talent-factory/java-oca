@@ -16,4 +16,11 @@ public abstract class Figure extends Container {
      */
     public abstract void draw(Graphics graphics);
 
+    /**
+     * Für die Historisierung müssen wir die 'deep copy' Funktion sicherstellen.
+     *
+     * @return exakte Kopie (keine Referenz) des Objektes
+     */
+    @Override
+    abstract public Figure clone();
 }

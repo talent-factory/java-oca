@@ -54,4 +54,14 @@ public class Circle extends Figure {
                 diameter, diameter);
     }
 
+    /**
+     * Für die Historisierung müssen wir die 'deep copy' Funktion sicherstellen.
+     *
+     * @return exakte Kopie (keine Referenz) des Objektes
+     */
+    @Override
+    public Circle clone() {
+        return new Circle(getLocation(), radius);
+    }
+
 }
