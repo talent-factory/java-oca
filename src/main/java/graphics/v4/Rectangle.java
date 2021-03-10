@@ -65,7 +65,7 @@ public class Rectangle extends Figure {
      * @return exakte Kopie (keine Referenz) des Objektes
      */
     @Override
-    public Rectangle clone() {
+    public Figure clone() {
         return new Rectangle(getLocation(), height, width);
     }
 

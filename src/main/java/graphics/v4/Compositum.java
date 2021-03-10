@@ -32,13 +32,17 @@ public class Compositum extends Container {
         }
     }
 
+    /**
+     * Erstellen einer 'deep copy' des Compositums.
+     *
+     * @return Kopie (Clone) des Compositums
+     */
     @Override
     public Compositum clone() {
         Compositum clone = new Compositum();
-        for (int i = 0; i < getComponents().length; i++) {
-            Component component = getComponents()[i];
-            clone.add(((Figure) component).clone());
-        }
+        for (Component component : getComponents())
+            if (component instanceof Figure)
+                clone.add(((Figure) component).clone());
         return clone;
     }
 }

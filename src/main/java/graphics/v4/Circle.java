@@ -60,7 +60,7 @@ public class Circle extends Figure {
      * @return exakte Kopie (keine Referenz) des Objektes
      */
     @Override
-    public Circle clone() {
+    public Figure clone() {
         return new Circle(getLocation(), radius);
     }
 
