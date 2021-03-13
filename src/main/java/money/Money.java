@@ -48,12 +48,19 @@ public class Money {
 
 
     /**
-     * Addieren zweier Money-Objekte.
+     * Addieren zweier Money-Objekte. Falls die beiden Money-Objekte unterschiedliche
+     * Währungen ausweisen, dann normalisieren wir in jedem Falls auf CHF.
      *
      * @param other zu addierende Objekt
      * @return Resultat der Addition
      */
     public Money add(Money other) {
-        return new Money(amount + other.getAmount());
+        if (currency != other.getCurrency())
+            return new Money(
+                    amount * currency.getCurrencyRate() +
+                            other.amount * other.getCurrency().getCurrencyRate(),
+                    Currency.CHF);
+
+        return new Money(amount + other.getAmount(), currency);
     }
 }
