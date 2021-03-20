@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class MoneyTest {
 
@@ -88,16 +89,20 @@ class MoneyTest {
     @Test
     @DisplayName("Keine Währung")
     void testNullValues() {
-        Money b = new Money(5.00, null);
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            Money b = new Money(5.00, null);
+        });
     }
 
     @Test
     @DisplayName("No nagative amounts allowed")
     void testNegativeAmount() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+        MoneyException exception = assertThrows(MoneyException.class, () -> {
             Money b = new Money(-5);
         });
         assertEquals("Zero amount values not allowed.", exception.getMessage());
+        assertEquals(0, exception.getMoney().getAmount());
+        assertNull(exception.getMoney().getCurrency());
     }
 
 }
