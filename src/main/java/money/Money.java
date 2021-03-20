@@ -2,6 +2,8 @@ package money;
 
 import lombok.Getter;
 
+import java.util.Objects;
+
 /**
  * Abbild eines Geld-Objektes.
  */
@@ -22,7 +24,7 @@ public class Money {
      * Instanzieren eines neuen Geld-Objektes.
      */
     public Money() {
-        this(0.0, Currency.CHF);
+        this(0.0);
     }
 
     /**
@@ -41,8 +43,10 @@ public class Money {
      * @param currency Währung
      */
     public Money(double amount, Currency currency) {
-        // TODO Dieser Wert muss noch plausibilisiert werden.
-        this.amount = amount;
+        Objects.requireNonNull(currency);
+        if (amount < 0)
+            throw new IllegalArgumentException("Zero amount values not allowed.");
+        this.amount = round(amount, 2);
         this.currency = currency;
     }
 
@@ -62,5 +66,20 @@ public class Money {
                     Currency.CHF);
 
         return new Money(amount + other.getAmount(), currency);
+    }
+
+    public Money sub(Money other) {
+        if (currency != other.getCurrency())
+            return new Money(
+                    amount * currency.getCurrencyRate() -
+                            other.amount * other.getCurrency().getCurrencyRate(),
+                    Currency.CHF);
+
+        return new Money(amount - other.getAmount(), currency);
+    }
+
+    public double round(double value, int scale) {
+        double res = Math.pow(10, scale);
+        return Math.round(value * Math.pow(10, scale)) / Math.pow(10, scale);
     }
 }
