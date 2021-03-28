@@ -87,6 +87,13 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="/src/main/java/migros/Brand.java">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="/src/main/java/migros/Kühlschrank.java">
           <value>
             <Attribute>
