@@ -15,7 +15,7 @@ public class DateTimeValues {
     /**
      * Seit Java 8 kennen wir ein neues API java.time, welches wir an dieser
      * Stelle auch verwenden.
-     *
+     * <p>
      * Manchmal müssen wir jedoch noch Konvertierungen zwischen den neuen
      * und den alten Klassen durchführen und mit Datumsdarstellungen von
      * beiden arbeiten.

@@ -1,10 +1,10 @@
 package ch07;
 
-import java.util.*;
+import java.util.Random;
 
 /**
  * Listing 7.1, S.142
- *
+ * <p>
  * Einsatz des Zufallszahlengenerators
  */
 class Lotto {
