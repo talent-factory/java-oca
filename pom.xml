@@ -17,7 +17,6 @@
     <modules>
         <module>dirk-louis</module>
         <module>dietmar-ratz</module>
-        <module>introcs</module>
     </modules>
 
     <developers>
@@ -57,7 +56,7 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
-            <version>5.5.2</version>
+            <version>5.7.2</version>
             <scope>test</scope>
         </dependency>
 
@@ -74,7 +73,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.10</version>
+            <version>1.18.20</version>
             <scope>provided</scope>
         </dependency>
 
@@ -82,13 +81,7 @@
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
-            <version>16.0.1</version>
-        </dependency>
-
-        <dependency>
-            <groupId>cs.princeton.edu</groupId>
-            <artifactId>introcs</artifactId>
-            <version>1.0.0</version>
+            <version>22.0.0</version>
         </dependency>
 
         <dependency>

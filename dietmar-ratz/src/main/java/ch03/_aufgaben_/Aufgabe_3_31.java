@@ -1,7 +1,6 @@
 package ch03._aufgaben_;
 
 import stdlib.IOTools;
-import stdlib.StdOut;
 
 /**
  * <b>Aufgabe 3.31</b>
@@ -32,6 +31,6 @@ public class Aufgabe_3_31 {
             multiplier *= 10;
         }
 
-        StdOut.printf("als Binärzahl: %d\n", binaryValue);
+        System.out.printf("als Binärzahl: %d\n", binaryValue);
     }
 }

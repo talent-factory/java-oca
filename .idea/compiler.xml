@@ -9,7 +9,6 @@
         <outputRelativeToContentRoot value="true" />
         <module name="dietmar-ratz" />
         <module name="dirk-louis" />
-        <module name="introcs" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
