@@ -26,7 +26,6 @@ package edu.princeton.adt;
  *
  */
 
-import stdlib.StdOut;
 
 @SuppressWarnings("unused")
 public class Vector {
@@ -57,13 +56,13 @@ public class Vector {
         Vector x = new Vector(xdata);
         Vector y = new Vector(ydata);
 
-        StdOut.println("x        =  " + x);
-        StdOut.println("y        =  " + y);
-        StdOut.println("x + y    =  " + x.plus(y));
-        StdOut.println("10x      =  " + x.scale(10.0));
-        StdOut.println("|x|      =  " + x.magnitude());
-        StdOut.println("<x, y>   =  " + x.dot(y));
-        StdOut.println("|x - y|  =  " + x.minus(y).magnitude());
+        System.out.println("x        =  " + x);
+        System.out.println("y        =  " + y);
+        System.out.println("x + y    =  " + x.plus(y));
+        System.out.println("10x      =  " + x.scale(10.0));
+        System.out.println("|x|      =  " + x.magnitude());
+        System.out.println("<x, y>   =  " + x.dot(y));
+        System.out.println("|x - y|  =  " + x.minus(y).magnitude());
     }
 
     // create a vector from either an array or a vararg list
