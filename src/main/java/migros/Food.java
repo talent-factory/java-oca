@@ -1,8 +1,6 @@
 package migros;
 
-import lombok.Data;
 import lombok.Getter;
-import lombok.Setter;
 import money.Money;
 
 import java.util.Date;
@@ -10,10 +8,11 @@ import java.util.Date;
 public abstract class Food extends Product {
 
     // Verfallsdatum des Produktes
-    @Getter @Setter
-    private Date date;
+    @Getter
+    private final Date expiryDate;
 
-    public Food(Money price) {
-        super(price);
+    public Food(Brand brand, Money price, Date expiryDate) {
+        super(brand, price);
+        this.expiryDate = expiryDate;
     }
 }

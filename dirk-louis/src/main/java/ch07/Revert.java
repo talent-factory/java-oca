@@ -1,7 +1,6 @@
 package ch07;
 
-import stdlib.StdIn;
-import stdlib.StdOut;
+import stdlib.IOTools;
 
 import java.util.Stack;
 
@@ -9,8 +8,8 @@ public class Revert {
 
     public static void main(String[] args) {
 
-        StdOut.printf("Text eingeben: ");
-        String word = StdIn.readLine();
+        System.out.print("Text eingeben: ");
+        String word = IOTools.readLine();
 
         int length = word.length();
 
@@ -21,11 +20,11 @@ public class Revert {
         }
 
         // Elemente vom Stack entfernen und ausgeben
-        StdOut.printf("Umgedreht    : ");
+        System.out.print("Umgedreht    : ");
         for (int i = 0; i < length; i++) {
-            StdOut.printf("%s", stack.pop());
+            System.out.printf("%s", stack.pop());
         }
 
-        StdOut.printf("\n");
+        System.out.print("\n");
     }
 }

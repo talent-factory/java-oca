@@ -29,13 +29,17 @@ public class Fridge {
     }
 
     /**
-     * Ist das gesuchte Produkt noch vorhanden om Kühlschrank?
+     * Ist das gesuchte Produkt noch vorhanden im Kühlschrank?
      *
      * @param food Gesuchtes Produkt im Kühlschrank
      * @return TRUE, falls das Produkt vorhanden ist.
      */
     public boolean contains(Food food) {
-        return contents.contains(food);
+        for (Food current : contents) {
+            if (current.equals(food))
+                return true;
+        }
+        return false;
     }
 
     /**
