@@ -11,11 +11,5 @@
         <module name="dirk-louis" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="dietmar-ratz" target="15" />
-      <module name="dirk-louis" target="15" />
-      <module name="introcs" target="15" />
-      <module name="oca" target="15" />
-    </bytecodeTargetLevel>
   </component>
 </project>
