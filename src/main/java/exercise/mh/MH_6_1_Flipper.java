@@ -1,5 +1,6 @@
-package mh;
+package exercise.mh;
 
+@SuppressWarnings("ConstantConditions")
 public class MH_6_1_Flipper {
 
     public static void main(String[] args) {

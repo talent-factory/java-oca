@@ -1,4 +1,4 @@
-package mh;
+package exercise.mh;
 
 public class Emu {
 

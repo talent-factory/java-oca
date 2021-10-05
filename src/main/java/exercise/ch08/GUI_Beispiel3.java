@@ -1,4 +1,4 @@
-package ch08;// Das erste GUI-Programm mit Ereignisbehandlung
+package exercise.ch08;// Das erste GUI-Programm mit Ereignisbehandlung
 
 import javax.swing.*;
 import java.awt.*;

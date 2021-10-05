@@ -1,4 +1,4 @@
-package ch06;
+package exercise.ch06;
 
 public class ReverseNumber {
     public static void main(String[] args) {

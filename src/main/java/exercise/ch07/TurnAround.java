@@ -1,4 +1,4 @@
-package ch07;// Umdrehen der Buchstaben eines Wortes
+package exercise.ch07;// Umdrehen der Buchstaben eines Wortes
 
 import java.io.PrintStream;
 import java.util.Scanner;

@@ -1,5 +1,6 @@
-package mh;
+package exercise.mh;
 
+@SuppressWarnings("all")
 public class MH_6_4_Flip {
 
     public static void main(String[] args) {

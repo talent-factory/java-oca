@@ -1,4 +1,4 @@
-package ch07;
+package exercise.ch07;
 
 import java.io.IOException;
 import java.util.Stack;

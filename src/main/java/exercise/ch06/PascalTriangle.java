@@ -1,4 +1,4 @@
-package ch06;
+package exercise.ch06;
 
 public class PascalTriangle {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package ch05;
+package exercise.ch05;
 
 @SuppressWarnings("WeakerAccess")
 public class Demo {
