@@ -79,7 +79,7 @@ public class Money {
     }
 
     public double round(double value, int scale) {
-        double res = Math.pow(10, scale);
+        // return Double.parseDouble(String.format("%." + scale + "f", value));
         return Math.round(value * Math.pow(10, scale)) / Math.pow(10, scale);
     }
 }
