@@ -3,10 +3,8 @@ package ch03;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
-@SuppressWarnings("all")
 class PersonTest {
 
     private Person person;
@@ -17,42 +15,15 @@ class PersonTest {
     }
 
     @Test
-    void getFirstName() {
-        person.setFirstName("Daniel");
+    void testEmptyConstructor() {
         assertEquals("Daniel", person.getFirstName());
-    }
-
-    @Test
-    void getFirstNameNull() {
-        assertThrows(IllegalArgumentException.class,
-                () -> person.setFirstName(null));
-    }
-
-    @Test
-    void getLastName() {
-        person.setLastName("Senften");
         assertEquals("Senften", person.getLastName());
     }
 
     @Test
-    void getLastNameNull() {
-        assertThrows(IllegalArgumentException.class,
-                () -> person.setLastName(null));
+    void setFirstName() {
+        person.setFirstName("Name");
+        assertEquals("Name", person.getFirstName());
     }
 
-    @Test
-    void testConstructor() {
-        person = new Person("Peter", "Müller");
-        assertEquals("Peter", person.getFirstName());
-        assertEquals("Müller", person.getLastName());
-    }
-
-    @Test
-    void testNullConstructor() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            person = new Person("Peter", null);
-            person = new Person(null, "Müller");
-            person = new Person(null, null);
-        });
-    }
 }
