@@ -2,6 +2,7 @@ package ch03.s4.p4;
 
 import stdlib.IOTools;
 
+@SuppressWarnings("DuplicatedCode")
 public class IOToolsTest {
 
     public static void main(String[] args) {

@@ -5,6 +5,7 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.util.Random;
 
+@SuppressWarnings("all")
 public class MineSweeper {
 
     // Will be used for redrawing the GUI component.
@@ -18,7 +19,7 @@ public class MineSweeper {
     private int[][] neighbours;
     private boolean[][] revealed;
 
-    public MineSweeper() {
+    public MineSweeper(int gridSize) {
         initArrays();
         initUI();
     }
@@ -67,13 +68,13 @@ public class MineSweeper {
 
     public static void main(String[] args) {
         // Default value, if no valid argiment is given
-        int size = 8;
+        int size = 15;
         try {
             size = Integer.parseInt(args[0]);
         } catch (Exception ignored) {
         }
 
-        new MineSweeper();
+        new MineSweeper(size);
     }
 
     /**

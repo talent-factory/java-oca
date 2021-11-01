@@ -2,9 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/dietmar-ratz/dietmar-ratz.iml" filepath="$PROJECT_DIR$/dietmar-ratz/dietmar-ratz.iml" />
-      <module fileurl="file://$PROJECT_DIR$/dirk-louis/dirk-louis.iml" filepath="$PROJECT_DIR$/dirk-louis/dirk-louis.iml" />
-      <module fileurl="file://$PROJECT_DIR$/oca.iml" filepath="$PROJECT_DIR$/oca.iml" />
+      <module fileurl="file://$PROJECT_DIR$/introcs/introcs.iml" filepath="$PROJECT_DIR$/introcs/introcs.iml" />
     </modules>
   </component>
 </project>
