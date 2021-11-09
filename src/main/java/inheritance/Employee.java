@@ -1,20 +1,41 @@
 package inheritance;
 
-public class Employee extends Person {
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.java.Log;
 
-    static int counter = 0;
+@Log
+public abstract class Employee extends Person {
 
+    @Getter
+    private static int counter = 0;
 
-    private float experience;
-
+    /*
+     * Dieser statische Initializerblock wird nur 1x ausgeführt, nachdem die
+     * Klasse geladen wurde.
+     */
     static {
-        counter++;
-        System.out.println("Initializing Employee");
+        log.info("Initializing Employee");
     }
 
-    public Employee(String name) {
+    @Getter
+    private final int employeeNumber;
+    @Getter
+    @Setter
+    private double salary;
+
+    public Employee(String name, int employeeNumber) {
         setName(name);
-        System.out.println("Employee #" + counter + " initialized: " + name);
+        this.employeeNumber = employeeNumber;
+        counter++;
+        log.info("Employee #" + counter + " initialized: " + name);
     }
 
+    /**
+     * Der Mitarbeiter bekommt eine Lohnerhöhung, wobei die Implementations selbst
+     * in den jeweiligen Subklassen implementiert wird. Mit dieser Funktion zeigen wir
+     * eine wichtige Funktionalität:
+     * <a href="https://de.wikipedia.org/wiki/Polymorphie_(Programmierung)">Polimorphie</a>.
+     */
+    public abstract void raiseSalary();
 }

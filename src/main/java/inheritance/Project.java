@@ -6,7 +6,7 @@ public class Project {
 
     public static void main(String[] args) {
 
-        Interviewer interviewer = new Manager("Daniel");
+        Interviewer interviewer = new Manager("Daniel", 4711);
 
         // Die Methodes bookConferenceRoom() kann nur in einem
         // statischen Kontext verwendet werden.

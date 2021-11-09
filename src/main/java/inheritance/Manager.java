@@ -1,11 +1,14 @@
 package inheritance;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Manager extends Employee implements Interviewer, Trainable {
 
-    private int teamSize;
+    private final List<Employee> employees = new ArrayList<>();
 
-    public Manager(String name) {
-        super(name);
+    public Manager(String name, int employeeNumber) {
+        super(name, employeeNumber);
     }
 
     public void reportProjectStatus() {
@@ -24,6 +27,20 @@ public class Manager extends Employee implements Interviewer, Trainable {
     @Override
     public String print() {
         return ("I am " + this);
+    }
+
+    @Override
+    public void raiseSalary() {
+        super.setSalary(super.getSalary() * 1.1);
+    }
+
+    /**
+     * Hinzufügen eines neuen Mitarbeiters.
+     *
+     * @param employee neuer Mitarbeiter
+     */
+    public void add(Employee employee) {
+        employees.add(employee);
     }
 
 }
