@@ -5,7 +5,7 @@ public class InstanceOf {
     public static void main(String[] args) {
 
         InstanceOf instance = new InstanceOf();
-        Manager human = new Manager("Daniel");
+        Manager human = new Manager("Daniel", 4711);
 
         instance.test(human);
     }
