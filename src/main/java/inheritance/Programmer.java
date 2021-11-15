@@ -8,13 +8,13 @@ public class Programmer extends Employee {
         System.out.println("Initializing Programmer");
     }
 
-    public Programmer(String name) {
-        super(name);
+    public Programmer(String name, int employeeNumber) {
+        super(name, employeeNumber);
         System.out.println("Programmer instantziated");
     }
 
-    public Programmer(String name, String[] programmingLanguages) {
-        super(name);
+    public Programmer(String name, String[] programmingLanguages, int employeeNumber) {
+        super(name, employeeNumber);
         this.programmingLanguages = programmingLanguages;
         System.out.println("Programmer instantziated");
     }
@@ -25,4 +25,8 @@ public class Programmer extends Employee {
     public void writeCode() {
     }
 
+    @Override
+    public void raiseSalary() {
+
+    }
 }
