@@ -307,7 +307,7 @@ public class IOTools {
     }
 
     /**
-     * Liest eine <CODE>int</CODE>-Zahl von der Tastqtur ein.
+     * Liest eine <CODE>int</CODE>-Zahl von der Tastatur ein.
      *
      * @return die eingelesene Zahl.
      */
