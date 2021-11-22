@@ -80,7 +80,7 @@ public class SimpleCalculator {
         // TODO
         //   Aktuell findet noch keine Berechnung statt. Es wird lediglich der
         //   ganzzahlige Wert dargestellt.
-        if (c >= '0' && c <= '9') {
+        if (c >= '0' && c <= '9') { // Character.isDigit(c);
             value = value * 10 + (c - '0');
             display.setText("" + value);
         }
