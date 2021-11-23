@@ -2,7 +2,6 @@ package calculator;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Stack;
 
 /**
  * Einfacher Taschenrechner
@@ -23,13 +22,11 @@ public class SimpleCalculator {
     // Anzeigefeld des Rechners
     private JTextField display;
 
+    // Ausgewählte Rechenoperation (+, -, *, /)
     private char operator;
-    private boolean foundDecimalPoint = false;
 
-    private final Stack<Double> register = new Stack<>();
-    {
-        register.push(0.0);
-    }
+    // Zwischenspeicer
+    private double register;
 
     /**
      * Starten des einfachen Rechners.
@@ -48,6 +45,8 @@ public class SimpleCalculator {
         display = new JTextField(10);
         display.setFont(FONT.deriveFont(Font.PLAIN));
         display.setHorizontalAlignment(SwingConstants.RIGHT);
+        display.setText("0.0");
+
         JPanel buttonPanel = new JPanel(new GridLayout(LABELS.length, LABELS[0].length));
 
         for (String[] buttonText : LABELS) {
@@ -83,35 +82,44 @@ public class SimpleCalculator {
      */
     private void updateDisplayField(String actionCommand) {
 
-        char c = actionCommand.charAt(0);
-        String displayNumber;
+        double value = Double.parseDouble(display.getText());
+        char enteredCharacter = actionCommand.charAt(0);
 
-        // TODO
-        //   Aktuell findet noch keine Berechnung statt. Es wird lediglich der
-        //   ganzzahlige Wert dargestellt.
-        if (Character.isDigit(c)) {
-            displayNumber = display.getText() + c;
-            display.setText(displayNumber);
-            register.pop(); // Löschen und überschreiben des letzen Wertes
-            register.push(Double.parseDouble(displayNumber));
-        } else if (c == '.') {
-            if (!foundDecimalPoint) {
-                displayNumber = display.getText() + c;
-                display.setText(displayNumber);
-                foundDecimalPoint = true;
-            }
+        if (Character.isDigit(enteredCharacter)) {
+            // Das eingegebene Zeichen ist eine Zahl
+            value = value * 10 + (enteredCharacter - '0');
+            display.setText("" + value);
 
-        } else if (c == '=') {
+        } else if (isOperator(enteredCharacter)) {
+            // Der Anwender hat einen Operator eingegeben
+            operator = enteredCharacter;
+            register = Double.parseDouble(display.getText());
+            display.setText("0.0");
+
+        } else if (enteredCharacter == '=') {
+            // Berechnen des Resultates
             switch (operator) {
-                case '+' -> display.setText("" + (register.pop() + register.pop()));
-                case '-' -> display.setText("" + (register.pop() - register.pop()));
-                case '*' -> display.setText("" + (register.pop() * register.pop()));
-                case '/' -> display.setText("" + (register.pop() / register.pop()));
+                case '+' -> value = register + value;
+                case '-' -> value = register - value;
+                case '*' -> value = register * value;
+                case '/' -> value = register / value;
             }
-        } else {
-            operator = c;
-            display.setText("");
+            display.setText("" + value);
         }
+
+    }
+
+    /**
+     * Überprüfen, ob es sich bei dem Zeichen um einen Operator handelt.
+     *
+     * @param character zu überprüfendes Zeichen
+     * @return True, falls es sich um einen Operatoren handelt
+     */
+    private boolean isOperator(char character) {
+        return (character == '+' ||
+                character == '-' ||
+                character == '*' ||
+                character == '/');
     }
 
 }
