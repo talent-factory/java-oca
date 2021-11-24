@@ -1,4 +1,4 @@
-package ch06;
+package exercise.pascal;
 
 import edu.princeton.stdlib.StdIn;
 import edu.princeton.stdlib.StdOut;
