@@ -11,13 +11,13 @@ import java.awt.*;
 public class Display extends JFrame {
 
     /**
-     * Die Liste der dargestellten Figur-Objekte
+     * Die dargestellte Figur.
      */
     private final Figure figure;
 
     /**
      * Konstruktor. Initialisiert das Fenster in der Mitte des Bildschirms und erzeugt ein
-     * JFrame-Objekt, auf welchem die Figuren gezeichnet werden.
+     * JFrame-Objekt, auf welchem die Figur gezeichnet wird.
      */
     public Display(Figure figure) {
 

@@ -48,10 +48,7 @@ public class SimpleCalculator {
                 button.setFont(FONT);
                 buttonPanel.add(button);
                 button.addActionListener(event ->
-                {
-                    String command = event.getActionCommand();
-                    updateDisplayField(command);
-                });
+                        updateDisplayField(event.getActionCommand()));
             }
         }
 
