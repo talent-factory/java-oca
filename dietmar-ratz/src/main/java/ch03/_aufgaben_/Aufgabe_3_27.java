@@ -19,7 +19,7 @@ public class Aufgabe_3_27 {
 
         int number = IOTools.readInt("Positive ganze Zahl: ");
 
-        out.print("Zerlegt rückwaerts:  ");
+        System.out.print("Zerlegt rückwaerts:  ");
         while (number > 0 ) {
 
             int reminder = number % 10;
