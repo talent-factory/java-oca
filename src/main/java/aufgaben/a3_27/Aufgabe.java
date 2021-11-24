@@ -8,7 +8,7 @@ public class Aufgabe {
 
         int number = IOTools.readInt("Positive ganze Zahl: ");
 
-        System.out.print("Zerlegt rückwaerts:  ");
+        System.out.print("Zerlegt rückwärts:  ");
 
         // TODO Your code goes here
     }
