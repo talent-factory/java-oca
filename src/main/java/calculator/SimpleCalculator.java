@@ -22,11 +22,13 @@ public class SimpleCalculator {
     // Anzeigefeld des Rechners
     private JTextField display;
 
+    private boolean done = false; // FALSE, wenn das Resultat vorliegt
+
     // Ausgewählte Rechenoperation (+, -, *, /)
     private char operator;
 
     // Zwischenspeicer
-    private double register;
+    private double register = 0.0;
 
     /**
      * Starten des einfachen Rechners.
@@ -45,7 +47,7 @@ public class SimpleCalculator {
         display = new JTextField(10);
         display.setFont(FONT.deriveFont(Font.PLAIN));
         display.setHorizontalAlignment(SwingConstants.RIGHT);
-        display.setText("0.0");
+        // display.setText("0.0");
 
         JPanel buttonPanel = new JPanel(new GridLayout(LABELS.length, LABELS[0].length));
 
@@ -54,11 +56,8 @@ public class SimpleCalculator {
                 JButton button = new JButton(text);
                 button.setFont(FONT);
                 buttonPanel.add(button);
-                button.addActionListener(event ->
-                {
-                    String command = event.getActionCommand();
-                    updateDisplayField(command);
-                });
+                button.addActionListener(event -> updateDisplayField(event.getActionCommand())
+                );
             }
         }
 
@@ -82,28 +81,39 @@ public class SimpleCalculator {
      */
     private void updateDisplayField(String actionCommand) {
 
-        double value = Double.parseDouble(display.getText());
+        // double value = Double.parseDouble(display.getText());
         char enteredCharacter = actionCommand.charAt(0);
 
-        if (Character.isDigit(enteredCharacter)) {
-            // Das eingegebene Zeichen ist eine Zahl
-            value = value * 10 + (enteredCharacter - '0');
-            display.setText("" + value);
+        if (Character.isDigit(enteredCharacter) || enteredCharacter == '.') {
+            if (!done) {
+                display.setText(display.getText() + enteredCharacter);
+            } else {
+                done = false;
+                register = Double.parseDouble(display.getText());
+                display.setText("" + enteredCharacter);
+            }
 
         } else if (isOperator(enteredCharacter)) {
             // Der Anwender hat einen Operator eingegeben
             operator = enteredCharacter;
-            register = Double.parseDouble(display.getText());
-            display.setText("0.0");
+            if (!done) {
+                register = Double.parseDouble(display.getText());
+                done = !done;
+            }
+            display.setText("");
 
         } else if (enteredCharacter == '=') {
             // Berechnen des Resultates
-            switch (operator) {
-                case '+' -> value = register + value;
-                case '-' -> value = register - value;
-                case '*' -> value = register * value;
-                case '/' -> value = register / value;
-            }
+            double value = Double.parseDouble(display.getText());
+            value = switch (operator) {
+                case '+' -> register + value;
+                case '-' -> register - value;
+                case '*' -> register * value;
+                case '/' -> register / value;
+                default -> throw new IllegalStateException("Unexpected value: " + operator);
+            };
+            done = true;
+            register = value;
             display.setText("" + value);
         }
 
