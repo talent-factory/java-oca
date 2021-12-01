@@ -103,6 +103,7 @@
             <artifactId>javafx-controls</artifactId>
             <version>17.0.0.1</version>
         </dependency>
+
         <dependency>
             <groupId>education</groupId>
             <artifactId>dietmar-ratz</artifactId>

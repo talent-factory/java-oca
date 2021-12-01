@@ -1,8 +1,8 @@
 package length;
 
 import lombok.Getter;
+import lombok.NonNull;
 import lombok.ToString;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Mit dieser Klasse wollen wir ein beliebiges Längenmass
@@ -49,7 +49,7 @@ public class Length {
      * @param length Längenmass im der gewünschten Einheit
      * @param unit   Einheit unseres Längenmasses
      */
-    public Length(double length, @NotNull LengthUnit unit) {
+    public Length(double length, @NonNull LengthUnit unit) {
         this.length = length;
         this.unit = unit;
     }
