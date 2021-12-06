@@ -28,7 +28,7 @@ public class AdressBuch_v1 {
 
             // Fallunterscheidung
             switch (auswahl) {
-// Adresse eingeben
+                // Adresse eingeben
                 case 1 -> {
                     adr.name = IOTools.readLine("Name      : ");
                     adr.strasse = IOTools.readLine("Strasse   : ");
@@ -38,21 +38,19 @@ public class AdressBuch_v1 {
                     adr.mail = IOTools.readLine("E-Mail    : ");
                     adr.kommentar = IOTools.readLine("Kommentar : ");
                 }
-// Adresse ausgeben
+                // Adresse ausgeben
                 case 2 -> {
                     System.out.println(adr.name);
-                    System.out.println(adr.strasse + " " +
-                            adr.hausnummer);
-                    System.out.println(adr.postleitzahl + " " +
-                            adr.wohnort);
+                    System.out.println(adr.strasse + " " + adr.hausnummer);
+                    System.out.println(adr.postleitzahl + " " + adr.wohnort);
                     System.out.println("E-Mail: " + adr.mail);
                     System.out.println("Kommentar: " + adr.kommentar);
                 }
-// Programm beenden
+                // Programm beenden
                 case 3 -> fertig = true;
-// Falsche Zahl eingegeben
+                // Falsche Zahl eingegeben
                 default -> System.out.println("Eingabefehler!");
             }
-        } // Schleifenende
-    } // Ende des Hauptprogramms
-} // Ende des Programms
+        }
+    }
+}

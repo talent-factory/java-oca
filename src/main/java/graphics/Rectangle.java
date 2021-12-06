@@ -1,4 +1,4 @@
-package graphics.v2;
+package graphics;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -33,7 +33,8 @@ public class Rectangle extends Figure {
      * @param width    Breite des Rechteckes
      */
     public Rectangle(Point point, int height, int width) {
-        this.setLocation(point);
+        this.point.x = point.x;
+        this.point.y = point.y;
         this.height = height;
         this.width = width;
     }
@@ -54,8 +55,8 @@ public class Rectangle extends Figure {
     @Override
     public void draw(Graphics graphics) {
         graphics.drawRect(
-                getX(),
-                getY(),
+                point.x,
+                point.y,
                 width, height);
     }
 

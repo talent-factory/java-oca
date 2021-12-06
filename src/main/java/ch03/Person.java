@@ -1,21 +1,24 @@
 package ch03;
 
 import lombok.Data;
-import org.jetbrains.annotations.NotNull;
+import lombok.NonNull;
+
+import java.util.Date;
 
 @Data
 public class Person {
 
     // Eigenschaften
-    @NotNull
+    @NonNull
     private String firstName = "Daniel";
-    @NotNull
+    @NonNull
     private String lastName = "Senften";
+    private Date birthDate;
 
     public Person() {
     }
 
-    public Person(@NotNull String firstName, @NotNull String lastName) {
+    public Person(@NonNull String firstName, @NonNull String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
     }

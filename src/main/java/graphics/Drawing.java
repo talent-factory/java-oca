@@ -1,4 +1,4 @@
-package graphics.v1;
+package graphics;
 
 public class Drawing {
 

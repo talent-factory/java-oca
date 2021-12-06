@@ -1,4 +1,4 @@
-package graphics.v4;
+package graphics;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,17 +11,17 @@ import java.awt.*;
 public class Display extends JFrame {
 
     /**
-     * Die Liste der dargestellten Figur-Objekte
+     * Die dargestellte Figur.
      */
-    private Compositum content;
+    private final Figure figure;
 
     /**
      * Konstruktor. Initialisiert das Fenster in der Mitte des Bildschirms und erzeugt ein
-     * JFrame-Objekt, auf welchem die Figuren gezeichnet werden.
+     * JFrame-Objekt, auf welchem die Figur gezeichnet wird.
      */
-    public Display(Compositum compositum) {
+    public Display(Figure figure) {
 
-        this.content = compositum;
+        this.figure = figure;
 
         Dimension windowSize = new Dimension(600, 600);
         setSize(windowSize);
@@ -59,12 +59,7 @@ public class Display extends JFrame {
      * @param graphics Referenz auf das Graphics-Objekt zum zeichnen.
      */
     private void draw(Graphics graphics) {
-        for (Component component : content.getComponents()) {
-            if (component instanceof Figure) {
-                Figure figure = (Figure) component;
-                figure.draw(graphics);
-            }
-        }
+        figure.draw(graphics);
     }
 
     /**
@@ -74,21 +69,4 @@ public class Display extends JFrame {
         repaint();
     }
 
-    /**
-     * Erstellt ein neues Zustandsobt gemäss Memento-Pattern
-     *
-     * @return Aktueller Zustand
-     */
-    public CompositumState createState() {
-        return new CompositumState(content);
-    }
-
-    /**
-     * Macht die letzte Statusänderung wieder rükgängig.
-     *
-     * @param state Letzter Zustand
-     */
-    public void undo(CompositumState state) {
-        content = state.getContent();
-    }
 }
