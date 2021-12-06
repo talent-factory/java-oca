@@ -1,4 +1,4 @@
-package graphics.v1;
+package graphics;
 
 import java.awt.*;
 
