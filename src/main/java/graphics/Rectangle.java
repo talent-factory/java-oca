@@ -2,11 +2,13 @@ package graphics;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.awt.*;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
+@ToString(callSuper = true)
 public class Rectangle extends Figure {
 
     /**
@@ -25,12 +27,12 @@ public class Rectangle extends Figure {
     }
 
     /**
-     * Erstellen eines neuen Rechteckes. Die Position [x,y] entspricht
+     * Erstellen eines neuen Rechteckes. Die Position [x, y] entspricht
      * der oberen, linken Ecke des Rechteckes.
      *
-     * @param point Position des Rechteckes auf dem Display
-     * @param height   Länge des Rechteckes
-     * @param width    Breite des Rechteckes
+     * @param point  Position des Rechteckes auf dem Display
+     * @param height Länge des Rechteckes
+     * @param width  Breite des Rechteckes
      */
     public Rectangle(Point point, int height, int width) {
         this.point.x = point.x;
@@ -40,7 +42,7 @@ public class Rectangle extends Figure {
     }
 
     /**
-     * Erstellen eines neuen Rechteckes. Die Position [x,y] entspricht
+     * Erstellen eines neuen Rechteckes. Die Position [x, y] entspricht
      * der oberen, linken Ecke des Rechteckes.
      *
      * @param x      Position des Rechteckes auf dem Display
