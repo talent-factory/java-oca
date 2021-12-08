@@ -54,4 +54,13 @@ public class Length {
         this.unit = unit;
     }
 
+    public Length add(Length other) {
+        if (length != other.getLength())
+            return new Length(
+                    length * unit.getConversionFactor() +
+                            other.length * other.unit.getConversionFactor(),
+                    LengthUnit.METER);
+        return new Length(length + other.length, unit);
+    }
+
 }
