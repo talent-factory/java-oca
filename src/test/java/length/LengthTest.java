@@ -42,4 +42,14 @@ class LengthTest {
         assertEquals(6.5, a.getLength());
         assertEquals(LengthUnit.YARD, a.getUnit());
     }
+
+    @Test
+    @DisplayName("Compare to identical objects")
+    void testIdenticalObjects() {
+        Length a = new Length(6.5, LengthUnit.YARD);
+        Length b = new Length(6.5, LengthUnit.YARD);
+
+        assertEquals(a, b);
+    }
+
 }
