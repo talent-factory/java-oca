@@ -1,16 +1,14 @@
 package length;
 
-import lombok.Getter;
+import lombok.Data;
 import lombok.NonNull;
-import lombok.ToString;
 
 /**
  * Mit dieser Klasse wollen wir ein beliebiges Längenmass
  * (s. <a href="https://de.wikipedia.org/wiki/L%C3%A4ngenma%C3%9F">Wikipedia</a> abbilden.
  */
-@Getter
-@ToString
-public class Length {
+@Data
+public class Length implements Comparable<Length> {
 
     /**
      * Interne Repräsentation der Länge.
@@ -54,6 +52,12 @@ public class Length {
         this.unit = unit;
     }
 
+    /**
+     * Zusammenzählen zweier Längenobjekte.
+     *
+     * @param other Zu addierendes Objekt
+     * @return Resultat der Addition
+     */
     public Length add(Length other) {
         if (length != other.getLength())
             return new Length(
@@ -63,4 +67,8 @@ public class Length {
         return new Length(length + other.length, unit);
     }
 
+    @Override
+    public int compareTo(Length o) {
+        return 0;
+    }
 }

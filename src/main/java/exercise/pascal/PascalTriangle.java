@@ -29,21 +29,21 @@ public class PascalTriangle {
 
         var array = new int[number][number];
 
-        for (var y = 0; y < number; y++) {
-            for (var x = 0; x < (y + 1); x++) {
-                if (x == 0)
+        for (var row = 0; row < number; row++) {
+            for (var col = 0; col < (row + 1); col++) {
+                if (col == 0)
                     // Schreiben der Leerzeichen
-                    for (var i = 0; i < number - (y + 1); i++)
+                    for (var i = 0; i < number - (row + 1); i++)
                         StdOut.print(" ");
 
                 // Füllen des Arrays mit den korrekzten Zahlen
-                array[y][x] = (y != 0 && x != 0)
-                        ? array[y - 1][x - 1] + array[y - 1][x]
+                array[row][col] = (row != 0 && col != 0)
+                        ? array[row - 1][col - 1] + array[row - 1][col]
                         : 1;
 
                 // Ausgeben des Arrays
-                if (array[y][x] != 0)
-                    StdOut.print(array[y][x] + " ");
+                if (array[row][col] != 0)
+                    StdOut.print(array[row][col] + " ");
             }
             StdOut.println();
         }

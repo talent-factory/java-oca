@@ -3,6 +3,8 @@ package length;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.TreeSet;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class LengthTest {
@@ -50,6 +52,17 @@ class LengthTest {
         Length b = new Length(6.5, LengthUnit.YARD);
 
         assertEquals(a, b);
+    }
+
+    @Test
+    @DisplayName("Sorted objects")
+    void testSortedList() {
+        Length a = new Length(6.5, LengthUnit.YARD);
+        Length b = new Length(7.9, LengthUnit.METER);
+
+        TreeSet<Length> array = new TreeSet<>();
+        array.add(a);
+        array.add(b);
     }
 
 }
