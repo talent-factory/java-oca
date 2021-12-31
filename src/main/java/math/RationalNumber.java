@@ -38,8 +38,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         }
 
         if (denominator < 0) {
-            numerator = Math.abs(numerator);
-            denominator = Math.abs(denominator);
+            numerator *= -1;
+            denominator *= -1;
         }
 
         this.numerator = numerator;
