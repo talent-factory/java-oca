@@ -468,9 +468,9 @@ public final class RationalNumber extends Number {
 		}
 	}
 
-	@Override
-	public String toString() {
-		return layoutChars(false, DIVISION_CHARACTER);
+	public static void main(String[] args) {
+		RationalNumber number = RationalNumber.of(2, -3);
+		System.out.println(number.toString());
 	}
 
 	/**
@@ -524,15 +524,11 @@ public final class RationalNumber extends Number {
 
 		final RationalNumber other = (RationalNumber) x;
 
-//        // null checks not needed, since the constructor guards against dividend or divisor being null
-//        boolean result = (
-//                this.signum == other.signum &&
-//                Objects.equals(this.absDividend, other.absDividend) && 
-//                Objects.equals(this.absDivisor, other.absDivisor));
-//        return result; This is still broken
-
 		return Objects.equals(this.bigDecimalValue(), other.bigDecimalValue());
 	}
 
-
+	@Override
+	public String toString() {
+		return layoutChars(true, DIVISION_CHARACTER);
+	}
 }
