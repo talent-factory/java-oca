@@ -17,11 +17,12 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     /**
      * Zähler der rationalen Zahl
      */
-    private final long numerator;
+    private long numerator;
+
     /**
      * Nenner der rationalen Zahl
      */
-    private final long denominator;
+    private long denominator;
 
     /**
      * Erstellt eine rationale Zahl aus den beiden Werten {@code numerator} und
@@ -41,10 +42,10 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
             denominator = Math.abs(denominator);
         }
 
-        long gcd = gcd(numerator, denominator);
+        this.numerator = numerator;
+        this.denominator = denominator;
 
-        this.numerator = numerator / gcd;
-        this.denominator = denominator / gcd;
+        reduce();
     }
 
     /**
@@ -81,6 +82,18 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         m = Math.abs(m);
         n = Math.abs(n);
         return m * (n / gcd(m, n));
+    }
+
+    /**
+     * Reduziert diese rationale Zahl, indem sowohl der Zähler als auch der
+     * Nenner durch ihren größten gemeinsamen Teiler dividiert werden.
+     */
+    private void reduce() {
+        if (numerator != 0) {
+            long common = gcd(Math.abs(numerator), denominator);
+            numerator = numerator / common;
+            denominator = denominator / common;
+        }
     }
 
     /**
