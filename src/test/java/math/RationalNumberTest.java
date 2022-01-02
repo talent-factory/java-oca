@@ -10,12 +10,24 @@ class RationalNumberTest {
 
     @Test
     void add() {
+        assertEquals(new RationalNumber(2),
+                RationalNumber.ZERO.add(new RationalNumber(2)));
+        assertEquals(new RationalNumber(3),
+                new RationalNumber(3).add(ZERO));
         assertEquals(new RationalNumber(3),
                 new RationalNumber(1).add(new RationalNumber(2)));
-        assertEquals("3", new RationalNumber(2).add(new RationalNumber(1)).toString());
-        assertEquals("5/6", new RationalNumber(1, 3).add(new RationalNumber(1, 2)).toString());
-        assertEquals("1/6", new RationalNumber(-1, 3).add(new RationalNumber(1, 2)).toString());
-        assertEquals("-1/6", new RationalNumber(1, 3).add(new RationalNumber(1, -2)).toString());
+        assertEquals(new RationalNumber(3),
+                new RationalNumber(2)
+                        .add(new RationalNumber(1)));
+        assertEquals("5/6",
+                new RationalNumber(1, 3)
+                        .add(new RationalNumber(1, 2)).toString());
+        assertEquals("1/6",
+                new RationalNumber(-1, 3)
+                        .add(new RationalNumber(1, 2)).toString());
+        assertEquals("-1/6",
+                new RationalNumber(1, 3)
+                        .add(new RationalNumber(1, -2)).toString());
     }
 
     @Test
