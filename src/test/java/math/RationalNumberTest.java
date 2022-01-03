@@ -3,6 +3,7 @@ package math;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static math.RationalNumber.ONE;
 import static math.RationalNumber.ZERO;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -48,9 +49,7 @@ class RationalNumberTest {
 
     @Test
     void pow() {
-        assertEquals("1",
-                new RationalNumber(+1, 3)
-                        .pow(0).toString());
+        assertEquals(ONE, new RationalNumber(+1, 3).pow(0));
         assertEquals("1/9",
                 new RationalNumber(+1, 3)
                         .pow(2).toString());
@@ -70,7 +69,7 @@ class RationalNumberTest {
         assertEquals("-7/6",
                 new RationalNumber(-1)
                         .divide(new RationalNumber(6, 7)).toString());
-        assertEquals("0", ZERO.divide(new RationalNumber(6, 7)).toString());
+        assertEquals(ZERO, ZERO.divide(new RationalNumber(6, 7)));
     }
 
     @Test
@@ -103,7 +102,7 @@ class RationalNumberTest {
     @Test
     @DisplayName("toString()")
     void testToString() {
-        assertEquals("0", new RationalNumber(0).toString());
+        assertEquals(ZERO, new RationalNumber(0));
         assertEquals("-3", new RationalNumber(-3).toString());
         assertEquals("3", new RationalNumber(+3).toString());
         assertEquals("2/3", new RationalNumber(2, 3).toString());
@@ -112,7 +111,7 @@ class RationalNumberTest {
         assertEquals("-2/3", new RationalNumber(2, -3).toString());
         assertEquals("5", new RationalNumber(25, 5).toString());
         assertEquals("1/5", new RationalNumber(5, 25).toString());
-        assertEquals("0", new RationalNumber(0, 6).toString());
+        assertEquals(ZERO, new RationalNumber(0, 6));
     }
 
     @Test
