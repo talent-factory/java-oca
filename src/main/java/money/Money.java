@@ -1,9 +1,7 @@
 package money;
 
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Objects;
+import lombok.NonNull;
 
 /**
  * Abbild eines Geld-Objektes.
@@ -43,7 +41,7 @@ public class Money {
      * @param amount   Wert
      * @param currency Währung
      */
-    public Money(double amount, @NotNull Currency currency) {
+    public Money(double amount, @NonNull Currency currency) {
         if (amount < 0)
             throw new MoneyException("Zero amount values not allowed.", this);
         this.amount = round(amount, 2);

@@ -1,7 +1,10 @@
 package graphics;
 
+import lombok.Data;
+
 import java.awt.*;
 
+@Data
 public abstract class Figure {
 
     /**
