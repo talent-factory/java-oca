@@ -1,6 +1,5 @@
 package ch05;
 
-import edu.princeton.stdlib.StdOut;
 import lombok.Data;
 
 @SuppressWarnings("all")
@@ -21,16 +20,16 @@ public class CallMethod {
     public static void main(String[] args) {
 
         int value = 57;
-        StdOut.printf("Value: %d\n", value); // 57
+        System.out.printf("Value: %d\n", value); // 57
 
         increaseValue(value);
-        StdOut.printf("Value: %d\n", value); // 57
+        System.out.printf("Value: %d\n", value); // 57
 
         Member member = new Member();
-        StdOut.println(member);              // Hallo
+        System.out.println(member);              // Hallo
 
         changeMember(member);
-        StdOut.println(member);              // Daniel
+        System.out.println(member);              // Daniel
     }
 
     @Data

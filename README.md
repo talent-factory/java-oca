@@ -31,3 +31,11 @@ tätigen.
 - Umwandlung und Zerlegung Datum und Zeit Collections
 - Listen und Mengen
 - Methoden Lambda Ausdrücke Mit Java zeichnen Java Programme selbständig erstellen
+
+---
+
+### Installation
+
+In diesem Moduel referenzieren wir ein Externes Projekt (IntroCS).
+
+`$ git clone --recursive git@gitlab.com:talent-factory/public/java-oca.git`

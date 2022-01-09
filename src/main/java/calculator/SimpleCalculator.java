@@ -47,8 +47,7 @@ public class SimpleCalculator {
         display = new JTextField(10);
         display.setFont(FONT.deriveFont(Font.PLAIN));
         display.setHorizontalAlignment(SwingConstants.RIGHT);
-        // display.setText("0.0");
-
+        display.setText("0.0");
         JPanel buttonPanel = new JPanel(new GridLayout(LABELS.length, LABELS[0].length));
 
         for (String[] buttonText : LABELS) {

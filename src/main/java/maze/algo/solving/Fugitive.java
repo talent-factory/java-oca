@@ -146,7 +146,7 @@ public class Fugitive {
 
     /**
      * Converts a node back to the cell format.
-     * Cell type is escape path.
+     * ConsoleCell type is escape path.
      *
      * @param node a given node
      * @return a converted cell

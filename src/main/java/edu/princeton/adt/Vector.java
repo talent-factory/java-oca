@@ -1,7 +1,4 @@
 package edu.princeton.adt;
-
-import edu.princeton.stdlib.StdOut;
-
 /*
  *  Compilation:  javac Vector.java
  *  Execution:    java Vector
@@ -56,30 +53,15 @@ public class Vector {
         Vector x = new Vector(xdata);
         Vector y = new Vector(ydata);
 
-        StdOut.println("x        =  " + x);
-        StdOut.println("y        =  " + y);
-        StdOut.println("x + y    =  " + x.plus(y));
-        StdOut.println("10x      =  " + x.scale(10.0));
-        StdOut.println("|x|      =  " + x.magnitude());
-        StdOut.println("<x, y>   =  " + x.dot(y));
-        StdOut.println("|x - y|  =  " + x.minus(y).magnitude());
+        System.out.println("x        =  " + x);
+        System.out.println("y        =  " + y);
+        System.out.println("x + y    =  " + x.plus(y));
+        System.out.println("10x      =  " + x.scale(10.0));
+        System.out.println("|x|      =  " + x.magnitude());
+        System.out.println("<x, y>   =  " + x.dot(y));
+        System.out.println("|x - y|  =  " + x.minus(y).magnitude());
     }
 
-    // create a vector from either an array or a vararg list
-    // this constructor uses Java's vararg syntax to support
-    // a constructor that takes a variable number of arguments, such as
-    // Vector x = new Vector(1.0, 2.0, 3.0, 4.0);
-    // Vector y = new Vector(5.0, 2.0, 4.0, 1.0);
-/*
-    public Vector(double... data) {
-        n = data.length;
-
-        // defensive copy so that client can't alter our copy of data[]
-        this.data = new double[n];
-        for (int i = 0; i < n; i++)
-            this.data[i] = data[i];
-    }
-*/
     // return the length of the vector
     public int length() {
         return n;

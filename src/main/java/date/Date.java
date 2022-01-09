@@ -2,18 +2,12 @@ package date;
 
 import lombok.Getter;
 
-import java.time.LocalDate;
-
 @Getter
 public class Date {
 
     private Day day;
     private Month month;
     private Year year;
-
-    public Date() {
-
-    }
 
     /**
      * Erstellen eines neuen Datumsobjektes
@@ -36,8 +30,6 @@ public class Date {
     }
 
     public Date add(int day) {
-
-        LocalDate mydate;
 
         Date result = null;
         if (day < 29)
@@ -75,7 +67,6 @@ public class Date {
     private boolean isValid(Day day, Month month, Year year) {
 
         boolean valid = true;
-        boolean leapYear = false;
 
         switch (month) {
             case APR:
@@ -87,25 +78,30 @@ public class Date {
                 break;
 
             case FEB:
-
-                if (year.getYear() % 4 == 0)
-                    leapYear = true;
-
-                if (year.getYear() % 100 == 0)
-                    leapYear = false;
-
-                if (year.getYear() % 400 == 0)
-                    leapYear = true;
-
-                if (day.getDay() > 29)
+                if (day.getDay() > 28 && !isLeapYear(year.getYear()))
                     valid = false;
-                else {
-
-                    if (day.getDay() > 28 && !leapYear)
-                        valid = false;
-                }
         }
 
         return valid;
+    }
+
+    /**
+     * Berechnen eines Schaltjahres.
+     *
+     * @param year ist dies ein Schaltjahr
+     * @return TRUE, falls es sich um ein Schaltjahr handelt
+     */
+    public boolean isLeapYear(int year) {
+        boolean leapYear = false;
+        if (year % 4 == 0)
+            leapYear = true;
+
+        if (year % 100 == 0)
+            leapYear = false;
+
+        if (year % 400 == 0)
+            leapYear = true;
+
+        return leapYear;
     }
 }

@@ -1,6 +1,6 @@
 package aufgaben.a3_32;
 
-import stdlib.IOTools;
+import static edu.stdlib.IOTools.*;
 
 public class Aufgabe {
 
@@ -9,7 +9,7 @@ public class Aufgabe {
         int row, col;
         int height;
 
-        height = IOTools.readInteger("Anzahl der Zeilen: ");
+        height = readInteger("Anzahl der Zeilen: ");
 
         for (row = 0; row < height; row++) {
 

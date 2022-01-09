@@ -1,6 +1,6 @@
 package aufgaben.a3_24;
 
-import stdlib.IOTools;
+import static edu.stdlib.IOTools.*;
 
 /**
  * Schreiben Sie ein Programm, das mit Hilfe geschachtelter Schleifen ein
