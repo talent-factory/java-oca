@@ -1,6 +1,6 @@
 import java.io.PrintStream;
 
-import static stdlib.IOTools.readDouble;
+import static edu.stdlib.IOTools.*;
 
 public class IOToolsExample {
 
@@ -27,7 +27,7 @@ public class IOToolsExample {
             out.println("c = " + c);
         }
 
-        out.println("alpha = " + Math.toDegrees(Math.asin(a/c)));
-        out.println("beta = " + Math.toDegrees(Math.asin(b/c)));
+        out.println("alpha = " + Math.toDegrees(Math.asin(a / c)));
+        out.println("beta = " + Math.toDegrees(Math.asin(b / c)));
     }
 }

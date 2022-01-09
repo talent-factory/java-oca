@@ -25,12 +25,12 @@ import java.util.StringTokenizer;
 
 /**
  * Diese Klasse stellt einige einfache Methoden zum Einlesen von der Tastatur
- * zur Verf&uuml;gung. Es werden diverse Werte von der Tastatur eingelesen, die
+ * zur Verfügung. Es werden diverse Werte von der Tastatur eingelesen, die
  * jeweils durch ein Leerzeichen, einen Tabstop oder ein Zeilenendezeichen
  * getrennt sein m&uuml;ssen.
  *
  * @author Jens Scheffler, Dietmar Ratz
- * @version 2.01 Neue Fassung f&uuml;r <I>Grundkurs Programmieren in Java</I>
+ * @version 2.01 Neue Fassung für <I>Grundkurs Programmieren in Java</I>
  */
 @SuppressWarnings("unused")
 public class IOTools {

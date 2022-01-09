@@ -1,14 +1,12 @@
 package loops;
 
-import stdlib.IOTools;
-
-import static java.lang.System.out;
+import static edu.stdlib.IOTools.*;
 
 public class WhileLoop {
 
     public static void main(String[] args) {
 
-        int value = IOTools.readInt("Bitte eine ganze Zahl eingeben: ");
+        int value = readInt("Bitte eine ganze Zahl eingeben: ");
 
         /*
          * Ausgeben der Zahlen (eine Zahl pro Zeile) 0 .. value -1
@@ -18,8 +16,8 @@ public class WhileLoop {
 
         // 0 .. n
         while (i < value) {
-            out.print(i++ + " ");
+            System.out.print(i++ + " ");
         }
-        out.println("\nDone.");
+        System.out.println("\nDone.");
     }
 }
