@@ -1,8 +1,9 @@
-package inheritance;
+package _9inheritance;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("all")
 public class Manager extends Employee implements Interviewer, Trainable {
 
     private final List<Employee> employees = new ArrayList<>();

@@ -1,4 +1,4 @@
-package inheritance;
+package _9inheritance;
 
 import lombok.Getter;
 import lombok.Setter;

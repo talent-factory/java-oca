@@ -1,5 +1,6 @@
-package inheritance;
+package _9inheritance;
 
+@SuppressWarnings("all")
 public class Programmer extends Employee {
 
     private String[] programmingLanguages;
