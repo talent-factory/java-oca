@@ -1,7 +1,7 @@
 package inout;
 
-import edu.princeton.stdlib.StdIn;
-import edu.princeton.stdlib.StdOut;
+import edu.princeton.cs.stdlib.StdIn;
+import edu.princeton.cs.stdlib.StdOut;
 
 public class Input {
 

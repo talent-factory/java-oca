@@ -1,7 +1,7 @@
 package exercise.pascal;
 
-import edu.princeton.stdlib.StdIn;
-import edu.princeton.stdlib.StdOut;
+import edu.princeton.cs.stdlib.StdIn;
+import edu.princeton.cs.stdlib.StdOut;
 
 /**
  * <b>Aufgabe</b>

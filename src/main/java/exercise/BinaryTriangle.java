@@ -1,7 +1,7 @@
 package exercise;
 
-import edu.princeton.stdlib.StdIn;
-import edu.princeton.stdlib.StdOut;
+import edu.princeton.cs.stdlib.StdIn;
+import edu.princeton.cs.stdlib.StdOut;
 
 /**
  * <b>Aufgabe 2:    </b>
@@ -32,6 +32,7 @@ public class BinaryTriangle {
         var flag = false;
         for (var y = 0; y < number; y++) {
             for (var x = 0; x < (y + 1); x++) {
+                //noinspection AssignmentUsedAsCondition
                 StdOut.print((flag = !flag) ? '1' : '0');
             }
             StdOut.println();
