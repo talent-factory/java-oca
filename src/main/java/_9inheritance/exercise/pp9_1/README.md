@@ -1,4 +1,4 @@
-# Aufgabe 
+# Programming Project
 
 Write a class called `MonetaryCoin` that is derived from the
 [Coin](../../../_5conditionals/Coin.java) class. Store an integer in the `MonetaryCoin` that represents 

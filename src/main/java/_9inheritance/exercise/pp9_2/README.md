@@ -1,4 +1,4 @@
-# Aufgabe
+# Programming Project
 
 Design and implement a set of classes that define the employees of
 a hospital: doctor, nurse, administrator, surgeon, receptionist, janitor,
