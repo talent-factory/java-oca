@@ -1,12 +1,12 @@
 package aufgaben.a3_32;
 
-import stdlib.IOTools;
+import static edu.stdlib.IOTools.*;
 
 public class Aufgabe {
 
     public static void main(String[] args) {
 
-        int height = IOTools.readInteger("Anzahl der Zeilen: ");
+        int height = readInteger("Anzahl der Zeilen: ");
 
         // TODO Your code goes here
     }

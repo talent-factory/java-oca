@@ -1,8 +1,8 @@
 package migros;
 
 import lombok.Data;
+import lombok.NonNull;
 import money.Money;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Allgemeine Definition eines Produktes.
@@ -44,7 +44,7 @@ public abstract class Product {
      * @return TRUE, falls der Hersteller des Produktes identisch ist.
      */
     @Override
-    public boolean equals(@NotNull Object other) {
+    public boolean equals(@NonNull Object other) {
         Product otherProduct = (Product) other;
         return brand.equals(otherProduct.getBrand());
     }

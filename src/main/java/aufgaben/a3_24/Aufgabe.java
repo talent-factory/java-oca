@@ -1,6 +1,6 @@
 package aufgaben.a3_24;
 
-import stdlib.IOTools;
+import static edu.stdlib.IOTools.*;
 
 /**
  * Schreiben Sie ein Programm, das mit Hilfe geschachtelter Schleifen ein
@@ -19,8 +19,7 @@ public class Aufgabe {
 
     public static void main(String[] args) {
 
-        System.out.print("Anzahl der Zeilen: ");
-        int rows = IOTools.readInt();
+        int rows = readInt("Anzahl der Zeilen: ");
 
         // TODO Your code goes here
     }
