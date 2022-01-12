@@ -14,9 +14,15 @@ public class Engineer extends Employee {
         super(name, employeeNumber);
     }
 
+    /**
+     * Der Mitarbeiter bekommt eine Lohnerhöhung, wobei die Implementations selbst
+     * in den jeweiligen Subklassen implementiert wird. Mit dieser Funktion zeigen wir
+     * eine wichtige Funktionalität:
+     * <a href="https://de.wikipedia.org/wiki/Polymorphie_(Programmierung)">Polimorphie</a>.
+     */
     @Override
     public void raiseSalary() {
-        super.setSalary(super.getSalary() * 1.1);
+        salary *= 1.1;
     }
 
     public void add(String skill) {
