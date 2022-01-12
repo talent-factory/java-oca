@@ -2,9 +2,13 @@ package _9inheritance;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import lombok.extern.java.Log;
 
+import java.util.logging.Level;
+
 @Log
+@ToString(callSuper = true)
 public abstract class Employee extends Person {
 
     @Getter
@@ -20,9 +24,10 @@ public abstract class Employee extends Person {
 
     @Getter
     private final int employeeNumber;
+
     @Getter
     @Setter
-    private double salary;
+    protected double salary;
 
     public Employee(String name, int employeeNumber) {
         setName(name);

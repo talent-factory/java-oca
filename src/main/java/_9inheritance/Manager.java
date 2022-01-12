@@ -1,12 +1,17 @@
 package _9inheritance;
 
+import lombok.ToString;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 @SuppressWarnings("all")
+@ToString(callSuper = true)
 public class Manager extends Employee implements Interviewer, Trainable {
 
-    private final List<Employee> employees = new ArrayList<>();
+    private final Set<Employee> employees = new TreeSet<>();
 
     public Manager(String name, int employeeNumber) {
         super(name, employeeNumber);
@@ -32,7 +37,7 @@ public class Manager extends Employee implements Interviewer, Trainable {
 
     @Override
     public void raiseSalary() {
-        super.setSalary(super.getSalary() * 1.1);
+        salary *= 1.5;
     }
 
     /**

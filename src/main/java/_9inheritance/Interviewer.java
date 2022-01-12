@@ -2,9 +2,9 @@ package _9inheritance;
 
 import java.time.LocalDateTime;
 
-interface Interviewer {
+public interface Interviewer {
 
-    int MIN_SAL = 9999;
+    double MIN_SAL = 9_999;
 
     static void bookConferenceRoom(LocalDateTime dateTime, int duration) {
         System.out.println("Interview scheduled on:   " + dateTime);
