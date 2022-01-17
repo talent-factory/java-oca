@@ -19,8 +19,7 @@ public class Aufgabe {
 
     public static void main(String[] args) {
 
-        System.out.print("Anzahl der Zeilen: ");
-        int rows = IOTools.readInt();
+        int rows = readInt("Anzahl der Zeilen: ");
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < i + 1; j++)
