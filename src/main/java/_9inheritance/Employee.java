@@ -10,14 +10,17 @@ import java.util.Set;
 @Log
 public abstract class Employee extends Person {
 
-    @Getter
-    private static int counter = 0;
-
     /**
      * Diese Menge wird zur Überprüfung bereits vorhandener Mitarbeiternummern
      * verwendet.
      */
     private static final Set<Integer> usedEmployeeNumbers = new HashSet<>();
+
+    /**
+     * Wie viele Objekte haben wir instanziiert?
+     */
+    @Getter
+    static int counter = 0;
 
     /*
      * Dieser statische Initializerblock wird nur 1x ausgeführt, nachdem die

@@ -1,5 +1,6 @@
 package _9inheritance;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -9,6 +10,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class EmployeeTest {
 
     private Employee employee;
+
+    @BeforeEach
+    public void setUp() {
+        Employee.counter = 0;
+    }
 
     @Test
     @DisplayName("Employee(\"Daniel\", 4711)")
@@ -23,10 +29,10 @@ class EmployeeTest {
     @DisplayName("Employee.counter")
     public void testCounter() {
         employee = new MyEmployee("Daniel", 4712);
-        assertEquals(2, Employee.getCounter());
+        assertEquals(1, Employee.counter);
 
         employee = new MyEmployee("Daniel", 4713);
-        assertEquals(3, Employee.getCounter());
+        assertEquals(2, Employee.counter);
     }
 
     @Test
@@ -46,7 +52,7 @@ class EmployeeTest {
 
         @Override
         public void raiseSalary() {
-
+            throw new IllegalCallerException("Not implementetd yet");
         }
     }
 

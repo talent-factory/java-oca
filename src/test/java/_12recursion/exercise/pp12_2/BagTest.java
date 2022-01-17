@@ -31,7 +31,8 @@ class BagTest {
     void add() {
         bag = new Bag(1);
         bag.add(2);
-        assertEquals(2, bag.size());
+        bag.add(3);
+        assertEquals(3, bag.size());
     }
 
     @Test
