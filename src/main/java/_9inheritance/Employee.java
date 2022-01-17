@@ -5,8 +5,6 @@ import lombok.Setter;
 import lombok.ToString;
 import lombok.extern.java.Log;
 
-import java.util.logging.Level;
-
 @Log
 @ToString(callSuper = true)
 public abstract class Employee extends Person {
