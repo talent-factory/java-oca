@@ -4,11 +4,20 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.java.Log;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Log
 public abstract class Employee extends Person {
 
     @Getter
     private static int counter = 0;
+
+    /**
+     * Diese Menge wird zur Überprüfung bereits vorhandener Mitarbeiternummern
+     * verwendet.
+     */
+    private static final Set<Integer> usedEmployeeNumbers = new HashSet<>();
 
     /*
      * Dieser statische Initializerblock wird nur 1x ausgeführt, nachdem die
@@ -26,7 +35,11 @@ public abstract class Employee extends Person {
 
     public Employee(String name, int employeeNumber) {
         setName(name);
+        if (usedEmployeeNumbers.contains(employeeNumber))
+            throw new IllegalArgumentException("EmployeeNumber already used");
+
         this.employeeNumber = employeeNumber;
+        usedEmployeeNumbers.add(employeeNumber);
         counter++;
         log.info("Employee #" + counter + " initialized: " + name);
     }
