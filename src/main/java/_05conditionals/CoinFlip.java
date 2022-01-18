@@ -1,4 +1,4 @@
-package _5conditionals;
+package _05conditionals;
 
 /**
  * Demonstrates the use of an if-else statement.
