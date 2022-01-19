@@ -1,4 +1,4 @@
-package calculator;
+package _30graphics.calculator;
 
 import javax.swing.*;
 import java.awt.*;
