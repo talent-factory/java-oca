@@ -1,5 +1,7 @@
 package _21function;
 
+import org.apache.commons.codec.language.ColognePhonetic;
+
 /**
  * Soundex ist ein phonetischer Algorithmus zur Indizierung von Wörtern und
  * Phrasen nach ihrem Klang in der englischen Sprache. Gleichklingende Wörter
@@ -48,8 +50,18 @@ public class Soundex {
     }
 
     public static void main(String[] args) {
+
+        System.out.println("Eigene soundex() Funktion");
         for (String word : words) {
             System.out.format("%10s - %s\n", word, encode(word));
         }
+
+        ColognePhonetic apache = new ColognePhonetic();
+
+        System.out.println("\nUnd nun Kölner Phonetik");
+        for (String word : words) {
+            System.out.format("%10s - %s\n", word, apache.encode(word));
+        }
+
     }
 }
