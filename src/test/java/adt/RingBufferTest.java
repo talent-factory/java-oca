@@ -8,11 +8,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RingBufferTest {
 
-    private RingBuffer buffer;
+    private RingBuffer<Integer> buffer;
 
     @BeforeEach
     public void setUp() {
-        buffer = new RingBuffer();
+        buffer = new RingBuffer<>();
     }
 
     @Test
@@ -22,16 +22,11 @@ class RingBufferTest {
     }
 
     @Test
-    @DisplayName("Size of default RingBuffer")
-    public void size() {
-        assertEquals(1_000, buffer.size());
-    }
-
-    @Test
     @DisplayName("Size of RingBuffer(3)")
     public void sizeThree() {
-        buffer = new RingBuffer(3);
-        assertEquals(3, buffer.size());
+        buffer = new RingBuffer<>(3);
+        assertEquals(0, buffer.size());
+        assertTrue(buffer.isEmpty());
     }
 
     @Test
@@ -53,19 +48,8 @@ class RingBufferTest {
     @Test
     @DisplayName("Remove from empty buffer")
     public void removeEmpty() {
-        buffer = new RingBuffer(3);
+        buffer = new RingBuffer<>(3);
         assertNull(buffer.remove());
-    }
-
-    @Test
-    @DisplayName("Max entries added")
-    public void addMultipleEntries() {
-        int SIZE = 300;
-        buffer = new RingBuffer(SIZE);
-        for (int i = 0; i < SIZE; i++) {
-            assertTrue(buffer.add(1));
-        }
-        assertFalse(buffer.add(1));
     }
 
 }
