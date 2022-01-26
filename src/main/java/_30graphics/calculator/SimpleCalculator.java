@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Einfacher Taschenrechner
+ * Einfacher Taschenrechner, welcher dir Grundoperationen abdeckt.
  */
 public class SimpleCalculator {
 
