@@ -94,11 +94,11 @@ class MoneyTest {
 
     @Test
     @DisplayName("Money(5.0, null)")
-    @SuppressWarnings("ConstantConditions")
     void testNullValues() {
-        assertThrows(IllegalArgumentException.class,
+        Exception exception = assertThrows(NullPointerException.class,
                 () -> new Money(5.00, null)
         );
+        assertEquals("Currency must be defined.", exception.getMessage());
     }
 
     @Test

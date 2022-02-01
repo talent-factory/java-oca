@@ -5,9 +5,9 @@ import lombok.Getter;
 @Getter
 public class Date {
 
-    private Day day;
-    private Month month;
-    private Year year;
+    private final Day day;
+    private final Month month;
+    private final Year year;
 
     /**
      * Erstellen eines neuen Datumsobjektes
@@ -18,7 +18,7 @@ public class Date {
      */
     public Date(Day day, Month month, Year year) {
         if (!isValid(day, month, year))
-            throw new IllegalArgumentException("Illegal date provided");
+            throw new IllegalArgumentException("Illegal date provided.");
 
         this.day = day;
         this.year = year;
@@ -73,13 +73,13 @@ public class Date {
             case JUN:
             case SEP:
             case NOV:
-                if (day.getDay() == 31)
-                    valid = false;
+                if (day.getDay() == 31) return false;
                 break;
 
             case FEB:
-                if (day.getDay() > 28 && !isLeapYear(year.getYear()))
-                    valid = false;
+                if (day.getDay() <= 28) return true;
+                if (day.getDay() == 29 && isLeapYear(year.getYear())) return true;
+                valid = false;
         }
 
         return valid;
@@ -92,15 +92,11 @@ public class Date {
      * @return TRUE, falls es sich um ein Schaltjahr handelt
      */
     public boolean isLeapYear(int year) {
-        boolean leapYear = false;
-        if (year % 4 == 0)
-            leapYear = true;
+        boolean leapYear = year % 4 == 0;
 
-        if (year % 100 == 0)
-            leapYear = false;
+        if (year % 100 == 0) leapYear = false;
 
-        if (year % 400 == 0)
-            leapYear = true;
+        if (year % 400 == 0)  leapYear = true;
 
         return leapYear;
     }

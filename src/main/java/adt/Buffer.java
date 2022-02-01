@@ -1,36 +1,55 @@
 package adt;
 
+import java.util.Iterator;
+
 /**
  * Generelle Beschreibung eines Datenspeichers.
  */
 public interface Buffer<T> extends Iterable<T> {
 
     /**
-     * Hinzufügen eins neuen Elemets in der Datenstruktur.
+     * Hinzufügen eins neuen Elementes in der Datenstruktur. Elemente mit dem
+     * Wert {@code null} werden nicht akzeptiert.
      *
-     * @param item hinzuzufügendes Element
+     * @param element hinzuzufügendes Element
      */
-    void add(T item);
+    void add(T element);
 
     /**
      * Entfernen eines Elements aus der Datenstruktur
      *
-     * @return element aus der Datenstruktur
+     * @return Element aus der Datenstruktur
      */
     T remove();
 
     /**
-     * Hat es elemente in der Datenstruktur
+     * Hat es Elemente in der Datenstruktur
      *
      * @return {@code true}, falls die Datenstruktur leer ist
      */
-    boolean isEmpty();
+    default boolean isEmpty() {
+        Iterator<T> iterator = this.iterator();
+        return !iterator.hasNext();
+    }
 
     /**
-     * Aktuelle Anzahl element in der Datenstruktur.
+     * Aktuelle Anzahl Elemente in der Datenstruktur.
      *
      * @return aktuelle Grösse der Datenstruktur.
      */
     int size();
 
+    /**
+     * Überprüft, ab der gesuchte Wert in der Datenstruktur vorhanden ist.
+     *
+     * @param element gesuchter Wert
+     * @return {@code true}, falls der gesuchte Wert vorhanden ist
+     */
+    default boolean contains(T element) {
+        for (T current : this) {
+            if (current.equals(element))
+                return true;
+        }
+        return false;
+    }
 }

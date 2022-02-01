@@ -1,15 +1,14 @@
 package adt;
 
-import lombok.NonNull;
-
 import java.util.Iterator;
+import java.util.Objects;
 
 /**
  * Implementation eines RungBuffers
  */
 public class RingBuffer<T> implements Buffer<T> {
 
-    public final int CAPACITY;
+    private final int CAPACITY;
 
     private final T[] buffer;
     private int front = 0;
@@ -40,13 +39,15 @@ public class RingBuffer<T> implements Buffer<T> {
     }
 
     /**
-     * Hinzufügen eines neuen Elements in unsere FIFO Queue.
+     * Hinzufügen eins neuen Elementes in der Datenstruktur. Elemente mit dem
+     * Wert {@code null} werden nicht akzeptiert.
      *
-     * @param item hinzuzufügendes Element
+     * @param element hinzuzufügendes Element
      */
     @Override
-    public void add(@NonNull T item) {
-        buffer[rear] = item;
+    public void add(T element) {
+        Objects.requireNonNull(element);
+        buffer[rear] = element;
         rear = increment(rear);
     }
 
@@ -62,9 +63,9 @@ public class RingBuffer<T> implements Buffer<T> {
     }
 
     /**
-     * Entfernen des nächsten Elemenst aus unserer FIFO Queue.
+     * Entfernen des nächsten Elementes aus unserer FIFO Queue.
      *
-     * @return entferntes Element
+     * @return das soeben gelöschte Element
      */
     @Override
     public T remove() {
@@ -72,16 +73,6 @@ public class RingBuffer<T> implements Buffer<T> {
         buffer[front] = null;
         front = increment(front);
         return value;
-    }
-
-    /**
-     * Hat es elemente in der Datenstruktur
-     *
-     * @return {@code true}, falls die Datenstruktur leer ist
-     */
-    @Override
-    public boolean isEmpty() {
-        return front == rear;
     }
 
     /**
@@ -105,7 +96,7 @@ public class RingBuffer<T> implements Buffer<T> {
     }
 
     private class RingBufferIterator implements Iterator<T> {
-        private int i = front;
+        private int current = front;
 
         /**
          * Returns {@code true} if the iteration has more elements.
@@ -116,7 +107,7 @@ public class RingBuffer<T> implements Buffer<T> {
          */
         @Override
         public boolean hasNext() {
-            return i != rear;
+            return current != rear;
         }
 
         /**
@@ -127,7 +118,7 @@ public class RingBuffer<T> implements Buffer<T> {
          */
         @Override
         public T next() {
-            return buffer[i++];
+            return buffer[current++];
         }
     }
 }
