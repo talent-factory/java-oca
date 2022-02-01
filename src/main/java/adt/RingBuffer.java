@@ -8,7 +8,7 @@ import java.util.Objects;
  */
 public class RingBuffer<T> implements Buffer<T> {
 
-    public final int CAPACITY;
+    private final int CAPACITY;
 
     private final T[] buffer;
     private int front = 0;
