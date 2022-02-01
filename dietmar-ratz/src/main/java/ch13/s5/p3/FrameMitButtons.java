@@ -18,8 +18,9 @@ public class FrameMitButtons extends JFrame {
 
         // Erzeuge die Button-Objekte
         for (int i = 0; i < 4; i++) {
-            b[i] = new JButton("Taste " + (i + 1));
+            b[i] = new JButton("" + (i + 1));
             b[i].setFont(new Font("SansSerif", Font.ITALIC, 24));
+            b[i].addActionListener(x -> System.out.println(x.getActionCommand()));
         }
         // Fuege die Buttons dem Frame hinzu
         for (int i = 0; i < 4; i++) {
@@ -34,4 +35,5 @@ public class FrameMitButtons extends JFrame {
         fenster.setVisible(true);
         fenster.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
+
 }

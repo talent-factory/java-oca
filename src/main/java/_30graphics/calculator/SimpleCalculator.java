@@ -1,10 +1,10 @@
-package calculator;
+package _30graphics.calculator;
 
 import javax.swing.*;
 import java.awt.*;
 
 /**
- * Einfacher Taschenrechner
+ * Einfacher Taschenrechner, welcher dir Grundoperationen abdeckt.
  */
 public class SimpleCalculator {
 
@@ -75,8 +75,6 @@ public class SimpleCalculator {
         char c = actionCommand.charAt(0);
 
         // TODO
-        //   Aktuell findet noch keine Berechnung statt. Es wird lediglich der
-        //   ganzzahlige Wert dargestellt.
         if (c >= '0' && c <= '9') { // Character.isDigit(c);
             value = value * 10 + (c - '0');
             display.setText("" + value);

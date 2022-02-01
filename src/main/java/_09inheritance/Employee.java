@@ -1,11 +1,9 @@
-package _9inheritance;
+package _09inheritance;
 
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.extern.java.Log;
-
-import java.util.logging.Level;
 
 @Log
 @ToString(callSuper = true)

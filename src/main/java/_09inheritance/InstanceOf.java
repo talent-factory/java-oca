@@ -1,4 +1,4 @@
-package _9inheritance;
+package _09inheritance;
 
 public class InstanceOf {
 
