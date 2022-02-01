@@ -1,6 +1,7 @@
 package date;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,13 +31,11 @@ class DateTest {
     }
 
     @Test
+    @DisplayName("Date(30, Month.FEB, 2020)")
     public void test3() {
-
-        assertThrows(IllegalArgumentException.class,
-                () -> date = new Date(
-                        30,
-                        Month.FEB,
-                        2020));
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> date = new Date(30, Month.FEB, 2020));
+        assertEquals("Illegal date provided.", exception.getMessage());
     }
 
     @Test
