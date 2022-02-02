@@ -6,7 +6,7 @@ import java.util.Objects;
 /**
  * Implementation eines RungBuffers
  */
-public class RingBuffer<T> implements Buffer<T> {
+public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
 
     private final int CAPACITY;
 
@@ -32,7 +32,7 @@ public class RingBuffer<T> implements Buffer<T> {
      *
      * @param capacity gewünschte Grösse des RingBuffers
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings("all")
     public RingBuffer(final int capacity) {
         this.buffer = (T[]) new Object[capacity];
         this.CAPACITY = capacity;

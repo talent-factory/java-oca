@@ -5,7 +5,7 @@ import java.util.Iterator;
 /**
  * Generelle Beschreibung eines Datenspeichers.
  */
-public interface Buffer<T> extends Iterable<T> {
+public interface Buffer<T extends Comparable<T>> extends Iterable<T> {
 
     /**
      * Hinzufügen eins neuen Elementes in der Datenstruktur. Elemente mit dem

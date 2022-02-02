@@ -5,9 +5,10 @@ import lombok.NonNull;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 @SuppressWarnings("unchecked")
-public class LinkedList<T> implements Buffer<T> {
+public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
 
     private Node<T> root;
     private int size;
@@ -27,12 +28,24 @@ public class LinkedList<T> implements Buffer<T> {
             root = new Node<>(element);
             return;
         }
+        Node<T> parent, current = root;
+        do {
+            int cmp = current.object.compareTo(element);
+            if (cmp == 0) return; // ignore identical objects
+            else {
+                parent = current;
+                current = (cmp > 0) ? null : current.next;
+            }
+        } while (current != null);
 
-        Node<T> current = root;
-        while (current.next != null) {
-            current = current.next;
+        Node<T> node = new Node<>(element);
+        if (parent.object.compareTo(element) > 0) {
+            node.next = parent;
+            if (root == node.next)
+                root = node;
+        } else {
+            node.next= parent.next;
         }
-        current.next = new Node<>(element);
     }
 
     /**
