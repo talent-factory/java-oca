@@ -1,6 +1,7 @@
 package graphics.v3;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Compositum extends Container {
 
@@ -16,12 +17,10 @@ public class Compositum extends Container {
      */
     @Override
     public void setLocation(int x, int y) {
-        super.setLocation(x, y);
-        for (Component component : getComponents()) {
+        for (Component component : getAllComponents()) {
             if (component instanceof Figure figure) {
                 figure.setLocation(component.getX() + x, component.getY() + y);
-                if (component instanceof Line) {
-                    Line line = (Line) figure;
+                if (component instanceof Line line) {
                     line.getEnd().setLocation(
                             line.getEnd().getX() + x,
                             line.getEnd().getY() + y);
@@ -29,4 +28,21 @@ public class Compositum extends Container {
             }
         }
     }
+
+    /**
+     * Liefert alle Komponenten in unserer rekursiven Struktur.
+     *
+     * @return Liste aller Komponenten
+     */
+    public ArrayList<Component> getAllComponents() {
+        Component[] components = getComponents();
+        ArrayList<Component> list = new ArrayList<>();
+        for (Component component : components) {
+            list.add(component);
+            if (component instanceof Compositum container)
+                list.addAll(container.getAllComponents());
+        }
+        return list;
+    }
+
 }

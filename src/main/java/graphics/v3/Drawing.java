@@ -18,6 +18,11 @@ public class Drawing {
         content.add(circle);
         content.add(line);
 
+        Compositum c2 = new Compositum();
+        c2.add( new Circle(200, 200, 100));
+
+        content.add(c2);
+
         drawing.display();
         for (int i = 0; i < 100; i++) {
             content.setLocation(1, 1); // Move 1 Pixel

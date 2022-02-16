@@ -1,7 +1,9 @@
 package graphics.v3;
 
+
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 /**
  * Die Klasse Display stellt ein Fenster auf dem Bildschirm zur Verfügung, in welchem
@@ -59,12 +61,13 @@ public class Display extends JFrame {
      * @param graphics Referenz auf das Graphics-Objekt zum zeichnen.
      */
     private void draw(Graphics graphics) {
-        for (Component component : content.getComponents()) {
+        for (Component component : content.getAllComponents()) {
             if (component instanceof Figure figure) {
                 figure.draw(graphics);
             }
         }
     }
+
 
     /**
      * Zeichnet alle Figuren auf dem Display.
