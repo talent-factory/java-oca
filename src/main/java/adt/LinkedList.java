@@ -5,7 +5,6 @@ import lombok.NonNull;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 @SuppressWarnings("unchecked")
 public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
@@ -44,7 +43,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
             if (root == node.next)
                 root = node;
         } else {
-            node.next= parent.next;
+            node.next = parent.next;
         }
     }
 
@@ -96,10 +95,10 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         if (!(other instanceof LinkedList))
             return false;
 
-        if (size != ((LinkedList<T>)other).size())
+        if (size != ((LinkedList<T>) other).size())
             return false;
 
-        return toList().equals(((LinkedList<T>)other).toList());
+        return toList().equals(((LinkedList<T>) other).toList());
     }
 
     /**
