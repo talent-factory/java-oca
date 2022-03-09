@@ -7,12 +7,12 @@ import lombok.Data;
  */
 @Data
 public class Adresse {
-    private String name;
-    private String strasse;
-    private int hausnummer;
-    private int postleitzahl;
-    private String wohnort;
-    private String mail;
-    private String kommentar;
+    public String name;
+    public String strasse;
+    public int hausnummer;
+    public int postleitzahl;
+    public String wohnort;
+    public String mail;
+    public String kommentar;
 }
 
