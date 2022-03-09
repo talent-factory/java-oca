@@ -1,5 +1,6 @@
 package adt;
 
+import _40adt.RingBuffer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -40,7 +41,6 @@ class RingBufferTest {
     @Test
     @DisplayName("Add NULL element to our queue")
     public void addNull() {
-        //noinspection ConstantConditions
         assertThrows(NullPointerException.class,
                 () -> buffer.add(null));
     }
