@@ -10,18 +10,13 @@
     <version>1.0-SNAPSHOT</version>
 
     <organization>
-        <name>Talent Factory AG</name>
+        <name>Talent Factory</name>
         <url>https://www.talent-factory.ch/</url>
     </organization>
 
-    <modules>
-        <module>dirk-louis</module>
-        <module>dietmar-ratz</module>
-    </modules>
-
     <developers>
         <developer>
-            <organization>Talent Factory AG</organization>
+            <organization>Talent Factory</organization>
             <name>Daniel Senften</name>
             <email>daniel.senften@talent-factory.ch</email>
         </developer>

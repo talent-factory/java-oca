@@ -9,7 +9,7 @@ public class ConsoleBoard extends AbstractBoard {
      *
      * @param type
      */
-    public ConsoleBoard(GUIType type) {
+    public ConsoleBoard(UIType type) {
         super(type);
     }
 
