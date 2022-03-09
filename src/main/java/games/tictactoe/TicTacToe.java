@@ -16,9 +16,9 @@ public class TicTacToe {
     /**
      * Kunstruktore, welcher das komplette Spiel initialisiert.
      */
-    public TicTacToe(GUIType type) {
+    public TicTacToe(UIType type) {
 
-        board = (type == GUIType.Console)
+        board = (type == UIType.Console)
                 ? new ConsoleBoard(type)
                 : new SwingBoard(type);
         initGame();

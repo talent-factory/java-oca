@@ -11,7 +11,7 @@ public class SwingBoard extends AbstractBoard {
      *
      * @param type
      */
-    public SwingBoard(GUIType type) {
+    public SwingBoard(UIType type) {
         super(type);
 
         fenster.setTitle("TicTacToe");

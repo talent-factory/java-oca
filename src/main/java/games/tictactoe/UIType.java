@@ -1,6 +1,6 @@
 package games.tictactoe;
 
-public enum GUIType {
+public enum UIType {
     Console,
     Swing,
     FX;

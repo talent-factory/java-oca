@@ -17,11 +17,11 @@ public abstract class AbstractBoard {
     /**
      * Initiales, leeres Spielfeld.
      */
-    public AbstractBoard(GUIType type) {
+    public AbstractBoard(UIType type) {
         cells = new AbstractCell[ROWS][COLS];
         for (int row = 0; row < ROWS; row++)
             for (int col = 0; col < COLS; col++)
-                cells[row][col] = (type == GUIType.Console)
+                cells[row][col] = (type == UIType.Console)
                         ? new ConsoleCell()
                         : new SwingCell();
     }
