@@ -1,6 +1,7 @@
 package _40adt;
 
 import lombok.NonNull;
+import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -33,25 +34,25 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         do {
             cmp = current.object.compareTo(element);
             if (cmp == 0) return false; // ignore identical objects
-            else {
-                parent = current;
-                current = (cmp > 0) ? null : current.next;
-            }
+            parent = current;
+            current = (cmp > 0) ? null : current.next;
         } while (current != null);
 
         Node<T> node = new Node<>(element);
         if (cmp > 0) {
-            node.next = parent;
-            if (root == node.next)
-                root = node;
             node.prev = parent.prev;
             parent.prev = node;
+            node.next = parent;
+            if (node.prev == null)
+                root = node;
+            else
+                node.prev.next = node;
         } else {
             node.next = parent.next;
             node.prev = parent;
             parent.next = node;
         }
-        
+
         size++;
         return true;
     }

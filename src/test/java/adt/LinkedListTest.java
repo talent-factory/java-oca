@@ -31,7 +31,7 @@ class LinkedListTest {
 
     @Test
     void addSomeValues() {
-        int[] numbers = {7, 1, 95, 28, 319, 2, 512};
+        int[] numbers = {1, 7, 1, 95, 28, 319, 2, 0};
         for (int number : numbers)
             list.add(number);
 
