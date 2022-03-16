@@ -19,18 +19,20 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
      * @param element hinzuzufügendes Element
      */
     @Override
-    public void add(T element) {
+    public boolean add(T element) {
         Objects.requireNonNull(element, "Null values are not allowed.");
-        size++;
 
         if (isEmpty()) {
             root = new Node<>(element);
-            return;
+            size++;
+            return true;
         }
+
+        int cmp;
         Node<T> parent, current = root;
         do {
-            int cmp = current.object.compareTo(element);
-            if (cmp == 0) return; // ignore identical objects
+            cmp = current.object.compareTo(element);
+            if (cmp == 0) return false; // ignore identical objects
             else {
                 parent = current;
                 current = (cmp > 0) ? null : current.next;
@@ -38,13 +40,20 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         } while (current != null);
 
         Node<T> node = new Node<>(element);
-        if (parent.object.compareTo(element) > 0) {
+        if (cmp > 0) {
             node.next = parent;
             if (root == node.next)
                 root = node;
+            node.prev = parent.prev;
+            parent.prev = node;
         } else {
             node.next = parent.next;
+            node.prev = parent;
+            parent.next = node;
         }
+        
+        size++;
+        return true;
     }
 
     /**
@@ -118,7 +127,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
      */
     private static class Node<T> {
         T object;
-        Node<T> next;
+        Node<T> prev, next;
 
         public Node(@NonNull T value) {
             object = value;

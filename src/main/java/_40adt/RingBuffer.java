@@ -45,10 +45,11 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * @param element hinzuzufügendes Element
      */
     @Override
-    public void add(T element) {
+    public boolean add(T element) {
         Objects.requireNonNull(element);
         buffer[rear] = element;
         rear = increment(rear);
+        return true;
     }
 
     /**

@@ -12,8 +12,9 @@ public interface Buffer<T extends Comparable<T>> extends Iterable<T> {
      * Wert {@code null} werden nicht akzeptiert.
      *
      * @param element hinzuzufügendes Element
+     * @return {@code true}, falls das Element hinzugefügt werden konnte
      */
-    void add(T element);
+    boolean add(T element);
 
     /**
      * Entfernen eines Elements aus der Datenstruktur
