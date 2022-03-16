@@ -1,7 +1,5 @@
 package testing;
 
-import java.util.Optional;
-
 /**
  * Kleine Mathemathik Bibliothek.
  */
