@@ -36,8 +36,13 @@ class LinkedListTest {
             list.add(number);
 
         assertFalse(list.isEmpty());
-        assertTrue(list.contains(95));
+        assertTrue(list.contains(0));
+        assertTrue(list.contains(1));
+        assertTrue(list.contains(2));
+        assertTrue(list.contains(7));
         assertTrue(list.contains(28));
+        assertTrue(list.contains(95));
+        assertEquals(7, list.size());
     }
 
 }
