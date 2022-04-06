@@ -7,7 +7,7 @@ import java.awt.*;
 
 @Data
 @EqualsAndHashCode(callSuper = false)
-public abstract class Figure extends Container {
+public abstract class Figure extends Container implements Cloneable {
 
     /**
      * Das Objekt zeichnet sich selbst.

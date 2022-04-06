@@ -5,7 +5,7 @@ import lombok.Getter;
 /**
  * Speichert den aktuellen Zustand des Compositums.
  */
-@SuppressWarnings("MethodDoesntCallSuperMethod")
+@SuppressWarnings("all")
 public class CompositumState implements Cloneable {
 
     @Getter
@@ -25,7 +25,7 @@ public class CompositumState implements Cloneable {
      *
      * @return Kopie des Compositums
      */
-    public CompositumState clone() {
+    public CompositumState clone() throws CloneNotSupportedException {
         return new CompositumState(content.clone());
     }
 }

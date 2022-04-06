@@ -3,7 +3,7 @@ package graphics.v4;
 @SuppressWarnings("DuplicatedCode")
 public class Drawing {
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws Exception {
 
         Compositum content = new Compositum();
         Display drawing = new Display(content);

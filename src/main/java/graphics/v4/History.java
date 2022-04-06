@@ -14,7 +14,7 @@ public class History {
      *
      * @param state neuer Zustand des Editors
      */
-    public void push(final CompositumState state) {
+    public void push(final CompositumState state) throws CloneNotSupportedException {
         states.add(state.clone());
     }
 

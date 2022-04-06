@@ -38,11 +38,11 @@ public class Compositum extends Container {
      * @return Kopie (Clone) des Compositums
      */
     @Override
-    public Compositum clone() {
+    public Compositum clone() throws CloneNotSupportedException {
         Compositum clone = new Compositum();
         for (Component component : getComponents())
-            if (component instanceof Figure)
-                clone.add(((Figure) component).clone());
+            if (component instanceof Figure figure)
+                clone.add(figure.clone());
         return clone;
     }
 }
