@@ -1,6 +1,5 @@
 package testing;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,27 +10,24 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ArrayIntListTest {
 
-    private ArrayList<Integer> list;
+    private final ArrayList<Integer> list = new ArrayList<>();
 
     @BeforeEach
     public void setUp() {
-        list = new ArrayList<>();
+        list.clear();
     }
 
-    @AfterEach
-    public void tearDown() {
-        list = null;
-    }
-    
     @Test
     @DisplayName("add(-9)")
     public void testAdd1() {
+        list.clear();
         list.add(-9);
         assertEquals(-9, list.get(0));
     }
 
     @Test
     public void test_add_get() {
+        list.clear();
         list.add(42);
         list.add(-3);
         list.add(15);
@@ -41,8 +37,10 @@ public class ArrayIntListTest {
         assertEquals(15, list.get(2));
     }
 
+    @SuppressWarnings("ConstantConditions")
     @Test
     public void testIsEmpty() {
+        list.clear();
         assertTrue(list.isEmpty());
         list.add(123);
         assertFalse(list.isEmpty());
