@@ -4,6 +4,8 @@ import lombok.Data;
 import lombok.NonNull;
 import money.Money;
 
+import java.util.Objects;
+
 /**
  * Allgemeine Definition eines Produktes.
  */
@@ -47,5 +49,10 @@ public abstract class Product {
     public boolean equals(@NonNull Object other) {
         Product otherProduct = (Product) other;
         return brand.equals(otherProduct.getBrand());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(brand, price);
     }
 }
