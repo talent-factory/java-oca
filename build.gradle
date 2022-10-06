@@ -23,6 +23,8 @@ dependencies {
     implementation 'org.jetbrains:annotations:23.0.0'
     implementation 'org.xerial:sqlite-jdbc:3.39.3.0'
 
+    implementation 'edu.princeton.cs:introcs:1.2.0-SNAPSHOT'
+
     testImplementation 'org.hamcrest:hamcrest-library:2.2'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.0'
