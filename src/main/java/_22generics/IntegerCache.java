@@ -1,4 +1,4 @@
-package ch07;
+package _22generics;
 
 import lombok.Getter;
 

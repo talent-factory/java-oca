@@ -29,8 +29,6 @@
  */
 package javax.measure.quantity;
 
-import org.apache.commons.math3.analysis.function.Power;
-
 import javax.measure.Quantity;
 import java.sql.Time;
 
