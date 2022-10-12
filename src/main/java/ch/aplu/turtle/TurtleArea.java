@@ -28,7 +28,8 @@ import java.awt.*;
  * This class is used for a Turtle applet. It contains a Playground
  * where the Turtles live.
  */
-@SuppressWarnings("all")
+
+@SuppressWarnings("removal")
 public class TurtleArea implements TurtleContainer {
     private Playground playground;
 

@@ -58,6 +58,7 @@ import java.util.*;
  * @deprecated Use {@link MixedQuantity}
  */
 @SuppressWarnings("all")
+@Deprecated(forRemoval = true)
 public class CompoundQuantity<Q extends Quantity<Q>> implements QuantityConverter<Q>, Serializable {
     /**
      *

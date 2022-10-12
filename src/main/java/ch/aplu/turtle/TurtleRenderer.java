@@ -134,7 +134,7 @@ public class TurtleRenderer implements ImageObserver {
      */
     public void init(TurtleFactory factory, int resolution) {
         this.resolution = resolution;
-        Integer res = new Integer(resolution);
+        Integer res = Integer.valueOf(resolution);
         double incRes = Math.PI * 2 / res.doubleValue();
         double angle = 0;
         images = new Vector();
