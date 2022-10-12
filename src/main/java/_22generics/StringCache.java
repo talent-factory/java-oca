@@ -2,12 +2,6 @@ package _22generics;
 
 import lombok.Getter;
 
-public class StringCache {
+public record StringCache(@Getter String content) {
 
-    @Getter
-    private final String content;
-
-    public StringCache(String content) {
-        this.content = content;
-    }
 }
