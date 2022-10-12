@@ -60,13 +60,13 @@ import java.util.*;
  * @see MixedQuantity
  * @since 2.0
  */
-@SuppressWarnings("all")
+@SuppressWarnings({"unused", "DuplicatedCode"})
 public final class MixedRadix<Q extends Quantity<Q>> {
 
 	// -- PRIVATE FIELDS
 
 	public static final PrimaryUnitPick PRIMARY_UNIT_PICK_DEFAULT = PrimaryUnitPick.TRAILING_UNIT;
-	public static PrimaryUnitPick PRIMARY_UNIT_PICK = PRIMARY_UNIT_PICK_DEFAULT;
+	public static final PrimaryUnitPick PRIMARY_UNIT_PICK = PRIMARY_UNIT_PICK_DEFAULT;
 	private final PrimaryUnitPickState pickState;
 	private final Unit<Q> primaryUnit;
 	private final List<Unit<Q>> mixedRadixUnits;
@@ -106,7 +106,7 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 	}
 
 	public static <X extends Quantity<X>> MixedRadix<X> of(Collection<Unit<X>> units) {
-		if (units == null || units.size() < 1) {
+		if (units == null || units.isEmpty()) {
 			throw new IllegalArgumentException("at least the leading unit is required");
 		}
 		MixedRadix<X> mixedRadix = null;
@@ -217,6 +217,7 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 	 * @param scale  - the {@link Scale} to be used for the elements of the returned {@link CompoundQuantity}
 	 * @deprecated use #getMixedQuantity
 	 */
+	@Deprecated(forRemoval = true)
 	public CompoundQuantity<Q> createCompoundQuantity(final Number[] values, final Scale scale) {
 		Objects.requireNonNull(scale);
 		guardAgainstIllegalNumbersArgument(values);
@@ -228,7 +229,10 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 		return CompoundQuantity.of(quantities);
 	}
 
-	@Deprecated
+	/**
+	 * @deprecated
+	 */
+	@Deprecated(forRemoval = true)
 	public CompoundQuantity<Q> createCompoundQuantity(Number... values) {
 		return createCompoundQuantity(values, Scale.ABSOLUTE);
 	}
@@ -245,9 +249,7 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 		Objects.requireNonNull(quantity);
 		Objects.requireNonNull(target);
 
-		visitQuantity(quantity, target.length, (index, unit, value) -> {
-			target[index] = value;
-		});
+		visitQuantity(quantity, target.length, (index, unit, value) -> target[index] = value);
 
 		return target;
 	}
@@ -283,10 +285,10 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 
 		// for partsToVisitCount >= 1
 
-		final Number value_inTrailingUnits = quantity.to(getTrailingUnit()).getValue();
+		final Number trailingUnits = quantity.to(getTrailingUnit()).getValue();
 		final List<Number> extractedValues = new ArrayList<>(getUnitCount());
 
-		mixedRadixSupport.visitRadixNumbers(value_inTrailingUnits, extractedValues::add);
+		mixedRadixSupport.visitRadixNumbers(trailingUnits, extractedValues::add);
 
 		for (int i = 0; i < partsToVisitCount; ++i) {
 			int invertedIndex = getUnitCount() - 1 - i;
@@ -302,9 +304,9 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 		Unit<Q> tail = getTrailingUnit();
 		assertDecreasingOrderOfSignificanceAndLinearity(tail, mixedRadixUnit);
 
-		final List<Unit<Q>> mixedRadixUnits = new ArrayList<>(this.mixedRadixUnits);
-		mixedRadixUnits.add(mixedRadixUnit);
-		return new MixedRadix<>(state, mixedRadixUnits);
+		final List<Unit<Q>> mixedRadixUnitList = new ArrayList<>(this.mixedRadixUnits);
+		mixedRadixUnitList.add(mixedRadixUnit);
+		return new MixedRadix<>(state, mixedRadixUnitList);
 	}
 
 	private void assertDecreasingOrderOfSignificanceAndLinearity(Unit<Q> tail, Unit<Q> appended) {
@@ -335,8 +337,8 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 
 	private static class PrimaryUnitPickState {
 
-		private final static int LEADING_IS_PRIMARY_UNIT = 0;
-		private final static int TRAILING_IS_PRIMARY_UNIT = -1;
+		private static final  int LEADING_IS_PRIMARY_UNIT = 0;
+		private static final  int TRAILING_IS_PRIMARY_UNIT = -1;
 		private final boolean explicitlyPicked;
 		private final int pickedIndex;
 
@@ -346,21 +348,10 @@ public final class MixedRadix<Q extends Quantity<Q>> {
 		}
 
 		private static PrimaryUnitPickState pickByConvention() {
-			final int pickedIndex_byConvention;
-
-			switch (PRIMARY_UNIT_PICK) {
-				case LEADING_UNIT:
-					pickedIndex_byConvention = LEADING_IS_PRIMARY_UNIT;
-					break;
-
-				case TRAILING_UNIT:
-					pickedIndex_byConvention = TRAILING_IS_PRIMARY_UNIT;
-					break;
-
-				default:
-					throw new MeasurementException(
-							String.format("internal error: unmatched switch case <%s>", PRIMARY_UNIT_PICK));
-			}
+			final int pickedIndex_byConvention = switch (PRIMARY_UNIT_PICK) {
+				case LEADING_UNIT -> LEADING_IS_PRIMARY_UNIT;
+				case TRAILING_UNIT -> TRAILING_IS_PRIMARY_UNIT;
+			};
 
 			return new PrimaryUnitPickState(false, pickedIndex_byConvention);
 		}
