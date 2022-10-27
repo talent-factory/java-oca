@@ -31,6 +31,12 @@ package _60math;
 public class Math {
 
     /**
+     * Utility Klassen werden nicht instanziiert.
+     */
+    private Math() {
+    }
+
+    /**
      * Berechnen der Fakultät von {@code n}.
      *
      * @param n zu berechnende Fakultät
@@ -54,6 +60,8 @@ public class Math {
      * @see <a href="https://de.wikipedia.org/wiki/Binomialkoeffizient">Wikipedia</a>
      */
     static long binominal(int n, int k) {
+        if (n > 20 || k > 20)
+            throw new IllegalArgumentException("Der Wertebereich ist überschritten.");
         if ((n == k) || (k == 0))
             return 1;
         else

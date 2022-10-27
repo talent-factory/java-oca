@@ -28,6 +28,7 @@ package _60math;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class MathTest {
 
@@ -61,11 +62,17 @@ class MathTest {
         assertEquals(1, Math.binominal(2, 2));
         assertEquals(1, Math.binominal(3, 3));
 
+        assertEquals(20, Math.binominal(6, 3));
+
         assertEquals(2, Math.binominal(2, 1));
         assertEquals(3, Math.binominal(3, 1));
         assertEquals(10, Math.binominal(5, 2));
 
         assertEquals(184_756, Math.binominal(20, 10));
+
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> Math.binominal(45, 6));
+        assertEquals("Der Wertebereich ist überschritten.", exception.getMessage());
     }
 
 
