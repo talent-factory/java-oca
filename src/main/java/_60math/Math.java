@@ -43,7 +43,7 @@ public class Math {
      * @return Fakultät von {@code n}
      * @see <a href="https://de.wikipedia.org/wiki/Fakult%C3%A4t_(Mathematik)">Wikipedia</a>
      */
-    static long factorial(int n) {
+    public static long factorial(int n) {
         if (n < 2) return 1;
         return n * factorial(n - 1);
     }
@@ -59,7 +59,7 @@ public class Math {
      * @return Berechneter Binominalkoeffizient
      * @see <a href="https://de.wikipedia.org/wiki/Binomialkoeffizient">Wikipedia</a>
      */
-    static long binominal(int n, int k) {
+    public static long binominal(int n, int k) {
         if (n > 20 || k > 20)
             throw new IllegalArgumentException("Der Wertebereich ist überschritten.");
         if ((n == k) || (k == 0))
@@ -68,4 +68,29 @@ public class Math {
             return factorial(n) / (factorial(k) * factorial(n - k));
     }
 
+    /**
+     * Berechnet die Anzahl Zeichen des übergebenen Wertes, wobei wir dessen absoluten
+     * Betrag berücksichtigen.
+     *
+     * <p>Es gilt somit folgende Definition:</p>
+     * <pre>
+     *     numberOfDigits(-10) → 2
+     *     numberOfDigits(  0) → 1
+     *     numberOfDigits(123) → 3
+     * </pre>
+     *
+     * @param value zu berechnender Wert
+     * @return Anzahl Zeichen
+     */
+    public static int numberOfDigits(long value) {
+
+        int digits = 1;
+        value = java.lang.Math.abs(value);
+
+        while (value > 10) {
+            digits++;
+            value /= 10;
+        }
+        return digits;
+    }
 }

@@ -44,7 +44,7 @@ import java.util.HashMap;
  * jeweilige Innenwinkel α (<em>Alpha</em>), β (<em>Beta</em>) und
  * γ (<em>Gamma</em>).
  */
-public class Triangle {
+public final class Triangle {
 
     /**
      * Die möglichen Optionen, welche unser Programm zulässt, werden an dieser
@@ -110,9 +110,10 @@ public class Triangle {
                     Falls diese Bedingung nicht erfüllt ist oder ungültige Werte eingegeben
                     werden, dann findet keine Berechnung statt.
                     """);
-            formatter.printHelp("$ java " + Triangle.class.getName() + " [options]", options);
+            formatter.printHelp("java " + Triangle.class.getName() + " [options]", options);
         }
 
+        // TODO Berechnung des Dreiecks
     }
 
     private void assignArguments() {

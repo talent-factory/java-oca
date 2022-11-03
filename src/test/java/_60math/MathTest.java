@@ -75,5 +75,12 @@ class MathTest {
         assertEquals("Der Wertebereich ist überschritten.", exception.getMessage());
     }
 
+    @Test
+    void numberOfDigits() {
+        assertEquals(2, Math.numberOfDigits(-15));
+        assertEquals(1, Math.numberOfDigits(-1));
+        assertEquals(1, Math.numberOfDigits(1));
+        assertEquals(3, Math.numberOfDigits(123));
+    }
 
 }

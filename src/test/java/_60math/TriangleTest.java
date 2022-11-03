@@ -60,12 +60,12 @@ class TriangleTest {
     }
 
     /**
-     * Mit diesem Test rüfen wir die {@code main()} Methode ohne Parameter
+     * Mit diesem Test prüfen wir die {@code main()} Methode ohne Parameter
      * auf. In diesem Fall sollte der einleitende Text auf seine Vollständigkeit
      * überprüft werden.
      */
     @Test
-    void testTrinagleMain() throws Exception {
+    void testTriangleMain() throws Exception {
         String text = tapSystemOut(() -> Triangle.main(null));
         String expected = """
                 Mit diesem Programm werden alle Berechnungen am Dreieck durchgeführt.
@@ -75,7 +75,7 @@ class TriangleTest {
                 Falls diese Bedingung nicht erfüllt ist oder ungültige Werte eingegeben
                 werden, dann findet keine Berechnung statt.
                                 
-                usage: $ java _60math.Triangle [options]
+                usage: java _60math.Triangle [options]
                  -a <arg>   Seitenlänge a
                  -A <arg>   Winkel α (Alpha)
                  -b <arg>   Seitenlänge b
