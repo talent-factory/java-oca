@@ -1,7 +1,7 @@
 package migros;
 
 import lombok.Getter;
-import money.Money;
+import _26class.Money;
 
 import java.util.Date;
 
