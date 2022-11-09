@@ -2,10 +2,14 @@ package neuhaus._03_04;
 
 import edu.princeton.cs.stdlib.StdIO;
 import edu.princeton.cs.stdlib.StdOut;
+import lombok.extern.log4j.Log4j2;
 
+@Log4j2
 public class Triangle {
 
     public static void main(String[] args) {
+
+        log.error("Programm gestartet.");
 
         int value = (StdIO.isNumeric(args[0]))
                 ? Integer.parseInt(args[0])

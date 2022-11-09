@@ -2,7 +2,7 @@ package migros;
 
 import lombok.Data;
 import lombok.NonNull;
-import money.Money;
+import _26class.Money;
 
 import java.util.Objects;
 
