@@ -27,11 +27,8 @@ package _26class;
 
 import lombok.Getter;
 
-import javax.measure.Prefix;
-
 /**
  * Mit dieser Klasse wollen wir Gewichtsobjekte repräsentieren.
- *
  */
 @Getter
 public class Weight {
@@ -64,11 +61,11 @@ public class Weight {
      * Zusammenzählen zweier Gewichtsobjekte. Nach der Addition entspricht die Einheit der
      * Summe der Einheit der linken Summanden.
      * <pre
-     *     Weight(1 kg)  + Weight(2 kg)  = Weight(3 kg)
-     *     Weight(1 g)   + Weight(2 g)   = Weight(3 g)
-     *     Weight(1 kg)  + Weight(100 g) = Weight(1.1 kg)
-     *     Weight(100 g) + Weight(1 kg)  = Weight(1100 g)
-     *  </pre>
+     * Weight(1 kg)  + Weight(2 kg)  = Weight(3 kg)
+     * Weight(1 g)   + Weight(2 g)   = Weight(3 g)
+     * Weight(1 kg)  + Weight(100 g) = Weight(1.1 kg)
+     * Weight(100 g) + Weight(1 kg)  = Weight(1100 g)
+     * </pre>
      *
      * @param weight zu addierendes Gewicht
      * @return Addition der beiden Gewichte
