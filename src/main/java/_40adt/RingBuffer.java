@@ -1,6 +1,7 @@
 package _40adt;
 
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 
 /**
@@ -10,14 +11,10 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
 
     private final int CAPACITY;
 
-    private final T[] buffer;
+    private final Object[] buffer;
     private int front = 0;
     private int rear = 0;
 
-    /**
-     * Aktuelle Anzahl gespeicherter Elemente
-     */
-    private int queueSize;
 
     /**
      * Erstellen eines neuen RinBuffer mit einer initialen Kapazität von {@code 1'000}
@@ -32,9 +29,8 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      *
      * @param capacity gewünschte Grösse des RingBuffers
      */
-    @SuppressWarnings("all")
     public RingBuffer(final int capacity) {
-        this.buffer = (T[]) new Object[capacity];
+        this.buffer = new Object[capacity];
         this.CAPACITY = capacity;
     }
 
@@ -70,7 +66,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      */
     @Override
     public T remove() {
-        T value = buffer[front];
+        T value = (T) buffer[front];
         buffer[front] = null;
         front = increment(front);
         return value;
@@ -118,8 +114,8 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
          * @throws java.util.NoSuchElementException if the iteration has no more elements
          */
         @Override
-        public T next() {
-            return buffer[current++];
+        public T next() throws NoSuchElementException {
+            return (T) buffer[current++];
         }
     }
 }

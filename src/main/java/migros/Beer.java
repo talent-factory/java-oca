@@ -2,7 +2,7 @@ package migros;
 
 import lombok.Getter;
 import lombok.Setter;
-import money.Money;
+import _26class.Money;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Date;

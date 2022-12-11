@@ -1,14 +1,14 @@
 package migros;
 
+import _26class.Money;
 import lombok.Data;
-import lombok.NonNull;
-import money.Money;
+import lombok.NoArgsConstructor;
 
 /**
  * Allgemeine Definition eines Produktes.
  */
 @Data
-@SuppressWarnings("all")
+@NoArgsConstructor
 public abstract class Product {
 
     // Eigenschaften
@@ -36,16 +36,4 @@ public abstract class Product {
 
     // Methoden
 
-    /**
-     * Zwei Produkte sind dann identisch, wenn sich auch vom selen Hersteller
-     * stammen. Der Preis ist in diesem Sinne irrelevant.
-     *
-     * @param other zu vergleichendes Produkt
-     * @return TRUE, falls der Hersteller des Produktes identisch ist.
-     */
-    @Override
-    public boolean equals(@NonNull Object other) {
-        Product otherProduct = (Product) other;
-        return brand.equals(otherProduct.getBrand());
-    }
 }
