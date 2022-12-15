@@ -26,10 +26,12 @@
 package _26class;
 
 import lombok.Getter;
+import lombok.ToString;
 
 /**
  * Mit dieser Klasse wollen wir Gewichtsobjekte repräsentieren.
  */
+@ToString
 @Getter
 public class Weight {
 
