@@ -52,4 +52,12 @@ class RingBufferTest {
         assertNull(buffer.remove());
     }
 
+    @Test
+    @DisplayName("Remove all entries")
+    public void removeAll() {
+
+
+
+    }
+
 }
