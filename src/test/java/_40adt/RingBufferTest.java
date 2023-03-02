@@ -1,0 +1,119 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+package _40adt;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class RingBufferTest {
+
+    private RingBuffer<Integer> buffer;
+
+    @BeforeEach
+    public void setUp() {
+        buffer = new RingBuffer<>(3);
+    }
+
+    @Test
+    @DisplayName("Empty buffer")
+    void isEmpty() {
+        assertTrue(buffer.isEmpty());
+        assertEquals(3, buffer.getCAPACITY());
+        assertEquals(0, buffer.size());
+        assertEquals(0, buffer.getFront());
+        assertEquals(0, buffer.getRear());
+    }
+
+    @Test
+    @DisplayName("Default buffer")
+    void initDefaultBufferSize() {
+        buffer = new RingBuffer<>();
+        assertEquals(1_000, buffer.getCAPACITY());
+        assertEquals(0, buffer.size());
+        assertTrue(buffer.isEmpty());
+    }
+
+    @Test
+    @DisplayName("Add and remove one element")
+    void addOneElement() {
+        buffer.add(5);
+        assertEquals(5, buffer.remove());
+        assertTrue(buffer.isEmpty());
+        assertEquals(1, buffer.getFront());
+        assertEquals(1, buffer.getRear());
+    }
+
+    @Test
+    @DisplayName("Add a NULL element")
+    void addNullValue() {
+        assertThrows(NullPointerException.class,
+                () -> buffer.add(null));
+    }
+
+    @Test
+    @DisplayName("Remove one element from an empty buffer")
+    void removeEmpty() {
+        buffer = new RingBuffer<>(3);
+        assertNull(buffer.remove());
+    }
+
+    @Test
+    @DisplayName("Remove one element from a full buffer")
+    void removeOneElementFromFullBuffer() {
+        buffer = new RingBuffer<>(3);
+        buffer.add(1);
+        buffer.add(2);
+        buffer.add(3);
+
+        assertEquals(3, buffer.size());
+        assertEquals(3, buffer.getCAPACITY());
+
+        assertEquals(1, buffer.remove());
+        assertEquals(2, buffer.size());
+        assertEquals(3, buffer.getCAPACITY());
+
+        assertEquals(1, buffer.getFront());
+        assertEquals(0, buffer.getRear());
+    }
+
+    @Test
+    @DisplayName("Add too many Elements")
+    void addTooManyElements() {
+        buffer = new RingBuffer<>(3);
+        buffer.add(1);
+        buffer.add(2);
+        buffer.add(3);
+
+        Exception exception = assertThrows(
+                IndexOutOfBoundsException.class,
+                () -> buffer.add(4));
+        assertEquals("RingBuffer is full", exception.getMessage());
+    }
+
+}

@@ -1,3 +1,28 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package _40adt;
 
 import java.util.Iterator;
@@ -9,15 +34,26 @@ import java.util.Objects;
  */
 public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
 
-    private final int CAPACITY;
-
+    /**
+     * Speicherstruktur für unseren RingBuffer. Jede Position dieser Struktur
+     * ist entweder mit einem gültigen Element oder dem Wert {@code null}
+     * gefüllt, falls kein Element an dieser Position gefüllt wurde.
+     */
     private final Object[] buffer;
-    private int front = 0;
-    private int rear = 0;
 
 
     /**
-     * Erstellen eines neuen RinBuffer mit einer initialen Kapazität von {@code 1'000}
+     * Maximale Kapazität der Datenstruktur.
+     */
+    @SuppressWarnings("java:S116")
+    private final int CAPACITY;
+    private int rear = 0;
+    private int front = 0;
+    private int size = 0;
+
+
+    /**
+     * Erstellen eines neuen RingBuffer mit einer initialen Kapazität von {@code 1'000}
      * Elementen.
      */
     public RingBuffer() {
@@ -28,10 +64,14 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * Erstellen eines neuen RinBuffer mit der vorgegebenen Kapazität
      *
      * @param capacity gewünschte Grösse des RingBuffers
+     * @throws IllegalArgumentException wenn {@code capacity < 1}
      */
     public RingBuffer(final int capacity) {
-        this.buffer = new Object[capacity];
-        this.CAPACITY = capacity;
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be positive");
+        }
+        buffer = new Object[capacity];
+        CAPACITY = capacity;
     }
 
     /**
@@ -39,17 +79,21 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * Wert {@code null} werden nicht akzeptiert.
      *
      * @param element hinzuzufügendes Element
+     * @throws NullPointerException wenn {@code element == null}
      */
     @Override
-    public boolean add(T element) {
+    public void add(T element) {
         Objects.requireNonNull(element);
+        if (size == CAPACITY) {
+            throw new IndexOutOfBoundsException("RingBuffer is full");
+        }
         buffer[rear] = element;
         rear = increment(rear);
-        return true;
+        size++;
     }
 
     /**
-     * Inkrementiert der angegebenen Wert unter Berücksichtigung der maximalen
+     * Inkrementiert den angegebenen Wert unter Berücksichtigung der maximalen
      * Grösse der Datenstruktur.
      *
      * @param value zu inkrementierender Wert
@@ -64,11 +108,13 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      *
      * @return das soeben gelöschte Element
      */
+    @SuppressWarnings("unchecked")
     @Override
     public T remove() {
         T value = (T) buffer[front];
         buffer[front] = null;
         front = increment(front);
+        size--;
         return value;
     }
 
@@ -79,7 +125,45 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      */
     @Override
     public int size() {
-        return rear - front;
+        return size;
+    }
+
+    /**
+     * Liefert die aktuelle Kapazität des RingBuffers. Die Sichtbarkeit der
+     * Funktion ist absichtlich auf <i>package visibility</i> gesetzt, damit
+     * wir in den Testfällen darauf Zugriff haben.
+     *
+     * @return aktuelle Kapazität des RingBuffers
+     */
+    int getCAPACITY() {
+        return CAPACITY;
+    }
+
+    /**
+     * Liefert die Spitze des RingBuffers. Das Element an dieser Position ist
+     * jeweils das nächste Element des RingBuffers, welches beim Aufruf der
+     * Funktion {@link #remove()} zurückgegeben wird.
+     * <p>
+     * Die Sichtbarkeit der Funktion ist absichtlich auf <i>package visibility</i>
+     * gesetzt, damit wir in den Testfällen darauf Zugriff haben.
+     *
+     * @return Position des nächsten Elementes
+     */
+    int getFront() {
+        return front;
+    }
+
+    /**
+     * Liefert das Ende des RingBuffers. An dieser Position wird jeweils das
+     * nächste Element des RingBuffers eingefügt.
+     * <p>
+     * Die Sichtbarkeit der Funktion ist absichtlich auf <i>package visibility</i>
+     * gesetzt, damit wir in den Testfällen darauf Zugriff haben.
+     *
+     * @return Position, an welcher das Ende des RingBuffers eingefügt wird
+     */
+    int getRear() {
+        return rear;
     }
 
     /**
@@ -111,10 +195,14 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
          * Returns the next element in the iteration.
          *
          * @return the next element in the iteration
-         * @throws java.util.NoSuchElementException if the iteration has no more elements
+         * @throws NoSuchElementException if the iteration has no more elements
          */
+        @SuppressWarnings("unchecked")
         @Override
-        public T next() throws NoSuchElementException {
+        public T next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException();
+            }
             return (T) buffer[current++];
         }
     }

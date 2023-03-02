@@ -1,10 +1,35 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package _40adt;
 
 import lombok.NonNull;
-import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 
 @SuppressWarnings("unchecked")
@@ -20,20 +45,21 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
      * @param element hinzuzufügendes Element
      */
     @Override
-    public boolean add(T element) {
+    public void add(T element) {
         Objects.requireNonNull(element, "Null values are not allowed.");
 
         if (isEmpty()) {
             root = new Node<>(element);
             size++;
-            return true;
         }
 
         int cmp;
-        Node<T> parent, current = root;
+        Node<T> parent;
+        Node<T> current = root;
+
         do {
             cmp = current.object.compareTo(element);
-            if (cmp == 0) return false; // ignore identical objects
+            if (cmp == 0) return; // ignore identical objects
             parent = current;
             current = (cmp > 0) ? null : current.next;
         } while (current != null);
@@ -54,7 +80,6 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         }
 
         size++;
-        return true;
     }
 
     /**
@@ -111,6 +136,11 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         return toList().equals(((LinkedList<T>) other).toList());
     }
 
+    @Override
+    public int hashCode() {
+        return toList().hashCode();
+    }
+
     /**
      * Returns an iterator over elements of type {@code T}.
      *
@@ -128,7 +158,8 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
      */
     private static class Node<T> {
         T object;
-        Node<T> prev, next;
+        Node<T> prev;
+        Node<T> next;
 
         public Node(@NonNull T value) {
             object = value;
@@ -154,10 +185,13 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
          * Returns the next element in the iteration.
          *
          * @return the next element in the iteration
-         * @throws java.util.NoSuchElementException if the iteration has no more elements
+         * @throws NoSuchElementException if the iteration has no more elements
          */
         @Override
         public T next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException();
+            }
             T element = current.object;
             current = current.next;
             return element;
