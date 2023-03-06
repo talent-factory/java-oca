@@ -111,14 +111,33 @@ class RingBufferTest {
     }
 
     @Test
+    @DisplayName("Remove one element... and expand buffer")
+    void removeOneElementAndExpandBuffer() {
+        buffer = getBufferWith(1, 2, 3);
+        assertEquals(1, buffer.remove());
+        assertEquals(2, buffer.size());
+        assertEquals(3, buffer.getCapacity());
+
+        buffer.add(4);
+        buffer.add(5);
+        assertEquals(6, buffer.getCapacity());
+
+        int i = 2;
+        for (Integer integer : buffer) {
+            assertEquals(i++, integer.intValue());
+        }
+    }
+
+    @Test
     @DisplayName("Add too many Elements")
     void addTooManyElements() {
         buffer = getBufferWith(1, 2, 3);
 
-        Exception exception = assertThrows(
-                IndexOutOfBoundsException.class,
-                () -> buffer.add(4));
-        assertEquals("RingBuffer is full", exception.getMessage());
+        // An dieser Stelle muss die Grösse des Datenspeichers verdoppelt werden
+        buffer.add(4);
+
+        assertEquals(4, buffer.size());
+        assertEquals(6, buffer.getCapacity());
     }
 
     @Test
@@ -150,6 +169,5 @@ class RingBufferTest {
                         iterator::next);
             }
         }
-
     }
 }

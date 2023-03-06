@@ -39,7 +39,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * ist entweder mit einem gültigen Element oder dem Wert {@code null}
      * gefüllt, falls kein Element an dieser Position gefüllt wurde.
      */
-    private final Object[] buffer;
+    private Object[] buffer;
 
 
     private int rear = 0;
@@ -79,11 +79,28 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
     public void add(T element) {
         Objects.requireNonNull(element);
         if (size == buffer.length) {
-            throw new IndexOutOfBoundsException("RingBuffer is full");
+            expandBuffer();
         }
         buffer[rear] = element;
         rear = increment(rear);
         size++;
+    }
+
+    /**
+     * Vergrössern des Datenspeichers. Bei jedem Aufruf dieser Methode wird
+     * der die Grösse des aktuellen Datenspeichers verdoppelt. Gleichzeitig
+     * muss natürlich der alten Datenspeicher in die neue Struktur umkopiert werden,
+     * wobei die Werte von {@code front} und {@code rear} entsprechend
+     * berücksichtigt werden müssen.
+     */
+    private void expandBuffer() {
+        Object[] newBuffer = new Object[buffer.length * 2];
+        for (int i = 0; i < size; i++) {
+            newBuffer[i] = buffer[(front + i) % buffer.length];
+        }
+        buffer = newBuffer;
+        front = 0;
+        rear = size;
     }
 
     /**
