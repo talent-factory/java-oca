@@ -177,6 +177,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
     }
 
     private class RingBufferIterator implements Iterator<T> {
+        private int localSize = size;
         private int current = front;
 
         /**
@@ -188,7 +189,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
          */
         @Override
         public boolean hasNext() {
-            return current != rear;
+            return localSize > 0;
         }
 
         /**
@@ -203,6 +204,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
             if (!hasNext()) {
                 throw new NoSuchElementException();
             }
+            localSize--;
             return (T) buffer[current++];
         }
     }

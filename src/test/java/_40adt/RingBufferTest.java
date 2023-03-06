@@ -29,6 +29,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class RingBufferTest {
@@ -38,6 +41,14 @@ class RingBufferTest {
     @BeforeEach
     public void setUp() {
         buffer = new RingBuffer<>(3);
+    }
+
+    private RingBuffer<Integer> getBufferWith(int... values) {
+        buffer = new RingBuffer<>(values.length);
+        for (int value : values) {
+            buffer.add(value);
+        }
+        return buffer;
     }
 
     @Test
@@ -62,11 +73,11 @@ class RingBufferTest {
     @Test
     @DisplayName("Add and remove one element")
     void addOneElement() {
-        buffer.add(5);
+        buffer = getBufferWith(5);
         assertEquals(5, buffer.remove());
         assertTrue(buffer.isEmpty());
-        assertEquals(1, buffer.getFront());
-        assertEquals(1, buffer.getRear());
+        assertEquals(0, buffer.getFront());
+        assertEquals(0, buffer.getRear());
     }
 
     @Test
@@ -86,10 +97,7 @@ class RingBufferTest {
     @Test
     @DisplayName("Remove one element from a full buffer")
     void removeOneElementFromFullBuffer() {
-        buffer = new RingBuffer<>(3);
-        buffer.add(1);
-        buffer.add(2);
-        buffer.add(3);
+        buffer = getBufferWith(1, 2, 3);
 
         assertEquals(3, buffer.size());
         assertEquals(3, buffer.getCAPACITY());
@@ -105,10 +113,7 @@ class RingBufferTest {
     @Test
     @DisplayName("Add too many Elements")
     void addTooManyElements() {
-        buffer = new RingBuffer<>(3);
-        buffer.add(1);
-        buffer.add(2);
-        buffer.add(3);
+        buffer = getBufferWith(1, 2, 3);
 
         Exception exception = assertThrows(
                 IndexOutOfBoundsException.class,
@@ -116,4 +121,35 @@ class RingBufferTest {
         assertEquals("RingBuffer is full", exception.getMessage());
     }
 
+    @Test
+    @DisplayName("Use internal Iterator class")
+    void useInternalIterator() {
+        buffer = getBufferWith(1, 2, 3);
+
+        int i = 0;
+        for (Integer integer : buffer) {
+            assertEquals(++i, integer.intValue());
+        }
+    }
+
+    @Test
+    @DisplayName("Use internal Iterator with too many elements")
+    void iterateOverTooManyElements() {
+        buffer = getBufferWith(1, 2, 3);
+
+        int actual;
+        Iterator<Integer> iterator = buffer.iterator();
+        for (int i = 1; i <= buffer.size() + 1; i++) {
+            if (iterator.hasNext()) {
+                actual = iterator.next();
+                assertEquals(i, actual);
+            } else {
+                // Now we read other elements that are not present
+                assertThrows(
+                        NoSuchElementException.class,
+                        iterator::next);
+            }
+        }
+
+    }
 }
