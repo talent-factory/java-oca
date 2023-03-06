@@ -42,11 +42,6 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
     private final Object[] buffer;
 
 
-    /**
-     * Maximale Kapazität der Datenstruktur.
-     */
-    @SuppressWarnings("java:S116")
-    private final int CAPACITY;
     private int rear = 0;
     private int front = 0;
     private int size = 0;
@@ -71,7 +66,6 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
             throw new IllegalArgumentException("Capacity must be positive");
         }
         buffer = new Object[capacity];
-        CAPACITY = capacity;
     }
 
     /**
@@ -84,7 +78,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
     @Override
     public void add(T element) {
         Objects.requireNonNull(element);
-        if (size == CAPACITY) {
+        if (size == buffer.length) {
             throw new IndexOutOfBoundsException("RingBuffer is full");
         }
         buffer[rear] = element;
@@ -100,7 +94,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * @return inkrementierter Wert
      */
     private int increment(int value) {
-        return (value + 1) % CAPACITY;
+        return (value + 1) % buffer.length;
     }
 
     /**
@@ -135,8 +129,8 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      *
      * @return aktuelle Kapazität des RingBuffers
      */
-    int getCAPACITY() {
-        return CAPACITY;
+    int getCapacity() {
+        return buffer.length;
     }
 
     /**

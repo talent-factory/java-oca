@@ -55,7 +55,7 @@ class RingBufferTest {
     @DisplayName("Empty buffer")
     void isEmpty() {
         assertTrue(buffer.isEmpty());
-        assertEquals(3, buffer.getCAPACITY());
+        assertEquals(3, buffer.getCapacity());
         assertEquals(0, buffer.size());
         assertEquals(0, buffer.getFront());
         assertEquals(0, buffer.getRear());
@@ -65,7 +65,7 @@ class RingBufferTest {
     @DisplayName("Default buffer")
     void initDefaultBufferSize() {
         buffer = new RingBuffer<>();
-        assertEquals(1_000, buffer.getCAPACITY());
+        assertEquals(1_000, buffer.getCapacity());
         assertEquals(0, buffer.size());
         assertTrue(buffer.isEmpty());
     }
@@ -100,11 +100,11 @@ class RingBufferTest {
         buffer = getBufferWith(1, 2, 3);
 
         assertEquals(3, buffer.size());
-        assertEquals(3, buffer.getCAPACITY());
+        assertEquals(3, buffer.getCapacity());
 
         assertEquals(1, buffer.remove());
         assertEquals(2, buffer.size());
-        assertEquals(3, buffer.getCAPACITY());
+        assertEquals(3, buffer.getCapacity());
 
         assertEquals(1, buffer.getFront());
         assertEquals(0, buffer.getRear());
