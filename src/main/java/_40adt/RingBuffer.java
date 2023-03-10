@@ -88,10 +88,10 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
 
     /**
      * Vergrössern des Datenspeichers. Bei jedem Aufruf dieser Methode wird
-     * der die Grösse des aktuellen Datenspeichers verdoppelt. Gleichzeitig
+     * die Grösse des aktuellen Datenspeichers verdoppelt. Gleichzeitig
      * muss natürlich der alten Datenspeicher in die neue Struktur umkopiert werden,
      * wobei die Werte von {@code front} und {@code rear} entsprechend
-     * berücksichtigt werden müssen.
+     * berücksichtigt und angepasst werden müssen.
      */
     private void expandBuffer() {
         Object[] newBuffer = new Object[buffer.length * 2];
@@ -130,9 +130,9 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
     }
 
     /**
-     * Maximale Grösse unserer FIFO Queue
+     * Aktuelle Grösse resp. Anzahl Elemente im Buffer
      *
-     * @return Grösse der Queue
+     * @return Anzahl Elemente im Buffer
      */
     @Override
     public int size() {
@@ -216,7 +216,9 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
                 throw new NoSuchElementException();
             }
             localSize--;
-            return (T) buffer[current++];
+            T result = (T) buffer[current];
+            current = increment(current);
+            return result;
         }
     }
 }

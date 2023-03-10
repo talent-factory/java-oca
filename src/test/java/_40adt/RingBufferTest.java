@@ -74,6 +74,9 @@ class RingBufferTest {
     @DisplayName("Add and remove one element")
     void addOneElement() {
         buffer = getBufferWith(5);
+        assertEquals(0, buffer.getFront());
+        assertEquals(0, buffer.getRear());
+
         assertEquals(5, buffer.remove());
         assertTrue(buffer.isEmpty());
         assertEquals(0, buffer.getFront());
@@ -90,7 +93,6 @@ class RingBufferTest {
     @Test
     @DisplayName("Remove one element from an empty buffer")
     void removeEmpty() {
-        buffer = new RingBuffer<>(3);
         assertNull(buffer.remove());
     }
 
@@ -168,6 +170,23 @@ class RingBufferTest {
                         NoSuchElementException.class,
                         iterator::next);
             }
+        }
+    }
+
+    @Test
+    void iteratorHasNext() {
+        buffer = getBufferWith(1, 2, 3, 4, 5);
+        assertEquals(1, buffer.remove());
+        assertEquals(2, buffer.remove());
+        assertEquals(3, buffer.remove());
+
+        buffer.add(6);
+        assertEquals(3, buffer.getFront());
+        assertEquals(1, buffer.getRear());
+
+        int i = 3;
+        for (Integer integer : buffer) {
+            assertEquals(++i, integer.intValue());
         }
     }
 }
