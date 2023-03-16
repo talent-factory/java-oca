@@ -61,7 +61,7 @@ public class Length {
      * Längenmass kann sowohl negative, als auch positive Werte beinhalten. Als
      * Einheit wird in diesem Fall `Meter` angenommen;
      *
-     * @param length Längenmass im der gewünschten Einheit
+     * @param length Längenmass in der gewünschten Einheit
      */
     public Length(double length) {
         this(length, LengthUnit.METER);
@@ -71,7 +71,7 @@ public class Length {
      * Erstellen eines neuen Längenmasses mit den gewünschten Parametern. Ein
      * Längenmass kann sowohl negative, als auch positive Werte beinhalten.
      *
-     * @param length Längenmass im der gewünschten Einheit
+     * @param length Längenmass in der gewünschten Einheit
      * @param unit   Einheit unseres Längenmasses
      */
     public Length(double length, @NonNull LengthUnit unit) {

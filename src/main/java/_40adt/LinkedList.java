@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.Objects;
 
 @SuppressWarnings("unchecked")
-public class LinkedList<T> implements Buffer<T> {
+public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
 
     private Node<T> root;
     private int size;
@@ -30,7 +30,15 @@ public class LinkedList<T> implements Buffer<T> {
 
         Node<T> current = root;
         while (current.next != null) {
-            current = current.next;
+            // TODO: Sortierreihenfolge berücksichtigen
+            if (current.object.compareTo(element) < 0) {
+                root = new Node<>(element);
+                root.next = current;
+            } else {
+                current = current.next;
+                
+            }
+
         }
         current.next = new Node<>(element);
     }

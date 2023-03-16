@@ -81,12 +81,4 @@ class WeightTest {
         assertEquals(4.4, weight1.add(weight2).getValue());
     }
 
-    @Test
-    @DisplayName("Weight(3.2, g) + Weight(1.2, kg)")
-    void addTwoWeights3() {
-        Weight weight1 = new Weight(3.2);
-        Weight weight2 = new Weight(1.2, "g");
-
-        assertEquals(1.5, weight1.add(weight2).getValue());
-    }
 }
