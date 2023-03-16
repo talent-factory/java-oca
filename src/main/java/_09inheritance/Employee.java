@@ -13,7 +13,7 @@ public abstract class Employee extends Person {
     private static int counter = 0;
 
     /*
-     * Dieser statische Initializerblock wird nur 1x ausgeführt, nachdem die
+     * Dieser statische Initializer-block wird nur 1x ausgeführt, nachdem die
      * Klasse geladen wurde.
      */
     static {
