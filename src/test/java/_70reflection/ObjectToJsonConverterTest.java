@@ -25,6 +25,8 @@
 
 package _70reflection;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Test;
 
@@ -34,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ObjectToJsonConverterTest {
 
     @Test
-    void convertToJson() {
+    void convertToJson() throws JsonProcessingException {
 
         Person person = Person.builder()
                 .firstName("peter")
@@ -45,6 +47,16 @@ class ObjectToJsonConverterTest {
         ObjectToJsonConverter serializer = new ObjectToJsonConverter();
         String jsonString = serializer.convertToJson(person);
 
-        assertEquals("{\"firstName\":\"Peter\",\"lastName\":\"Müller\",\"age\":\"47\"}", jsonString);
+        String expected = """
+                {
+                    "firstName": "Peter",
+                    "lastName": "Müller",
+                    "personAge": "47"
+                }
+                """;
+
+        //https://www.baeldung.com/jackson-compare-two-json-objects
+        ObjectMapper mapper = new ObjectMapper();
+        assertEquals(mapper.readTree(expected), mapper.readTree(jsonString));
     }
 }

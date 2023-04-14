@@ -31,6 +31,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         Node<T> current = root;
         while (current.next != null) {
             // TODO: Sortierreihenfolge berücksichtigen
+            //   Dieser Code ist noch nicht fertig. Die Tests kommen in eine ewige Schleife
             if (current.object.compareTo(element) < 0) {
                 root = new Node<>(element);
                 root.next = current;

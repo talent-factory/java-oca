@@ -25,6 +25,7 @@
 
 package _70reflection;
 
+import java.io.NotSerializableException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.HashMap;
@@ -32,22 +33,38 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+/**
+ * @See <a href="https://www.baeldung.com/java-custom-annotation">Creating a Custom Annotation</a>
+ */
 @SuppressWarnings("all")
 public class ObjectToJsonConverter {
 
-    private void checkIfSerializable(Object object) {
+    /**
+     * Diese Funktion überprüft, ob die Annotation {@code JsonSerializable} gesetzt ist.
+     *
+     * @param object zu überprüfendes Objekt
+     * @throws NotSerializableException wird geworfen, wenn die Annotation nicht gesetzt ist
+     */
+    private void checkIfSerializable(Object object) throws NotSerializableException {
         if (Objects.isNull(object)) {
-            throw new RuntimeException("The object to serialize is null");
+            throw new NotSerializableException("The object to serialize is null");
         }
 
         Class<?> clazz = object.getClass();
         if (!clazz.isAnnotationPresent(JsonSerializable.class)) {
-            throw new RuntimeException("The class "
+            throw new NotSerializableException("The class "
                     + clazz.getSimpleName()
                     + " is not annotated with JsonSerializable");
         }
     }
 
+    /**
+     * Diese Funktion überprüft, ob die Annotation {@code Init} gesetzt ist. Falls ja, wird die Methode
+     * entsprechend aufgerufen.
+     *
+     * @param object zu überprüfendes Objekt
+     * @throws Exception wird geworfen, wenn die Methode nicht korrekt terminiert.
+     */
     private void initializeObject(Object object) throws Exception {
         Class<?> clazz = object.getClass();
         for (Method method : clazz.getDeclaredMethods()) {
@@ -58,13 +75,20 @@ public class ObjectToJsonConverter {
         }
     }
 
-    private String getJsonString(Object object) throws Exception {
+    /**
+     * Diese Funktion überprüft, ob die Annotation {@code JsonElement} gesetzt ist. Falls ja,
+     * wird das entsprechende Element als JSON zurückgegeben.
+     *
+     * @param object zu überprüfendes Objekt
+     * @return JSON-String aller Elemente
+     */
+    private String getJsonString(Object object) throws IllegalAccessException {
         Class<?> clazz = object.getClass();
         Map<String, String> jsonElementsMap = new HashMap<>();
         for (Field field : clazz.getDeclaredFields()) {
             field.setAccessible(true);
             if (field.isAnnotationPresent(JsonElement.class)) {
-                jsonElementsMap.put(field.getName(), (String) field.get(object));
+                jsonElementsMap.put(getKey(field), (String) field.get(object));
             }
         }
 
@@ -76,7 +100,26 @@ public class ObjectToJsonConverter {
         return "{" + jsonString + "}";
     }
 
-    public String convertToJson(Object object) throws RuntimeException {
+    /**
+     * Diese Funktion überprüft, ob die Annotation {@code JsonElement} die Eigenschaft
+     * {@code key} gesetzt hat. Falls ja, wird der Inhalt dieses Schlüssels zurückgegeben.
+     * Falls nicht, dann wird der Name des Feldes/der Eigenschaft zurückgegeben.
+     *
+     * @param field zu überprüfendes Feld
+     * @return Name des Feldes/der Eigenschaft
+     */
+    private String getKey(Field field) {
+        String value = field.getAnnotation(JsonElement.class).key();
+        return value.isEmpty() ? field.getName() : value;
+    }
+
+    /**
+     * Konvertiert alle eigenschaften des Objekts in JSON.
+     *
+     * @param object zu konvertierendes Objekt
+     * @return JSON-String der Eigenschaften
+     */
+    public String convertToJson(Object object) {
         try {
             checkIfSerializable(object);
             initializeObject(object);
