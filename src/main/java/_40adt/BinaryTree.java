@@ -29,6 +29,7 @@ import lombok.NonNull;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
+import java.util.Stack;
 
 public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
@@ -104,22 +105,35 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
     private class InorderIterator implements Iterator<T> {
 
-        private Node<T> current = root;
+        private final Stack<T> stack = new Stack<>();
 
-        /**
-         * @return
-         */
-        @Override
-        public boolean hasNext() {
-            return false;
+        public InorderIterator() {
+            inorder(root);
+        }
+
+        private void inorder(Node<T> node) {
+            if (node != null) {
+                inorder(node.right);
+                stack.push(node.payload);
+                inorder(node.left);
+            }
         }
 
         /**
          * @return
          */
         @Override
+        public boolean hasNext() {
+            return !stack.empty();
+        }
+
+
+        /**
+         * @return
+         */
+        @Override
         public T next() {
-            return null;
+            return stack.pop();
         }
     }
 }
