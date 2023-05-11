@@ -29,6 +29,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BinaryTreeTest {
@@ -55,13 +57,15 @@ class BinaryTreeTest {
     }
 
     @Test
-    @DisplayName("add(1)")
+    @DisplayName("add(5, 3, 6, 4)")
     void add() {
         tree.add(5);
         tree.add(3);
         tree.add(6);
+        tree.add(4);
 
-//        assertEquals(1, tree.size());
-//        assertTrue(tree.contains(1)); // Testet gleichzeitig den Iterator
+
+        assertEquals(4, tree.size());
+        assertTrue(tree.contains(4)); // Testet gleichzeitig den Iterator
     }
 }

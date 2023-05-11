@@ -34,8 +34,8 @@ public class Main {
         Buffer<Person> list = new RingBuffer<>();
 
 
-        list.add(new Person("Michael", LocalDate.now()));
-        list.add(new Person("Daniel", LocalDate.now()));
+        list.add(Person.builder().firstName("Anna").lastName("Senften").build());
+        list.add(Person.builder().firstName("Daniel").lastName("Senften").build());
 
         for (Person person : list) {
             System.out.println(person);
