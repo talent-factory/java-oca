@@ -29,8 +29,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class BinaryTreeTest {
@@ -47,6 +45,7 @@ class BinaryTreeTest {
     void addNull() {
 
         Exception exception = assertThrows(NullPointerException.class, () -> {
+            //noinspection DataFlowIssue
             tree.add(null);
         });
 
@@ -57,15 +56,55 @@ class BinaryTreeTest {
     }
 
     @Test
-    @DisplayName("add(5, 3, 6, 4)")
-    void add() {
-        tree.add(5);
-        tree.add(3);
-        tree.add(6);
-        tree.add(4);
+    @DisplayName("add(1)")
+    void addOneValue() {
+        int[] values = {1};
+        addValues(values);
 
-
-        assertEquals(4, tree.size());
-        assertTrue(tree.contains(4)); // Testet gleichzeitig den Iterator
+        assertEquals(values.length, tree.size());
+        checkValues(values);
     }
+
+    @Test
+    @DisplayName("add(1, 2)")
+    void addTwoValues() {
+        int[] values = {1, 2};
+        addValues(values);
+
+        assertEquals(values.length, tree.size());
+        checkValues(values);
+    }
+
+    @Test
+    @DisplayName("add(<multiple values>)")
+    void add() {
+        int[] values = {6, 4, 8, 3, 5, 7, 9};
+        addValues(values);
+
+        assertEquals(values.length, tree.size());
+        checkValues(values);
+    }
+
+    /**
+     * Hinzufügen einer Liste von Werten.
+     *
+     * @param values hinzuzufügende Werte
+     */
+    private void addValues(int... values) {
+        for (int value : values) {
+            tree.add(value);
+        }
+    }
+
+    /**
+     * Überprüft das Vorhandensein aller Werte in der Liste.
+     *
+     * @param values zu prüfende Liste
+     */
+    private void checkValues(int... values) {
+        for (int value : values) {
+            assertTrue(tree.contains(value));
+        }
+    }
+
 }

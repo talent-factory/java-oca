@@ -29,7 +29,7 @@ import lombok.NonNull;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
-import java.util.Stack;
+import java.util.NoSuchElementException;
 
 public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
@@ -37,14 +37,16 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     private int size;
 
     /**
+     * Hinzufügen eines neuen Elementes in unseren binären Baum.
+     *
      * @param element hinzuzufügendes Element
      */
     @Override
     public void add(@NonNull T element) {
-        root = add(root, element);
+        root = add(element, root);
     }
 
-    private Node<T> add(Node<T> node, T element) {
+    private Node<T> add(T element, Node<T> node) {
 
         if (node == null) {
             node = new Node<>(element);
@@ -53,24 +55,28 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
         }
 
         if (element.compareTo(node.payload) < 0) {
-            node.left = add(node.left, element);
+            node.left = add(element, node.left);
+            node.left.parent = node;
         } else {
-            node.right = add(node.right, element);
+            node.right = add(element, node.right);
+            node.right.parent = node;
         }
 
         return node;
     }
 
     /**
-     * @return
+     * Wird aktuell noch nicht unterstützt.
      */
     @Override
     public T remove() {
-        return null;
+        throw new UnsupportedOperationException("Remove operation is not supported");
     }
 
     /**
-     * @return
+     * Liefert die Aktuelle Grösse resp. die Anzahl der Elemente in unserem Baum.
+     *
+     * @return Anzahl der Elemente in unserem Baum.
      */
     @Override
     public int size() {
@@ -78,12 +84,14 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     }
 
     /**
-     * @return
+     * Gibt ein Iterator Objekt zurück, mit welchem die Datenstruktur traversiert werden kann.
+     *
+     * @return Iterator
      */
     @NotNull
     @Override
     public Iterator<T> iterator() {
-        return new InorderIterator();
+        return new InorderIterator(root);
     }
 
     /**
@@ -96,6 +104,7 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
         T payload;
         Node<T> left;
         Node<T> right;
+        Node<T> parent;
 
         public Node(@NonNull T value) {
             payload = value;
@@ -103,37 +112,79 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
     }
 
+    /**
+     * Dieser Iterator traversiert unsere Baumstruktur mit dem
+     * <a href="https://de.wikipedia.org/wiki/Bin%C3%A4rbaum#Traversierung">Inorder</a> Algorithmus.
+     */
     private class InorderIterator implements Iterator<T> {
 
-        private final Stack<T> stack = new Stack<>();
+        private Node<T> current;
+        private Node<T> next;
+        private boolean hasNext;
 
-        public InorderIterator() {
-            inorder(root);
-        }
+        /**
+         * In dieser Version des Konstruktors wird der aktuelle Baum zuerst komplett nach links
+         * traversiert. Dort bleiben wir stehen, bis der Anwender mit dem Aufruf von {@link InorderIterator#next()}
+         * das nächste Element anfordert.
+         *
+         * @param root Wurzelknoten
+         */
+        public InorderIterator(Node<T> root) {
 
-        private void inorder(Node<T> node) {
-            if (node != null) {
-                inorder(node.right);
-                stack.push(node.payload);
-                inorder(node.left);
+            if (root == null) {
+                throw new IllegalArgumentException("Root node cannot be null");
+            }
+
+            current = root;
+            hasNext = true;
+            while (current.left != null) {
+                current = current.left;
             }
         }
 
-        /**
-         * @return
-         */
         @Override
         public boolean hasNext() {
-            return !stack.empty();
+            return hasNext;
         }
 
-
-        /**
-         * @return
-         */
         @Override
         public T next() {
-            return stack.pop();
+
+            if (!hasNext) {
+                throw new NoSuchElementException("No more elements in tree");
+            }
+
+            // Zuweisen des aktuellen Wertes. Bei jedem Aufruf von next() bewegen wir uns inorder
+            // an eine andere Stelle im Baum.
+            T value = current.payload;
+
+            // Bestimmen des nächsten Knotens im Baum.
+            if (current.right != null) {
+                next = current.right;
+                while (next.left != null) {
+                    next = next.left;
+                }
+
+            } else if (current.parent != null) {
+                if (current != current.parent.left) {
+                    while (current.parent != null && current == current.parent.right) {
+                        current = current.parent;
+                    }
+                }
+                next = current.parent;
+
+            } else {
+                // Die Traversierung ist abgeschlossen.
+                hasNext = false;
+            }
+
+            current = next;
+            return value;
+        }
+
+        @Override
+        public void remove() {
+            throw new UnsupportedOperationException("Remove operation is not supported");
         }
     }
 }
