@@ -43,7 +43,7 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
      */
     @Override
     public void add(@NonNull T element) {
-        root = add(element, root);
+        root = add(element, root); // Rekursive Funktion aufrufen
     }
 
     private Node<T> add(T element, Node<T> node) {

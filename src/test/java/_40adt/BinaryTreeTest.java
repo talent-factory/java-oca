@@ -85,6 +85,16 @@ class BinaryTreeTest {
         checkValues(values);
     }
 
+    @Test
+    @DisplayName("add(5, 2, 3)")
+    void addThreeValues() {
+        int[] values = {5, 2, 3};
+        addValues(values);
+
+        assertEquals(values.length, tree.size());
+        checkValues(values);
+    }
+
     /**
      * Hinzufügen einer Liste von Werten.
      *
