@@ -36,7 +36,16 @@ class LinkedListTest {
             list.add(number);
 
         assertFalse(list.isEmpty());
-        assertTrue(list.contains(95));
+        checkValues(numbers);
     }
 
+    /**
+     * Diese Funktion überprüft das Vorhandensein der übergebenen Werte.
+     *
+     * @param numbers zu überprüfende Werte
+     */
+    private void checkValues(int... numbers) {
+        for (int number : numbers)
+            assertTrue(list.contains(number));
+    }
 }

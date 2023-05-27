@@ -28,19 +28,11 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
             return;
         }
 
-        Node<T> current = root;
-        while (current.next != null) {
-            // TODO: Sortierreihenfolge berücksichtigen
-            if (current.payload.compareTo(element) < 0) {
-                root = new Node<>(element);
-                root.next = current;
-            } else {
-                current = current.next;
-
-            }
-
+        Node<T> next = root, current = root;
+        while (next.next != null) {
+            next = next.next;
         }
-        current.next = new Node<>(element);
+        next.next = new Node<>(element);
     }
 
     /**
