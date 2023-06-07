@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,36 +23,18 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _70web3;
+/**
+ * <h3>AWS S3</h3>
+ *
+ * <p>This module contains articles about Simple Storage Service (S3) on AWS</p>
+ *
+ * <h4>Relevant articles</h4>
+ * <ul>
+ *   <li><a href="https://www.baeldung.com/aws-s3-java">AWS S3 with Java</a></li>
+ *   <li><a href="https://www.baeldung.com/aws-s3-multipart-upload">Multipart Uploads in Amazon S3 with Java</a></li>
+ *   <li><a href="https://www.baeldung.com/jets3t-amazon-s3">Using the JetS3t Java Client With Amazon S3</a></li>
+ *   <li><a href="https://www.baeldung.com/java-aws-s3-check-specified-key-exists">Check if a Specified Key Exists in a Given S3 Bucket Using Java</a></li>
+ * </ul>
+ */
 
-import org.apache.camel.CamelContext;
-import org.apache.camel.builder.RouteBuilder;
-import org.apache.camel.component.ipfs.IPFSEndpoint;
-import org.apache.camel.impl.DefaultCamelContext;
-
-public class IPFSCamelExample {
-
-    private static final int GATEWAY_PORT = 48084;
-
-    public static void main(String[] args) throws Exception {
-        CamelContext context = new DefaultCamelContext();
-
-        // create IPFS endpoint
-        IPFSEndpoint ipfs = context.getEndpoint("ipfs:add?host=localhost&port=" + GATEWAY_PORT, IPFSEndpoint.class);
-
-        // create Camel route to add a file to IPFS
-        context.addRoutes(new RouteBuilder() {
-            @Override
-            public void configure() throws Exception {
-                from("file:/Users/daniel/Downloads/FFHS.pdf")
-                        .to(ipfs);
-            }
-        });
-
-        // start Camel context and wait for completion
-        context.start();
-        Thread.sleep(5000);
-        context.stop();
-    }
-
-}
+package _70web3.S3;
