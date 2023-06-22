@@ -29,6 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -89,6 +90,20 @@ class BinaryTreeTest {
     }
 
     @Test
+    @DisplayName("check correct sort order")
+    void checkTreeStructure() {
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
+
+        List<Integer> actual = new ArrayList<>();
+        for (int value : tree) {
+            actual.add(value);
+        }
+
+        assertEquals(List.of(3, 4, 5, 6, 7, 8, 9), actual);
+    }
+
+    @Test
     @DisplayName("add(5, 2, 3)")
     void addThreeValues() {
         List<Integer> values = List.of(5, 2, 3);
@@ -98,6 +113,16 @@ class BinaryTreeTest {
         checkValues(values);
     }
 
+    @Test
+    @DisplayName("add(5, 2, 3) - contains(4)")
+    void searchNonexistentValue() {
+        List<Integer> values = List.of(5, 2, 3);
+        tree.addAll(values);
+
+        assertEquals(values.size(), tree.size());
+        assertFalse(tree.contains(4));
+    }
+
 
     /**
      * Überprüft das Vorhandensein aller Werte in der Liste.
@@ -105,9 +130,7 @@ class BinaryTreeTest {
      * @param values zu prüfende Liste
      */
     private void checkValues(Collection<Integer> values) {
-        for (int value : values) {
-            assertTrue(tree.contains(value));
-        }
+        values.forEach(value -> assertTrue(tree.contains(value)));
     }
 
 }
