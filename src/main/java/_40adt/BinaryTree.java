@@ -33,7 +33,7 @@ import java.util.NoSuchElementException;
 
 public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
-    private Node<T> root;
+    Node<T> root;
     private int size;
 
     /**
@@ -94,12 +94,16 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
         return new InorderIterator(root);
     }
 
+    public Iterator<T> preorderIterator() {
+        return new PreorderIterator(root);
+    }
+
     /**
      * Repräsentiert einen einzelnen Knoten in unserem binären Baum.
      *
      * @param <T> konkreter Datentyp eines Elementes in unserem Knoten
      */
-    private static class Node<T> {
+    static class Node<T> {
 
         T payload;
         Node<T> left;
@@ -110,6 +114,50 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
             payload = value;
         }
 
+    }
+
+    private class PreorderIterator implements Iterator<T> {
+        private Node<T> current;
+        private Node<T> next;
+        private boolean hasNext;
+
+        public PreorderIterator(Node<T> root) {
+
+            if (root == null) {
+                throw new IllegalArgumentException("Root node cannot be null");
+            }
+
+            current = root;
+            hasNext = true;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return hasNext;
+        }
+
+        @Override
+        public T next() {
+
+            if (!hasNext) {
+                throw new NoSuchElementException("No more elements in tree");
+            }
+
+            // Zuweisen des aktuellen Wertes. Bei jedem Aufruf von next() bewegen wir uns inorder
+            // an eine andere Stelle im Baum.
+            T value = current.payload;
+
+            if (current.left != null) {
+                next = current.left;
+            } else if (current.parent != null) {
+                if (current.parent.right != null) {
+                    next = current.parent.right;
+                } else hasNext = false;
+            }
+
+            current = next;
+            return value;
+        }
     }
 
     /**
@@ -172,10 +220,8 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
                     }
                 }
                 next = current.parent;
+                if (next == null) hasNext = false;
 
-            } else {
-                // Die Traversierung ist abgeschlossen.
-                hasNext = false;
             }
 
             current = next;

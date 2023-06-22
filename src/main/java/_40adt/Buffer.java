@@ -1,5 +1,6 @@
 package _40adt;
 
+import java.util.Collection;
 import java.util.Iterator;
 
 /**
@@ -51,5 +52,15 @@ public interface Buffer<T> extends Iterable<T> {
                 return true;
         }
         return false;
+    }
+
+    /**
+     * Fügt alle Elemente der Sammlung {@code collection} sequentiell in
+     * dieser Datenstruktur ein.
+     *
+     * @param collection Liste der einzufügenden Elemente
+     */
+    default void addAll(Collection<? extends T> collection) {
+        collection.forEach(this::add);
     }
 }

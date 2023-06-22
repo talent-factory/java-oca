@@ -29,6 +29,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BinaryTreeTest {
@@ -58,52 +63,97 @@ class BinaryTreeTest {
     @Test
     @DisplayName("add(1)")
     void addOneValue() {
-        int[] values = {1};
-        addValues(values);
+        List<Integer> values = List.of(1);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
     @Test
     @DisplayName("add(1, 2)")
     void addTwoValues() {
-        int[] values = {1, 2};
-        addValues(values);
+        List<Integer> values = List.of(1, 2);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
     @Test
     @DisplayName("add(<multiple values>)")
     void add() {
-        int[] values = {6, 4, 8, 3, 5, 7, 9};
-        addValues(values);
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
+    }
+
+    @Test
+    @DisplayName("check correct sort order")
+    void checkTreeStructure() {
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
+
+        List<Integer> actual = new ArrayList<>();
+        for (int value : tree) {
+            actual.add(value);
+        }
+
+        assertEquals(List.of(3, 4, 5, 6, 7, 8, 9), actual);
     }
 
     @Test
     @DisplayName("add(5, 2, 3)")
     void addThreeValues() {
-        int[] values = {5, 2, 3};
-        addValues(values);
+        List<Integer> values = List.of(5, 2, 3);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
-    /**
-     * Hinzufügen einer Liste von Werten.
-     *
-     * @param values hinzuzufügende Werte
-     */
-    private void addValues(int... values) {
-        for (int value : values) {
-            tree.add(value);
+    @Test
+    @DisplayName("add(5, 2, 3) - contains(4)")
+    void searchNonexistentValue() {
+        List<Integer> values = List.of(5, 2, 3);
+        tree.addAll(values);
+
+        assertEquals(values.size(), tree.size());
+        assertFalse(tree.contains(4));
+    }
+
+    @Test
+    @DisplayName("preorderIterator(1)")
+    void preorderIterator() {
+        List<Integer> values = List.of(1);
+        tree.addAll(values);
+
+        List<Integer> actual = new ArrayList<>();
+
+        Iterator<Integer> iterator = tree.preorderIterator();
+        while (iterator.hasNext()) {
+            actual.add(iterator.next());
         }
+        assertEquals(List.of(1), actual);
+
+    }
+
+    @Test
+    @DisplayName("preorderIterator(6, 4, 8, 3, 5, 7, 9)")
+    void preorderMultipleValues() {
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
+
+        List<Integer> actual = new ArrayList<>();
+
+        Iterator<Integer> iterator = tree.preorderIterator();
+        while (iterator.hasNext()) {
+            actual.add(iterator.next());
+        }
+        assertEquals(List.of(6, 4, 3, 5, 8, 7, 9), actual);
+
     }
 
     /**
@@ -111,10 +161,8 @@ class BinaryTreeTest {
      *
      * @param values zu prüfende Liste
      */
-    private void checkValues(int... values) {
-        for (int value : values) {
-            assertTrue(tree.contains(value));
-        }
+    private void checkValues(Collection<Integer> values) {
+        values.forEach(value -> assertTrue(tree.contains(value)));
     }
 
 }

@@ -23,24 +23,21 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         Objects.requireNonNull(element, "Null values are not allowed.");
         size++;
 
-        if (isEmpty()) {
-            root = new Node<>(element);
+        Node<T> newNode = new Node<>(element);
+
+        if (root == null || element.compareTo(root.payload) < 0) {
+            newNode.next = root;
+            root = newNode;
             return;
         }
 
         Node<T> current = root;
-        while (current.next != null) {
-            // TODO: Sortierreihenfolge berücksichtigen
-            if (current.payload.compareTo(element) < 0) {
-                root = new Node<>(element);
-                root.next = current;
-            } else {
-                current = current.next;
-
-            }
-
+        while (current.next != null && current.next.payload.compareTo(element) < 0) {
+            current = current.next;
         }
-        current.next = new Node<>(element);
+
+        newNode.next = current.next;
+        current.next = newNode;
     }
 
     /**
