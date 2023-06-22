@@ -29,6 +29,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Collection;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BinaryTreeTest {
@@ -58,60 +61,50 @@ class BinaryTreeTest {
     @Test
     @DisplayName("add(1)")
     void addOneValue() {
-        int[] values = {1};
-        addValues(values);
+        List<Integer> values = List.of(1);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
     @Test
     @DisplayName("add(1, 2)")
     void addTwoValues() {
-        int[] values = {1, 2};
-        addValues(values);
+        List<Integer> values = List.of(1, 2);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
     @Test
     @DisplayName("add(<multiple values>)")
     void add() {
-        int[] values = {6, 4, 8, 3, 5, 7, 9};
-        addValues(values);
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
     @Test
     @DisplayName("add(5, 2, 3)")
     void addThreeValues() {
-        int[] values = {5, 2, 3};
-        addValues(values);
+        List<Integer> values = List.of(5, 2, 3);
+        tree.addAll(values);
 
-        assertEquals(values.length, tree.size());
+        assertEquals(values.size(), tree.size());
         checkValues(values);
     }
 
-    /**
-     * Hinzufügen einer Liste von Werten.
-     *
-     * @param values hinzuzufügende Werte
-     */
-    private void addValues(int... values) {
-        for (int value : values) {
-            tree.add(value);
-        }
-    }
 
     /**
      * Überprüft das Vorhandensein aller Werte in der Liste.
      *
      * @param values zu prüfende Liste
      */
-    private void checkValues(int... values) {
+    private void checkValues(Collection<Integer> values) {
         for (int value : values) {
             assertTrue(tree.contains(value));
         }
