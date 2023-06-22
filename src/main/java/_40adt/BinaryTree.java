@@ -172,10 +172,8 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
                     }
                 }
                 next = current.parent;
+                if (next == null) hasNext = false;
 
-            } else {
-                // Die Traversierung ist abgeschlossen.
-                hasNext = false;
             }
 
             current = next;
