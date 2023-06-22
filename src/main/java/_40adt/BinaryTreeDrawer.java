@@ -26,19 +26,20 @@
 package _40adt;
 
 import javafx.application.Application;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.scene.text.TextAlignment;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.util.List;
+
 public class BinaryTreeDrawer extends Application {
-    private Pane pane;
+
+    private final BinaryTree<Integer> tree = new BinaryTree<>();
 
     public static void main(String[] args) {
         launch(args);
@@ -47,18 +48,13 @@ public class BinaryTreeDrawer extends Application {
     @Override
     public void start(Stage primaryStage) {
 
-        pane = new Pane();
+        Pane pane = new Pane();
 
-        // Beispiel: Erstellen eines binären Baums
-        BinaryTreeNode root = new BinaryTreeNode(50);
-        root.left = new BinaryTreeNode(30);
-        root.right = new BinaryTreeNode(70);
-        root.left.left = new BinaryTreeNode(20);
-        root.left.right = new BinaryTreeNode(40);
-        root.right.left = new BinaryTreeNode(60);
-        root.right.right = new BinaryTreeNode(80);
+        // Erstellen des binären Baumes
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
 
-        drawBinaryTree(root, pane, 400, 50, 200);
+        drawBinaryTree(tree.root, pane, 400, 50, 200);
 
         Scene scene = new Scene(pane, 800, 600);
         primaryStage.setTitle("Binary Tree Drawer");
@@ -66,24 +62,29 @@ public class BinaryTreeDrawer extends Application {
         primaryStage.show();
     }
 
-    private void drawBinaryTree(BinaryTreeNode node, Pane pane, double x, double y, double xOffset) {
+    private void drawBinaryTree(BinaryTree.Node<Integer> node, Pane pane, double x, double y, double xOffset) {
+
         if (node == null) {
             return;
         }
 
+        // Erstelle den Kreis
         double circleRadius = 20;
         Circle circle = new Circle(x, y, circleRadius);
         circle.setFill(Color.WHITE);
         circle.setStroke(Color.BLACK);
 
-        // Innerhalb des Kreises soll ein Text zentiert dargestellt werden.
-        Label label = new Label(String.valueOf(node.value));
-        label.setTextFill(Color.BLACK);
-        label.setFont(Font.font("Verdana", FontWeight.BOLD, 14));
-        label.setTranslateX(x - 7);
-        label.setTranslateY(y - 7);
+        // Erstelle den Text
+        Text text = new Text(String.valueOf(node.payload));
+        text.setFont(Font.font("Verdana", FontWeight.BOLD, 14));
 
-        pane.getChildren().addAll(circle, label);
+        // Zentriere den Text innerhalb des Kreises
+        double textWidth = text.getLayoutBounds().getWidth();
+        double textHeight = text.getLayoutBounds().getHeight();
+        text.setLayoutX(circle.getCenterX() - textWidth / 2);
+        text.setLayoutY(circle.getCenterY() + textHeight / 4);
+
+        pane.getChildren().addAll(circle, text);
 
         // Zeichne den linken Teilbaum
         if (node.left != null) {
@@ -105,16 +106,5 @@ public class BinaryTreeDrawer extends Application {
             pane.getChildren().add(new javafx.scene.shape.Line(x, y + circleRadius, childX, childY - circleRadius));
         }
     }
-}
 
-class BinaryTreeNode {
-    int value;
-    BinaryTreeNode left;
-    BinaryTreeNode right;
-
-    public BinaryTreeNode(int value) {
-        this.value = value;
-        left = null;
-        right = null;
-    }
 }

@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -123,6 +124,37 @@ class BinaryTreeTest {
         assertFalse(tree.contains(4));
     }
 
+    @Test
+    @DisplayName("preorderIterator(1)")
+    void preorderIterator() {
+        List<Integer> values = List.of(1);
+        tree.addAll(values);
+
+        List<Integer> actual = new ArrayList<>();
+
+        Iterator<Integer> iterator = tree.preorderIterator();
+        while (iterator.hasNext()) {
+            actual.add(iterator.next());
+        }
+        assertEquals(List.of(1), actual);
+
+    }
+
+    @Test
+    @DisplayName("preorderIterator(6, 4, 8, 3, 5, 7, 9)")
+    void preorderMultipleValues() {
+        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        tree.addAll(values);
+
+        List<Integer> actual = new ArrayList<>();
+
+        Iterator<Integer> iterator = tree.preorderIterator();
+        while (iterator.hasNext()) {
+            actual.add(iterator.next());
+        }
+        assertEquals(List.of(6, 4, 3, 5, 8, 7, 9), actual);
+
+    }
 
     /**
      * Überprüft das Vorhandensein aller Werte in der Liste.
