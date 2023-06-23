@@ -30,6 +30,8 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Shape;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -39,38 +41,66 @@ import java.util.List;
 
 public class BinaryTreeDrawer extends Application {
 
+    private static final int CIRCLE_RADIUS = 20;  // Radius des Kreises
+    private static final int SCENE_WIDTH = 800;   // Breite des gesamten Bildes
+    private static final int SCENE_HEIGHT = 600;  // Höhe des gesamten Bildes
+    private static final double HORIZONTAL_CIRCLE_OFFSET = CIRCLE_RADIUS * 3.5;
+
     private final BinaryTree<Integer> tree = new BinaryTree<>();
 
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Zentriert das Objekt im Kreis.
+     *
+     * @param circle der zu verwendende Kreis
+     * @param shape  das zu zentrierende Objekt
+     */
+    private static void centerAt(Circle circle, Shape shape) {
+        // Zentriere den Text innerhalb des Kreises
+        double width = shape.getLayoutBounds().getWidth();
+        double height = shape.getLayoutBounds().getHeight();
+        shape.setLayoutX(circle.getCenterX() - width / 2);
+        shape.setLayoutY(circle.getCenterY() + height / 4);
+    }
+
+    /**
+     * Zeichnet die Linie mit den angegebenen Start- und Endpositionen im Hintergrund
+     * des Bildes.
+     */
+    private static void drawLineInBackground(Pane pane, double startX, double startY, double endX, double endY) {
+        Line line = new Line(startX, startY, endX, endY);
+        pane.getChildren().add(line);
+        line.toBack();
+    }
+
     @Override
     public void start(Stage primaryStage) {
 
-        Pane pane = new Pane();
 
         // Erstellen des binären Baumes
-        List<Integer> values = List.of(6, 4, 8, 3, 5, 7, 9);
+        List<Integer> values = List.of(6, 4, 8, 3, 2, 5, 7, 9);
         tree.addAll(values);
 
-        drawBinaryTree(tree.root, pane, 400, 50, 200);
+        Pane pane = new Pane();
+        drawBinaryTree(tree.root, pane, SCENE_WIDTH / 2.0, 50, SCENE_WIDTH / 4.0);
 
-        Scene scene = new Scene(pane, 800, 600);
+        Scene scene = new Scene(pane, SCENE_WIDTH, SCENE_HEIGHT);
         primaryStage.setTitle("Binary Tree Drawer");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
 
-    private void drawBinaryTree(BinaryTree.Node<Integer> node, Pane pane, double x, double y, double xOffset) {
+    private void drawBinaryTree(BinaryTree.Node<Integer> node, Pane pane, double centerX, double centerY, double xOffset) {
 
         if (node == null) {
             return;
         }
 
         // Erstelle den Kreis
-        double circleRadius = 20;
-        Circle circle = new Circle(x, y, circleRadius);
+        Circle circle = new Circle(centerX, centerY, CIRCLE_RADIUS);
         circle.setFill(Color.WHITE);
         circle.setStroke(Color.BLACK);
 
@@ -78,33 +108,28 @@ public class BinaryTreeDrawer extends Application {
         Text text = new Text(String.valueOf(node.payload));
         text.setFont(Font.font("Verdana", FontWeight.BOLD, 14));
 
-        // Zentriere den Text innerhalb des Kreises
-        double textWidth = text.getLayoutBounds().getWidth();
-        double textHeight = text.getLayoutBounds().getHeight();
-        text.setLayoutX(circle.getCenterX() - textWidth / 2);
-        text.setLayoutY(circle.getCenterY() + textHeight / 4);
+        centerAt(circle, text);
 
         pane.getChildren().addAll(circle, text);
 
         // Zeichne den linken Teilbaum
         if (node.left != null) {
-            double childX = x - xOffset;
-            double childY = y + 80;
-            drawBinaryTree(node.left, pane, childX, childY, xOffset / 2);
-
-            // Zeichne eine Linie zum linken Kindknoten
-            pane.getChildren().add(new javafx.scene.shape.Line(x, y + circleRadius, childX, childY - circleRadius));
+            drawNode(node.left, pane, centerX, centerY, xOffset, true);
         }
 
         // Zeichne den rechten Teilbaum
         if (node.right != null) {
-            double childX = x + xOffset;
-            double childY = y + 80;
-            drawBinaryTree(node.right, pane, childX, childY, xOffset / 2);
-
-            // Zeichne eine Linie zum rechten Kindknoten
-            pane.getChildren().add(new javafx.scene.shape.Line(x, y + circleRadius, childX, childY - circleRadius));
+            drawNode(node.right, pane, centerX, centerY, xOffset, false);
         }
+    }
+
+    private void drawNode(BinaryTree.Node<Integer> node, Pane pane, double centerX, double centerY, double xOffset, boolean left) {
+
+        double childX = centerX + ((left) ? -xOffset : xOffset);
+        double childY = centerY + HORIZONTAL_CIRCLE_OFFSET;
+
+        drawBinaryTree(node, pane, childX, childY, xOffset / 2);
+        drawLineInBackground(pane, centerX, centerY, childX, childY);
     }
 
 }
