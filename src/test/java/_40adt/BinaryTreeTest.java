@@ -150,7 +150,7 @@ class BinaryTreeTest {
 
         tree.setAlgorithm(BinaryTree.Algorithm.PREORDER);
         Iterator<Integer> iterator = tree.iterator();
-        
+
         //noinspection WhileLoopReplaceableByForEach
         while (iterator.hasNext()) {
             actual.add(iterator.next());

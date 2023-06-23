@@ -185,7 +185,6 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     private class InorderIterator implements Iterator<T> {
 
         private Node<T> current;
-        private Node<T> next;
         private boolean hasNext;
 
         /**
@@ -203,6 +202,7 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
             current = root;
             hasNext = true;
+
             while (current.left != null) {
                 current = current.left;
             }
@@ -220,30 +220,33 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
                 throw new NoSuchElementException("No more elements in tree");
             }
 
-            // Zuweisen des aktuellen Wertes. Anschliessend bewegen wir uns inorder
-            // an eine andere Stelle im Baum.
-
             T value = current.payload;
 
-            // Bestimmen des nächsten Knotens im Baum.
             if (current.right != null) {
-                next = current.right;
-                while (next.left != null) {
-                    next = next.left;
-                }
 
-            } else if (current.parent != null) {
-                if (current != current.parent.left) {
-                    while (current.parent != null && current == current.parent.right) {
-                        current = current.parent;
-                    }
+                // Falls ein rechter Knoten existiert, gehe zum äussersten
+                // linken Knoten des rechten Teilbaums.
+                current = current.right;
+                while (current.left != null) {
+                    current = current.left;
                 }
-                next = current.parent;
-                if (next == null) hasNext = false;
+            } else {
 
+                // Falls kein rechter Knoten existiert, gehe zum nächsten
+                // Vorgängerknoten, der noch nicht besucht wurde.
+                Node<T> previous = current;
+                current = current.parent;
+
+                while (current != null && current.right == previous) {
+                    previous = current;
+                    current = current.parent;
+                }
             }
 
-            current = next;
+            if (current == null) {
+                hasNext = false;
+            }
+
             return value;
         }
 
