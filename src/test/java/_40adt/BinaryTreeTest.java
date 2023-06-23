@@ -132,9 +132,9 @@ class BinaryTreeTest {
 
         List<Integer> actual = new ArrayList<>();
 
-        Iterator<Integer> iterator = tree.preorderIterator();
-        while (iterator.hasNext()) {
-            actual.add(iterator.next());
+        tree.setAlgorithm(BinaryTree.Algorithm.PREORDER);
+        for (Integer integer : tree) {
+            actual.add(integer);
         }
         assertEquals(List.of(1), actual);
 
@@ -148,7 +148,10 @@ class BinaryTreeTest {
 
         List<Integer> actual = new ArrayList<>();
 
-        Iterator<Integer> iterator = tree.preorderIterator();
+        tree.setAlgorithm(BinaryTree.Algorithm.PREORDER);
+        Iterator<Integer> iterator = tree.iterator();
+        
+        //noinspection WhileLoopReplaceableByForEach
         while (iterator.hasNext()) {
             actual.add(iterator.next());
         }

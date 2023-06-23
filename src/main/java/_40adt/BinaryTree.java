@@ -26,6 +26,7 @@
 package _40adt;
 
 import lombok.NonNull;
+import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
@@ -34,7 +35,10 @@ import java.util.NoSuchElementException;
 public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
     Node<T> root;
-    private int size;
+    private int size; // Aktuelle Anzahl Elemente im Baum
+
+    @Setter
+    private Algorithm algorithm = Algorithm.INORDER;
 
     /**
      * Hinzufügen eines neuen Elementes in unseren binären Baum.
@@ -91,12 +95,11 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     @NotNull
     @Override
     public Iterator<T> iterator() {
-        return new InorderIterator(root);
+        return (algorithm.equals(Algorithm.INORDER)
+                ? new InorderIterator(root)
+                : new PreorderIterator(root));
     }
 
-    public Iterator<T> preorderIterator() {
-        return new PreorderIterator(root);
-    }
 
     /**
      * Repräsentiert einen einzelnen Knoten in unserem binären Baum.
@@ -117,6 +120,7 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     }
 
     private class PreorderIterator implements Iterator<T> {
+
         private Node<T> current;
         private Node<T> next;
         private boolean hasNext;
@@ -143,20 +147,29 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
                 throw new NoSuchElementException("No more elements in tree");
             }
 
-            // Zuweisen des aktuellen Wertes. Bei jedem Aufruf von next() bewegen wir uns inorder
+            // Zuweisen des aktuellen Wertes. Anschliessend bewegen wir uns preorder
             // an eine andere Stelle im Baum.
+
             T value = current.payload;
 
             if (current.left != null) {
                 next = current.left;
             } else if (current.parent != null) {
-                if (current.parent.right != null) {
-                    next = current.parent.right;
-                } else hasNext = false;
+                next = current.parent.right;
+                while (current.parent != null && current == current.parent.right) {
+                    current = current.parent;
+                }
             }
 
             current = next;
+            hasNext = current != null;
+
             return value;
+        }
+
+        @Override
+        public void remove() {
+            throw new UnsupportedOperationException("Remove operation is not supported");
         }
     }
 
@@ -202,8 +215,9 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
                 throw new NoSuchElementException("No more elements in tree");
             }
 
-            // Zuweisen des aktuellen Wertes. Bei jedem Aufruf von next() bewegen wir uns inorder
+            // Zuweisen des aktuellen Wertes. Anschliessend bewegen wir uns inorder
             // an eine andere Stelle im Baum.
+
             T value = current.payload;
 
             // Bestimmen des nächsten Knotens im Baum.
@@ -232,5 +246,10 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
         public void remove() {
             throw new UnsupportedOperationException("Remove operation is not supported");
         }
+    }
+
+    public enum Algorithm {
+        PREORDER,
+        INORDER
     }
 }
