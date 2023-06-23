@@ -36,6 +36,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -99,14 +100,8 @@ public class BinaryTreeDrawer extends Application {
             return;
         }
 
-        // Erstelle den Kreis
-        Circle circle = new Circle(centerX, centerY, CIRCLE_RADIUS);
-        circle.setFill(Color.WHITE);
-        circle.setStroke(Color.BLACK);
-
-        // Erstelle den Text
-        Text text = new Text(String.valueOf(node.payload));
-        text.setFont(Font.font("Verdana", FontWeight.BOLD, 14));
+        Circle circle = getCircle(centerX, centerY);
+        Text text = getText(node);
 
         centerAt(circle, text);
 
@@ -121,6 +116,21 @@ public class BinaryTreeDrawer extends Application {
         if (node.right != null) {
             drawNode(node.right, pane, centerX, centerY, xOffset, false);
         }
+    }
+
+    @NotNull
+    private static Text getText(BinaryTree.Node<Integer> node) {
+        Text text = new Text(String.valueOf(node.payload));
+        text.setFont(Font.font("Verdana", FontWeight.BOLD, 14));
+        return text;
+    }
+
+    @NotNull
+    private static Circle getCircle(double centerX, double centerY) {
+        Circle circle = new Circle(centerX, centerY, CIRCLE_RADIUS);
+        circle.setFill(Color.WHITE);
+        circle.setStroke(Color.BLACK);
+        return circle;
     }
 
     private void drawNode(BinaryTree.Node<Integer> node, Pane pane, double centerX, double centerY, double xOffset, boolean left) {
