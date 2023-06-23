@@ -122,7 +122,6 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     private class PreorderIterator implements Iterator<T> {
 
         private Node<T> current;
-        private Node<T> next;
         private boolean hasNext;
 
         public PreorderIterator(Node<T> root) {
@@ -153,16 +152,21 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
             T value = current.payload;
 
             if (current.left != null) {
-                next = current.left;
-            } else if (current.parent != null) {
-                next = current.parent.right;
-                while (current.parent != null && current == current.parent.right) {
-                    current = current.parent;
+                current = current.left;
+            } else if (current.right != null) {
+                current = current.right;
+            } else {
+                Node<T> parent = current.parent;
+                while (parent != null && (current == parent.right || parent.right == null)) {
+                    current = parent;
+                    parent = parent.parent;
+                }
+                if (parent == null) {
+                    hasNext = false;
+                } else {
+                    current = parent.right;
                 }
             }
-
-            current = next;
-            hasNext = current != null;
 
             return value;
         }
@@ -172,6 +176,7 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
             throw new UnsupportedOperationException("Remove operation is not supported");
         }
     }
+
 
     /**
      * Dieser Iterator traversiert unsere Baumstruktur mit dem
