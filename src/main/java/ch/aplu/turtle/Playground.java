@@ -67,7 +67,7 @@ public class Playground extends JPanel implements Printable {
     /**
      * Hold the <code>Turtle</code>s of this Playground.
      */
-    private Vector turtles;
+    private Vector<Turtle> turtles;
     /**
      * Hold the offscreen buffer and graphics context
      * where Turtle traces are drawn.
@@ -143,7 +143,7 @@ public class Playground extends JPanel implements Printable {
     protected void init(Dimension size, Color bkColor) {
         playgroundSize = size;
         if (isBean) {
-            turtles = new Vector();
+            turtles = new Vector<>();
             traceBuffer = new BufferedImage(size.width,
                     size.height,
                     BufferedImage.TYPE_INT_ARGB);
@@ -161,12 +161,12 @@ public class Playground extends JPanel implements Printable {
             setBackground(bkColor);
             setPreferredSize(size);
             // We don't need it, because we have our own double buffering
-            // We don't see any difference in speed on PC or Mac
+            // We don't see any difference in speed on PC or Mac,
             // but maybe we avoid some memory waste
             setDoubleBuffered(false);
 
         } else {
-            turtles = new Vector();
+            turtles = new Vector<>();
             traceBuffer = new BufferedImage(size.width,
                     size.height,
                     BufferedImage.TYPE_INT_ARGB);
@@ -184,7 +184,7 @@ public class Playground extends JPanel implements Printable {
             setBackground(bkColor);
             setPreferredSize(size);
             // We don't need it, because we have our own double buffering
-            // We don't see any difference in speed on PC or Mac
+            // We don't see any difference in speed on PC or Mac,
             // but maybe we avoid some memory waste
             setDoubleBuffered(false);
         }
@@ -245,7 +245,7 @@ public class Playground extends JPanel implements Printable {
 
         // This is the main repaint call, when the turtle is
         // moving (even when all turtles are hidden).
-        // Strange behaviour an slow Mac machines (pre J2SE 1.4 version):
+        // Strange behaviour a slow Mac machines (pre J2SE 1.4 version):
         // It happens that some turtle images are not completely redrawn.
         // This is probably due to an improper handling of fast multiple repaint requests.
         // Workaround: we wait a small amount of time (and give the thread away)
@@ -336,7 +336,7 @@ public class Playground extends JPanel implements Printable {
 
         int bgcolor = bgColor.getRGB();
         int fillColor = t.getPen().getFillColor().getRGB();
-        Vector list = new Vector();
+        Vector<Object> list = new Vector<>();
         Point2D.Double p1 = toScreenCoords(t.getPos());
         int startX = (int) Math.round(p1.getX());
         int startY = (int) Math.round(p1.getY());
@@ -361,7 +361,7 @@ public class Playground extends JPanel implements Printable {
                                 Line2D line = new Line2D.Double(p.x, p.y, p.x, p.y);
                                 printerG2D.draw(line);
                             }
-                            list.addElement(Integer.valueOf(d));
+                            list.addElement(d);
                             d = N;
                         } else {
                             d++;
@@ -372,7 +372,7 @@ public class Playground extends JPanel implements Printable {
                 }
                 Object obj = list.remove(list.size() - 1);
                 try {
-                    d = ((Integer) obj).intValue(); // last element
+                    d = (Integer) obj; // last element
                     back = S - d;
                     p.translate(diff[back]);
                 } catch (ClassCastException e) {
@@ -609,8 +609,8 @@ public class Playground extends JPanel implements Printable {
     protected Point2D.Double internalToScreenCoords(double x, double y) {
         // reflect at x-axis, then translate to center of Playground
         // pixel coordinates coorespond to turtle coordinates, only translation needed
-        double newX = getWidth() / 2 + x;
-        double newY = getHeight() / 2 - y;
+        double newX = (double) getWidth() / 2 + x;
+        double newY = (double) getHeight() / 2 - y;
         return new Point2D.Double(newX, newY);
     }
 
@@ -619,8 +619,8 @@ public class Playground extends JPanel implements Printable {
      */
     public Point2D.Double toTurtleCoords(double x, double y) {
         // pixel coordinates coorespond to turtle coordinates, only translation needed
-        double newX = x - getWidth() / 2;
-        double newY = getHeight() / 2 - y;
+        double newX = x - (double) getWidth() / 2;
+        double newY = (double) getHeight() / 2 - y;
         return new Point2D.Double(newX, newY);
     }
 
@@ -734,7 +734,7 @@ public class Playground extends JPanel implements Printable {
 
     /**
      * Set antialiasing on or off for the turtle trace buffer
-     * This may result in an better trace quality.
+     * This may result in a better trace quality.
      */
     public void setAntiAliasing(boolean on) {
         if (on)
@@ -782,8 +782,7 @@ public class Playground extends JPanel implements Printable {
         Graphics2D g2D = (Graphics2D) g;
         double printerWidth = pf.getImageableWidth();
         double printerHeight = pf.getImageableHeight();
-        double printerSize = printerWidth > printerHeight ? printerWidth :
-                printerHeight;
+        double printerSize = Math.max(printerWidth, printerHeight);
         double xZero = pf.getImageableX();
         double yZero = pf.getImageableY();
 
@@ -839,7 +838,7 @@ public class Playground extends JPanel implements Printable {
     /**
      * A class for convenience.
      */
-    protected class Point extends java.awt.Point {
+    protected static class Point extends java.awt.Point {
         Point(int x, int y) {
             super(x, y);
         }
