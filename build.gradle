@@ -62,3 +62,14 @@ javafx {
 test {
     useJUnitPlatform()
 }
+
+allprojects {
+
+    gradle.projectsEvaluated {
+        tasks.withType(JavaCompile).tap {
+            configureEach {
+                options.compilerArgs << "-Xlint:deprecation"
+            }
+        }
+    }
+}
