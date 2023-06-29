@@ -585,15 +585,15 @@ public class GPane extends JPanel implements FocusListener, Printable {
      * Set the current graph position to given window coordinates
      * (without drawing anything).
      */
-    public void move(double x, double y) {
+    public void setLocation(double x, double y) {
         _wnd.pos(x, y);
     }
 
     /**
      * Same as move(double x, double y).
-     * ( Override java.component.move(int x, int y) )
+     * ( Override java.component.setLocation(int x, int y) )
      */
-    public void move(int x, int y) {
+    public void setLocation(int x, int y) {
         _wnd.pos((double) x, (double) y);
     }
 
@@ -608,7 +608,7 @@ public class GPane extends JPanel implements FocusListener, Printable {
      * Set the current graph position to given point (in window coordinates)
      * (without drawing anything).
      */
-    public void move(Point2D.Double pt) {
+    public void setLocation(Point2D.Double pt) {
         pos(pt);
     }
 
@@ -649,7 +649,7 @@ public class GPane extends JPanel implements FocusListener, Printable {
     public void clear() {
         if (waitForReady())
             return;
-        move(0, 0);
+        setLocation(0, 0);
         _wnd.clearBuf();
         if (_wnd.getRepaint())
             repaint();
@@ -726,9 +726,9 @@ public class GPane extends JPanel implements FocusListener, Printable {
         double centerY = (y1 + y2) / 2;
         double w = Math.abs(x2 - x1);
         double h = Math.abs(y2 - y1);
-        move(centerX, centerY);
+        setLocation(centerX, centerY);
         _wnd.drawRectangle(w, h, fill);
-        move(xold, yold);
+        setLocation(xold, yold);
     }
 
     /**
@@ -1497,8 +1497,8 @@ public class GPane extends JPanel implements FocusListener, Printable {
             synchronized (monitor) {
                 _keyCode = evt.getKeyCode();
                 _keyChar = evt.getKeyChar();
-                _modifiers = evt.getModifiers();
-                _modifiersText = KeyEvent.getKeyModifiersText(_modifiers);
+                _modifiers = evt.getModifiersEx();
+                _modifiersText = KeyEvent.getModifiersExText(_modifiers);
                 _gotKey = true;
                 if (_mustNotify)
                     doNotify();
