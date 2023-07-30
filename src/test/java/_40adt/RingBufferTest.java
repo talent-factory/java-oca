@@ -25,7 +25,6 @@
 
 package _40adt;
 
-import _40adt.RingBuffer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
