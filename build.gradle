@@ -48,7 +48,7 @@ group = 'education'
 version = '1.0-SNAPSHOT'
 description = 'oca'
 
-java.sourceCompatibility = JavaVersion.VERSION_17
+java.sourceCompatibility = JavaVersion.VERSION_19
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
