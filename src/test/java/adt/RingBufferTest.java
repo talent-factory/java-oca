@@ -18,13 +18,13 @@ class RingBufferTest {
 
     @Test
     @DisplayName("Empty buffer")
-    public void isEmpty() {
+    void isEmpty() {
         assertTrue(buffer.isEmpty());
     }
 
     @Test
     @DisplayName("Size of RingBuffer(3)")
-    public void sizeThree() {
+    void sizeThree() {
         buffer = new RingBuffer<>(3);
         assertEquals(0, buffer.size());
         assertTrue(buffer.isEmpty());
@@ -32,7 +32,7 @@ class RingBufferTest {
 
     @Test
     @DisplayName("Add one element to our queue")
-    public void addOne() {
+    void addOne() {
         buffer.add(5);
         assertEquals(5, buffer.remove());
         assertTrue(buffer.isEmpty());
@@ -40,14 +40,14 @@ class RingBufferTest {
 
     @Test
     @DisplayName("Add NULL element to our queue")
-    public void addNull() {
+    void addNull() {
         assertThrows(NullPointerException.class,
                 () -> buffer.add(null));
     }
 
     @Test
     @DisplayName("Remove from empty buffer")
-    public void removeEmpty() {
+    void removeEmpty() {
         buffer = new RingBuffer<>(3);
         assertNull(buffer.remove());
     }

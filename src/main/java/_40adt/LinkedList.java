@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.Objects;
 
 @SuppressWarnings("unchecked")
-public class LinkedList<T> implements Buffer<T> {
+public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
 
     private Node<T> root;
     private int size;
@@ -23,16 +23,21 @@ public class LinkedList<T> implements Buffer<T> {
         Objects.requireNonNull(element, "Null values are not allowed.");
         size++;
 
-        if (isEmpty()) {
-            root = new Node<>(element);
+        Node<T> newNode = new Node<>(element);
+
+        if (root == null || element.compareTo(root.payload) < 0) {
+            newNode.next = root;
+            root = newNode;
             return;
         }
 
         Node<T> current = root;
-        while (current.next != null) {
+        while (current.next != null && current.next.payload.compareTo(element) < 0) {
             current = current.next;
         }
-        current.next = new Node<>(element);
+
+        newNode.next = current.next;
+        current.next = newNode;
     }
 
     /**
@@ -43,7 +48,7 @@ public class LinkedList<T> implements Buffer<T> {
     public T remove() {
         T element = null;
         if (root != null) {
-            element = root.object;
+            element = root.payload;
             root = root.next;
         }
         return element;
@@ -68,7 +73,7 @@ public class LinkedList<T> implements Buffer<T> {
 
         Node<T> current = root;    // Initialisierung der Schleife
         while (current != null) {  // Abbruchkriterium
-            list.add(current.object);
+            list.add(current.payload);
             current = current.next;
         }
 
@@ -83,10 +88,10 @@ public class LinkedList<T> implements Buffer<T> {
         if (!(other instanceof LinkedList))
             return false;
 
-        if (size != ((LinkedList<T>)other).size())
+        if (size != ((LinkedList<T>) other).size())
             return false;
 
-        return toList().equals(((LinkedList<T>)other).toList());
+        return toList().equals(((LinkedList<T>) other).toList());
     }
 
     /**
@@ -100,16 +105,16 @@ public class LinkedList<T> implements Buffer<T> {
     }
 
     /**
-     * Repräsentiert einen einzelnen Knoten in unserer Datensturktur
+     * Repräsentiert einen einzelnen Knoten in unserer Datenstruktur.
      *
      * @param <T> konkreter Datentyp eines Elementes in unserem Knoten
      */
     private static class Node<T> {
-        T object;
+        T payload;
         Node<T> next;
 
         public Node(@NonNull T value) {
-            object = value;
+            payload = value;
         }
     }
 
@@ -136,7 +141,7 @@ public class LinkedList<T> implements Buffer<T> {
          */
         @Override
         public T next() {
-            T element = current.object;
+            T element = current.payload;
             current = current.next;
             return element;
         }

@@ -32,7 +32,7 @@ public class RingBuffer<T> implements Buffer<T> {
      *
      * @param capacity gewünschte Grösse des RingBuffers
      */
-    @SuppressWarnings("unchecked")
+   @SuppressWarnings("unchecked")
     public RingBuffer(final int capacity) {
         this.buffer = (T[]) new Object[capacity];
         this.CAPACITY = capacity;
@@ -52,7 +52,7 @@ public class RingBuffer<T> implements Buffer<T> {
     }
 
     /**
-     * Inkrementiert der angegebenen Wert unter Berücksichtigung der maximalen
+     * Inkrementiert den angegebenen Wert unter Berücksichtigung der maximalen
      * Grösse der Datenstruktur.
      *
      * @param value zu inkrementierender Wert
