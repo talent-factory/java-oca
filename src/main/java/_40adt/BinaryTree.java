@@ -38,7 +38,7 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
     private int size; // Aktuelle Anzahl Elemente im Baum
 
     @Setter
-    private Algorithm algorithm = Algorithm.INORDER;
+    private Algorithm algorithm = Algorithm.INORDER; // Vordefinierter Algorithmus
 
     /**
      * Hinzufügen eines neuen Elementes in unseren binären Baum.
@@ -119,6 +119,10 @@ public class BinaryTree<T extends Comparable<T>> implements Buffer<T> {
 
     }
 
+    /**
+     * Dieser Iterator traversiert unsere Baumstruktur mit dem
+     * <a href="https://de.wikipedia.org/wiki/Bin%C3%A4rbaum#Traversierung">Preorder</a> Algorithmus.
+     */
     private class PreorderIterator implements Iterator<T> {
 
         private Node<T> current;
