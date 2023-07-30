@@ -25,8 +25,6 @@
 
 package _40adt;
 
-import _40adt.Buffer;
-import _40adt.LinkedList;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
