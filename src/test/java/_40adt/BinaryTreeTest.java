@@ -25,9 +25,13 @@
 
 package _40adt;
 
+import extensions.EnvironmentExtension;
+import extensions.LoggingExtension;
+import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -36,12 +40,15 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith({EnvironmentExtension.class, LoggingExtension.class})
 class BinaryTreeTest {
 
     private BinaryTree<Integer> tree;
+    private static Logger logger;
 
     @BeforeEach
     void setUp() {
+        logger.info("Starting test");
         tree = new BinaryTree<>();
     }
 
@@ -166,6 +173,10 @@ class BinaryTreeTest {
      */
     private void checkValues(Collection<Integer> values) {
         values.forEach(value -> assertTrue(tree.contains(value)));
+    }
+
+    public void setLogger(Logger logger) {
+        BinaryTreeTest.logger = logger;
     }
 
 }

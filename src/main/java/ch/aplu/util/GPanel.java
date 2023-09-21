@@ -697,7 +697,7 @@ public class GPanel {
      * (without drawing anything).
      */
     public void move(double x, double y) {
-        _gPane.move(x, y);
+        _gPane.setLocation(x, y);
     }
 
     /**
@@ -705,7 +705,7 @@ public class GPanel {
      * ( Override java.component.move(int x, int y) )
      */
     public void move(int x, int y) {
-        _gPane.move(x, y);
+        _gPane.setLocation(x, y);
     }
 
     /**
@@ -720,7 +720,7 @@ public class GPanel {
      * (without drawing anything).
      */
     public void move(Point2D.Double pt) {
-        _gPane.move(pt);
+        _gPane.setLocation(pt);
     }
 
     /**

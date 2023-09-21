@@ -53,6 +53,6 @@ public class Konzert {
         Konzert konzert5 = new Konzert(roadie4, roadie5, roadie4);
 //        Konzert konzert6 = new Konzert(roadie6, roadie2, roadie3);
         Konzert besondersExklusiv = new Konzert(roadie3, roadie5, roadie3);
-        Konzert besondersLax = new Konzert(roadie7, roadie7, roadie7);
+//        Konzert besondersLax = new Konzert(roadie7, roadie7, roadie7);
     }
 }

@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.3'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
 
     implementation 'com.googlecode.soundlibs:tritonus-share:0.3.7.4'
     implementation 'commons-cli:commons-cli:1.5.0'
@@ -24,7 +24,7 @@ dependencies {
     implementation 'org.eclipse.collections:eclipse-collections:11.1.0'
 
     implementation 'org.jetbrains:annotations:23.0.0'
-    implementation 'org.xerial:sqlite-jdbc:3.39.3.0'
+    implementation 'org.xerial:sqlite-jdbc:3.42.0.0'
 
     implementation 'edu.princeton.cs:introcs:1.2.0-SNAPSHOT'
 
@@ -48,7 +48,7 @@ group = 'education'
 version = '1.0-SNAPSHOT'
 description = 'oca'
 
-java.sourceCompatibility = JavaVersion.VERSION_17
+java.sourceCompatibility = JavaVersion.VERSION_19
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
@@ -61,4 +61,16 @@ javafx {
 
 test {
     useJUnitPlatform()
+}
+
+allprojects {
+
+    gradle.projectsEvaluated {
+        tasks.withType(JavaCompile).tap {
+            configureEach {
+                options.compilerArgs << "-Xlint:unchecked"
+                options.compilerArgs << "-Xlint:deprecation"
+            }
+        }
+    }
 }

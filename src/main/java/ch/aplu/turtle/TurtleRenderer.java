@@ -43,7 +43,7 @@ public class TurtleRenderer implements ImageObserver {
     /**
      * Holds all images
      */
-    private Vector images;
+    private Vector<Object> images;
     /**
      * Tells how many pictures are needed
      */
@@ -60,7 +60,7 @@ public class TurtleRenderer implements ImageObserver {
     /***/
     public TurtleRenderer(Turtle turtle) {
         this.currentImage = null;
-        this.images = new Vector();
+        this.images = new Vector<>();
         this.turtle = turtle;
         currentAngle = 0;
     }
@@ -137,7 +137,7 @@ public class TurtleRenderer implements ImageObserver {
         Integer res = Integer.valueOf(resolution);
         double incRes = Math.PI * 2 / res.doubleValue();
         double angle = 0;
-        images = new Vector();
+        images = new Vector<>();
         for (int i = 0; i < resolution; i++) {
             images.add(factory.turtleImage(turtle.getColor(),
                     turtle.getPlayground().toScreenAngle(angle),
