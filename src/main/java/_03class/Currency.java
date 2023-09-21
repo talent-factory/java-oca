@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,48 +23,24 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26class;
+package _03class;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import lombok.Getter;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+/**
+ * Abbild aller definierten Währungen.
+ */
+public enum Currency {
+    EUR(1.1),
+    CHF(1.0),
+    USD(0.9),
+    GBP(1.29);
 
-class LengthTest {
+    @Getter
+    private final double currencyRate;
 
-    @Test
-    @DisplayName("Length()")
-    void testEmptyConstructor() {
-        Length a = new Length();
-
-        assertEquals(0.0, a.getLength());
-        assertEquals(LengthUnit.METER, a.getUnit());
+    Currency(double currencyRate) {
+        this.currencyRate = currencyRate;
     }
 
-    @Test
-    @DisplayName("Length(5.0)")
-    void testSimpleValue() {
-        Length a = new Length(5.0);
-
-        assertEquals(5.0, a.getLength());
-        assertEquals(LengthUnit.METER, a.getUnit());
-    }
-
-    @Test
-    @DisplayName("Length(5.0, LengthUnit.METER)")
-    void testCompleteConstructor() {
-        Length a = new Length(5.0, LengthUnit.METER);
-
-        assertEquals(5.0, a.getLength());
-        assertEquals(LengthUnit.METER, a.getUnit());
-    }
-
-    @Test
-    @DisplayName("Length(6.5, LengthUnit.YARD)")
-    void testAnotherUnit() {
-        Length a = new Length(6.5, LengthUnit.YARD);
-
-        assertEquals(6.5, a.getLength());
-        assertEquals(LengthUnit.YARD, a.getUnit());
-    }
 }

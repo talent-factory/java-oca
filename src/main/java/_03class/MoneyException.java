@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,26 +23,17 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26class;
+package _03class;
 
 import lombok.Getter;
 
-/**
- * Abbild der verschiedenen Masseinheiten
- * (s. <a href="https://de.wikipedia.org/wiki/L%C3%A4ngenma%C3%9F">Wikipedia</a>).
- */
-public enum LengthUnit {
-
-    FEET(0.3048),
-    INCH(0.0254),
-    MEILE(1.482),
-    METER(1.0),
-    YARD(0.9144);
+public class MoneyException extends RuntimeException {
 
     @Getter
-    private final double conversionFactor;
+    private final Money money;
 
-    LengthUnit(double conversionFactor) {
-        this.conversionFactor = conversionFactor;
+    public MoneyException(String message, Money money) {
+        super(message);
+        this.money = money;
     }
 }

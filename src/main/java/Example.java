@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import _26class.Weight;
-
-import java.util.ArrayList;
+import _03class.Weight;
 
 public class Example {
 
