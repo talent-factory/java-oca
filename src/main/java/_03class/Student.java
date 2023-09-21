@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,58 +23,16 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import java.util.Iterator;
+package _03class;
 
-public class RingBuffer<T> implements DataStructure<T> {
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
-    private final Object[] data = new Object[10];
-    private int size = 0;
+@Data
+@AllArgsConstructor
+public class Student {
 
-    /**
-     * Hinzufügen eines neuen Elementes.
-     *
-     * @param element hinzuzufügendes Element
-     */
-    @Override
-    public void add(T element) {
-        data[size++] = element;
-    }
+    private String firstName;
+    private String lastName;
 
-    /**
-     * @return
-     */
-    @Override
-    public boolean isEmpty() {
-        return false;
-    }
-
-    /**
-     * Liefert die Groesse unserer Datenstruktur.
-     *
-     * @return Anzahl der verwalteten Objekte
-     */
-    @Override
-    public int size() {
-        return size;
-    }
-
-
-    @Override
-    public Iterator<T> iterator() {
-        return new DataStructureIterator();
-    }
-
-    private class DataStructureIterator implements Iterator<T> {
-
-        private int index = 0;
-
-        public boolean hasNext() {
-            return size > index;
-        }
-
-        @SuppressWarnings("unchecked")
-        public T next() {
-            return (T) data[index++];
-        }
-    }
 }

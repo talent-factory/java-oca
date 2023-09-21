@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,26 +23,19 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import _26class.Length;
+package _03class;
 
-import java.util.Iterator;
+public class Main {
 
-public interface DataStructure<T> extends Iterable<T> {
+    public static void main(String[] args) {
 
-    /**
-     * Hinzufügen eines neuen Objektes.
-     *
-     * @param element hinzuzufügendes Element
-     */
-    void add(T element);
+        Course course = new Course("Java");
 
-    boolean isEmpty();
+        Student student = new Student("Daniel", "Senften");
+        course.addStudent(student);
 
-    /**
-     * Liefert die Grösse unserer Datenstruktur.
-     *
-     * @return Anzahl der verwalteten Objekte
-     */
-    int size();
+        student.setFirstName("Peter");
 
+        System.out.println(course);
+    }
 }

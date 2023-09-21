@@ -23,19 +23,30 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import _03class.Weight;
+package _03class;
 
-public class Example {
+import java.util.Arrays;
 
-    private static final DataStructure<Weight> list = new RingBuffer<>();
+public class Course {
 
-    public static void main(String[] args) {
+    private final String courseName;
+    private final Student[] students;
+    private int size = 0;
 
-        list.add(new Weight(1.5));
-        list.add(new Weight(3.4, "kg"));
+    public Course(String courseName) {
+        this.courseName = courseName;
+        this.students = new Student[10];
+    }
 
-        for (Weight i : list) {
-            System.out.println(i);
-        }
+    public void addStudent(Student student) {
+        students[size++] = student;
+    }
+
+    @Override
+    public String toString() {
+        return "Course{" +
+                "courseName='" + courseName + '\'' +
+                ", students=" + Arrays.toString(students) +
+                '}';
     }
 }
