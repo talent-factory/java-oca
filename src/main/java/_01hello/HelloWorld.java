@@ -38,7 +38,6 @@ public class HelloWorld {
      *
      * @param args Argumente, die beim Aufruf übergeben können
      */
-    // bugfix/4711 Dies ist ein eigener Kommentar, welcher als Filter zur Verfügung gestellt werden kann
     public static void main(String[] args) {
         System.out.println("Hello, World");
     }
