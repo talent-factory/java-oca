@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,26 +23,24 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import _26class.Length;
+package _03class;
 
-import java.util.Iterator;
+import lombok.Getter;
 
-public interface DataStructure<T> extends Iterable<T> {
+/**
+ * Abbild aller definierten Währungen.
+ */
+public enum Currency {
+    EUR(1.1),
+    CHF(1.0),
+    USD(0.9),
+    GBP(1.29);
 
-    /**
-     * Hinzufügen eines neuen Objektes.
-     *
-     * @param element hinzuzufügendes Element
-     */
-    void add(T element);
+    @Getter
+    private final double currencyRate;
 
-    boolean isEmpty();
-
-    /**
-     * Liefert die Grösse unserer Datenstruktur.
-     *
-     * @return Anzahl der verwalteten Objekte
-     */
-    int size();
+    Currency(double currencyRate) {
+        this.currencyRate = currencyRate;
+    }
 
 }

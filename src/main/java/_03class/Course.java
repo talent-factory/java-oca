@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,24 +23,30 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26class;
+package _03class;
 
-import lombok.Getter;
+import java.util.Arrays;
 
-/**
- * Abbild aller definierten Währungen.
- */
-public enum Currency {
-    EUR(1.1),
-    CHF(1.0),
-    USD(0.9),
-    GBP(1.29);
+public class Course {
 
-    @Getter
-    private final double currencyRate;
+    private final String courseName;
+    private final Student[] students;
+    private int size = 0;
 
-    Currency(double currencyRate) {
-        this.currencyRate = currencyRate;
+    public Course(String courseName) {
+        this.courseName = courseName;
+        this.students = new Student[10];
     }
 
+    public void addStudent(Student student) {
+        students[size++] = student;
+    }
+
+    @Override
+    public String toString() {
+        return "Course{" +
+                "courseName='" + courseName + '\'' +
+                ", students=" + Arrays.toString(students) +
+                '}';
+    }
 }

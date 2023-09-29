@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,21 +23,16 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import _26class.Weight;
+package _03class;
 
-import java.util.ArrayList;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
-public class Example {
+@Data
+@AllArgsConstructor
+public class Student {
 
-    private static final DataStructure<Weight> list = new RingBuffer<>();
+    private String firstName;
+    private String lastName;
 
-    public static void main(String[] args) {
-
-        list.add(new Weight(1.5));
-        list.add(new Weight(3.4, "kg"));
-
-        for (Weight i : list) {
-            System.out.println(i);
-        }
-    }
 }
