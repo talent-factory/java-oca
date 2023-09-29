@@ -25,17 +25,40 @@
 
 package _03class;
 
-public class Main {
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-    public static void main(String[] args) {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-        Course course = new Course("Java");
+class StudentTest {
 
-        Student student = new Student("Daniel", "Senften");
-        course.addStudent(student);
+    private Student student;
 
-        student.setFirstName("Peter");
+    @BeforeEach
+    void setUp() {
+        student = new Student("Daniel", "Senften");
 
-        System.out.println(course);
     }
+
+    @Test
+    void testGetFirstName() {
+        assertEquals("Daniel", student.getFirstName());
+    }
+
+    @Test
+    void testGetLastName() {
+        assertEquals("Senften", student.getLastName());
+    }
+
+    @Test
+    void testNullValues() {
+        assertThrows(NullPointerException.class, () -> {
+            student = new Student(null, "Senften");
+        });
+        assertThrows(NullPointerException.class, () -> {
+            student = new Student("Daniel", null);
+        });
+    }
+
 }

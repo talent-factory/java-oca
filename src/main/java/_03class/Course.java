@@ -25,12 +25,16 @@
 
 package _03class;
 
+import lombok.Getter;
+
 import java.util.Arrays;
 
 public class Course {
 
     private final String courseName;
     private final Student[] students;
+
+    @Getter
     private int size = 0;
 
     public Course(String courseName) {

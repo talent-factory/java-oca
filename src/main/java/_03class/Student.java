@@ -25,14 +25,30 @@
 
 package _03class;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NonNull;
+
+import java.util.Date;
 
 @Data
-@AllArgsConstructor
 public class Student {
 
     private String firstName;
     private String lastName;
+    private Date birthDate;
+
+    public Student(@NonNull String firstName, @NonNull String lastName, Date birthDate) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.birthDate = birthDate;
+    }
+
+    public Student(String firstName, String lastName) {
+        this(firstName, lastName, null);
+    }
+
+    public Student() {
+        this(null, null);
+    }
 
 }
