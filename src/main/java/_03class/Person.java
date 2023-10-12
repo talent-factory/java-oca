@@ -46,6 +46,13 @@ public class Person {
         setBirthDate(birthDate);
     }
 
+    /**
+     * Setzen des Geburtsdatums, wobei die Person mindestens {@code MIN_AGE} Jahre
+     * alt sein muss.
+     *
+     * @param birthDate zu setzendes Geburtsdatum
+     * @throws AgeException falls das Mindestalter nicht gegeben ist
+     */
     public void setBirthDate(LocalDate birthDate) {
         if (birthDate != null && !birthDate.isBefore(LocalDate.now().minusYears(MIN_AGE))) {
             throw new AgeException();
