@@ -25,30 +25,23 @@
 
 package _03class;
 
-import lombok.Data;
 import lombok.NonNull;
+import lombok.Setter;
 
-import java.util.Date;
+import java.time.LocalDate;
 
-@Data
-public class Student {
+@Setter
+@SuppressWarnings({"java:S2160", "unused"})
+public class Student extends Person {
 
-    private String firstName;
-    private String lastName;
-    private Date birthDate;
+    private int number;
 
-    public Student(@NonNull String firstName, @NonNull String lastName, Date birthDate) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.birthDate = birthDate;
+    public Student(@NonNull String firstName, @NonNull String lastName, LocalDate birthDate) {
+        super(firstName, lastName, birthDate);
     }
 
     public Student(String firstName, String lastName) {
         this(firstName, lastName, null);
-    }
-
-    public Student() {
-        this(null, null);
     }
 
 }
