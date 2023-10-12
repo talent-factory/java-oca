@@ -38,7 +38,6 @@ class StudentTest {
     @BeforeEach
     void setUp() {
         student = new Student("Daniel", "Senften");
-
     }
 
     @Test
