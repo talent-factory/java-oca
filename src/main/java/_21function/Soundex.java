@@ -39,7 +39,7 @@ import org.apache.commons.codec.language.ColognePhonetic;
  */
 public class Soundex {
 
-    public static final String[] words = {
+    protected static final String[] words = {
             "Sänften",  // S513
             "Senften",  // S513
             "Müller",   // M460
@@ -55,39 +55,13 @@ public class Soundex {
 
         for (int i = 0; i < x.length; i++) {
             switch (x[i]) {
-                case 'B':
-                case 'F':
-                case 'P':
-                case 'V':
-                case 'W':
-                    x[i] = '1';
-                    break;
-                case 'C':
-                case 'G':
-                case 'K':
-                case 'Q':
-                case 'X':
-                case 'S':
-                case 'Z':
-                case 'ß':
-                    x[i] = '2';
-                    break;
-                case 'D':
-                case 'T':
-                    x[i] = '3';
-                    break;
-                case 'L':
-                    x[i] = '4';
-                    break;
-                case 'M':
-                case 'N':
-                    x[i] = '5';
-                    break;
-                case 'R':
-                    x[i] = '6';
-                    break;
-                default:
-                    x[i] = '0';
+                case 'B', 'F', 'P', 'V', 'W' -> x[i] = '1';
+                case 'C', 'G', 'K', 'Q', 'X', 'S', 'Z', 'ß' -> x[i] = '2';
+                case 'D', 'T' -> x[i] = '3';
+                case 'L' -> x[i] = '4';
+                case 'M', 'N' -> x[i] = '5';
+                case 'R' -> x[i] = '6';
+                default -> x[i] = '0';
             }
         }
 
@@ -104,14 +78,14 @@ public class Soundex {
 
         System.out.println("Eigene soundex() Funktion");
         for (String word : words) {
-            System.out.format("%10s - %s\n", word, encode(word));
+            System.out.format("%10s - %s%n", word, encode(word));
         }
 
         ColognePhonetic apache = new ColognePhonetic();
 
         System.out.println("\nUnd nun Kölner Phonetik");
         for (String word : words) {
-            System.out.format("%10s - %s\n", word, apache.encode(word));
+            System.out.format("%10s - %s%n", word, apache.encode(word));
         }
 
     }

@@ -66,15 +66,9 @@ public class FunkPlotter extends JFrame {
                 label = e.getActionCommand();
 
                 switch (label) {
-                    case "tan(x)":
-                        function = 1;
-                        break;
-                    case "x^3":
-                        function = 2;
-                        break;
-                    case "sin(x)":
-                        function = 3;
-                        break;
+                    case "tan(x)" -> function = 1;
+                    case "x^3" -> function = 2;
+                    case "sin(x)" -> function = 3;
                 }
 
                 // Neuzeichnen veranlassen
@@ -138,15 +132,9 @@ public class FunkPlotter extends JFrame {
             for (x = -3.0; x <= 3; x += 0.005) {
 
                 switch (function) {
-                    case 1:
-                        y = Math.tan(x);
-                        break;
-                    case 2:
-                        y = Math.pow(x, 3);
-                        break;
-                    case 3:
-                        y = Math.sin(x);
-                        break;
+                    case 1 -> y = Math.tan(x);
+                    case 2 -> y = Math.pow(x, 3);
+                    case 3 -> y = Math.sin(x);
                 }
 
                 xpos = (int) (x * 50);
