@@ -1,22 +1,29 @@
-// SharedConstants.java
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
 
-// Copyright 2002 Regula Hoefer-Isenegger
-//
-// This file is part of The Java Turtle (TJT) package
-//
-// TJT is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
-//
-// TJT is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with The Java Turtle Package; if not, write to the Free Software
-// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+// SharedConstants.java
 
 /* History;
 V1.36 - Sep 2004: First official release
@@ -65,21 +72,19 @@ V2.09 - Jun 2009  Unchanged, modifications in ch.aplu.util
 
 package ch.aplu.turtle;
 
-interface SharedConstants
-{
-  int DEBUG_LEVEL_OFF = 0;
-  int DEBUG_LEVEL_LOW = 1;
-  int DEBUG_LEVEL_MEDIUM = 2;
-  int DEBUG_LEVEL_HIGH = 3;
+@SuppressWarnings("all")
+public interface SharedConstants {
+    int DEBUG_LEVEL_OFF = 0;
+    int DEBUG_LEVEL_LOW = 1;
+    int DEBUG_LEVEL_MEDIUM = 2;
+    int DEBUG_LEVEL_HIGH = 3;
 
-  int DEBUG = DEBUG_LEVEL_OFF;
+    int DEBUG = DEBUG_LEVEL_OFF;
 
-  String ABOUT =
-          """
-                  Copyright 2002-2009
-                  Regula Hoefer-Isenegger, Aegidius Pluess
-                  under GNU General Public License
-                  https://www.aplu.ch
-                  All rights reserved""";
-  String VERSION = "2.09 - June 2009";
+    String ABOUT = "Copyright 2002-2009\n" +
+            "Regula Hoefer-Isenegger, Aegidius Pluess\n" +
+            "under GNU General Public License\n" +
+            "https://www.aplu.ch\n" +
+            "All rights reserved\n";
+    String VERSION = "2.09 - June 2009";
 }

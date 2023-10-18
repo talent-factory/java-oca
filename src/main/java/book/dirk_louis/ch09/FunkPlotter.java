@@ -1,3 +1,28 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package book.dirk_louis.ch09;
 
 import javax.swing.*;
@@ -41,9 +66,15 @@ public class FunkPlotter extends JFrame {
                 label = e.getActionCommand();
 
                 switch (label) {
-                    case "tan(x)" -> function = 1;
-                    case "x^3" -> function = 2;
-                    case "sin(x)" -> function = 3;
+                    case "tan(x)":
+                        function = 1;
+                        break;
+                    case "x^3":
+                        function = 2;
+                        break;
+                    case "sin(x)":
+                        function = 3;
+                        break;
                 }
 
                 // Neuzeichnen veranlassen
@@ -107,9 +138,15 @@ public class FunkPlotter extends JFrame {
             for (x = -3.0; x <= 3; x += 0.005) {
 
                 switch (function) {
-                    case 1 -> y = Math.tan(x);
-                    case 2 -> y = Math.pow(x, 3);
-                    case 3 -> y = Math.sin(x);
+                    case 1:
+                        y = Math.tan(x);
+                        break;
+                    case 2:
+                        y = Math.pow(x, 3);
+                        break;
+                    case 3:
+                        y = Math.sin(x);
+                        break;
                 }
 
                 xpos = (int) (x * 50);

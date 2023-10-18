@@ -1,3 +1,28 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 // ShareConstants.java
 
 /*
@@ -54,7 +79,7 @@ V1.44 - March 2007:
    - Correction of transformation methods toWindow, toUser, when GPanel is zoomed
  V1.48 - Sept 2007:
    - Remove bug with getKeyWait()
-   - Add storeGraphics(), recallGraphics(), clearStore();
+   - Add storeGraphics, recallGraphics, clearStore
  V1.49 - Oct 2007:
    - Added: interface SoundConverter for easy integration of a sound converter
  V1.50 - Oct 2007:
@@ -113,6 +138,7 @@ V1.44 - March 2007:
 
 package ch.aplu.util;
 
+@SuppressWarnings("all")
 interface SharedConstants {
     int DEBUG_LEVEL_OFF = 0;
     int DEBUG_LEVEL_LOW = 1;
@@ -121,11 +147,9 @@ interface SharedConstants {
 
     int DEBUG = DEBUG_LEVEL_OFF;
 
-    String ABOUT =
-            """
-                    2003-2009 Aegidius Pluess
-                    OpenSource Free Software
-                    https://www.aplu.ch
-                    All rights reserved""";
+    String ABOUT = "2003-2009 Aegidius Pluess\n" +
+            "OpenSource Free Software\n" +
+            "https://www.aplu.ch\n" +
+            "All rights reserved";
     String VERSION = "2.09 - June 2009";
 }

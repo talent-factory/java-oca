@@ -30,7 +30,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Log4j2
 class ObjectToJsonConverterTest {
@@ -47,13 +47,10 @@ class ObjectToJsonConverterTest {
         ObjectToJsonConverter serializer = new ObjectToJsonConverter();
         String jsonString = serializer.convertToJson(person);
 
-        String expected = """
-                {
-                    "firstName": "Peter",
-                    "lastName": "Müller",
-                    "personAge": "47"
-                }
-                """;
+        String expected = "{" +
+                "\"firstName\": \"Peter\"," +
+                "\"lastName\": \"Müller\"," +
+                "\"personAge\": \"47\"}";
 
         //https://www.baeldung.com/jackson-compare-two-json-objects
         ObjectMapper mapper = new ObjectMapper();

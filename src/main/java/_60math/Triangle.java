@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,7 +25,6 @@
 
 package _60math;
 
-import edu.princeton.cs.stdlib.StdOut;
 import org.apache.commons.cli.*;
 
 import java.util.HashMap;
@@ -44,6 +43,7 @@ import java.util.HashMap;
  * jeweilige Innenwinkel α (<em>Alpha</em>), β (<em>Beta</em>) und
  * γ (<em>Gamma</em>).
  */
+@SuppressWarnings("all")
 public final class Triangle {
 
     /**
@@ -97,19 +97,19 @@ public final class Triangle {
             triangle.cmd = parser.parse(options, args);
             triangle.assignArguments();
         } catch (ParseException e) {
-            StdOut.printf(e.getLocalizedMessage() + "\n\n");
+            System.out.print(e.getLocalizedMessage() + "\n\n");
         }
 
         if (!triangle.isDefined()) {
             HelpFormatter formatter = new HelpFormatter();
-            StdOut.println("""
-                    Mit diesem Programm werden alle Berechnungen am Dreieck durchgeführt.
-                    Um ein Dreieck eindeutig berechnen zu können müssen drei Werte in
-                    beliebiger Reihenfolge eingegeben werden.
-                                        
-                    Falls diese Bedingung nicht erfüllt ist oder ungültige Werte eingegeben
-                    werden, dann findet keine Berechnung statt.
-                    """);
+            System.out.println(
+                    "Mit diesem Programm werden alle Berechnungen am Dreieck durchgeführt.\n" +
+                            "Um ein Dreieck eindeutig berechnen zu können müssen drei Werte in\n" +
+                            "beliebiger Reihenfolge eingegeben werden.\n\n" +
+
+                            "Falls diese Bedingung nicht erfüllt ist oder ungültige Werte eingegeben\n" +
+                            "werden, dann findet keine Berechnung statt.");
+
             formatter.printHelp("java " + Triangle.class.getName() + " [options]", options);
         }
 

@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,23 +25,22 @@
 
 package _02operators;
 
-import edu.princeton.cs.stdlib.StdOut;
-
 /**
  * Weitere Beispiele: <a href="https://www.baeldung.com/java-ternary-operator">...</a>
  */
+@SuppressWarnings("all")
 public class TernaryOperator {
 
-    private static int A = 5;
-    private static int B = 6;
+    private static final int A = 5;
+    private static final int B = 6;
 
     public static void main(String[] args) {
 
         int i = (A > B) ? 12 : 13;
-        StdOut.println("i: " + i);
+        System.out.println("i: " + i);
 
-        boolean b = (A > B) ? true : false;
-        StdOut.println("b: " + b);
+        boolean b = A > B;
+        System.out.println("b: " + b);
 
         String s = (A > B) ? "Hallo" : "Peter";
 
