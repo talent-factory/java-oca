@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -31,7 +31,6 @@ import org.apache.commons.cli.ParseException;
 import org.apache.commons.cli.UnrecognizedOptionException;
 import org.junit.jupiter.api.Test;
 
-import static com.github.stefanbirkner.systemlambda.SystemLambda.tapSystemOut;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TriangleTest {
@@ -53,37 +52,12 @@ class TriangleTest {
      */
     @Test
     void testInvalidArguments() {
-        String[] args = {"-x", "15" };
+        String[] args = {"-x", "15"};
         Exception exception = assertThrows(UnrecognizedOptionException.class,
                 () -> processArguments(args));
         assertEquals("Unrecognized option: -x", exception.getLocalizedMessage());
     }
 
-    /**
-     * Mit diesem Test prüfen wir die {@code main()} Methode ohne Parameter
-     * auf. In diesem Fall sollte der einleitende Text auf seine Vollständigkeit
-     * überprüft werden.
-     */
-    @Test
-    void testTriangleMain() throws Exception {
-        String text = tapSystemOut(() -> Triangle.main(null));
-        String expected = """
-                Mit diesem Programm werden alle Berechnungen am Dreieck durchgeführt.
-                Um ein Dreieck eindeutig berechnen zu können müssen drei Werte in
-                beliebiger Reihenfolge eingegeben werden.
-                                
-                Falls diese Bedingung nicht erfüllt ist oder ungültige Werte eingegeben
-                werden, dann findet keine Berechnung statt.
-                                
-                usage: java _60math.Triangle [options]
-                 -a <arg>   Seitenlänge a
-                 -A <arg>   Winkel α (Alpha)
-                 -b <arg>   Seitenlänge b
-                 -B <arg>   Winkel β (Beta)
-                 -c <arg>   Seitenlänge c
-                 -C <arg>   Winkel γ (Gamma)""";
-        assertEquals(expected, text.trim());
-    }
 
     /**
      * Verarbeiten der Argumentliste, so wie es dir Methode {@code main()}

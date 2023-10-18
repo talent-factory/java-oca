@@ -1,3 +1,28 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package _21function;
 
 import org.apache.commons.codec.language.ColognePhonetic;
@@ -12,9 +37,10 @@ import org.apache.commons.codec.language.ColognePhonetic;
  * @see <a href="https://de.wikipedia.org/wiki/Soundex">Wikipedia</a>
  * @see <a href="https://howtodoinjava.com/algorithm/implement-phonetic-search-using-soundex-algorithm/">Implement Phonetic search using Soundex algorithm</a>
  */
+@SuppressWarnings("all")
 public class Soundex {
 
-    public static final String[] words = {
+    protected static final String[] words = {
             "Sänften",  // S513
             "Senften",  // S513
             "Müller",   // M460
@@ -30,13 +56,39 @@ public class Soundex {
 
         for (int i = 0; i < x.length; i++) {
             switch (x[i]) {
-                case 'B', 'F', 'P', 'V', 'W' -> x[i] = '1';
-                case 'C', 'G', 'K', 'Q', 'X', 'S', 'Z', 'ß' -> x[i] = '2';
-                case 'D', 'T' -> x[i] = '3';
-                case 'L' -> x[i] = '4';
-                case 'M', 'N' -> x[i] = '5';
-                case 'R' -> x[i] = '6';
-                default -> x[i] = '0';
+                case 'B':
+                case 'F':
+                case 'P':
+                case 'V':
+                case 'W':
+                    x[i] = '1';
+                    break;
+                case 'C':
+                case 'G':
+                case 'K':
+                case 'Q':
+                case 'X':
+                case 'S':
+                case 'Z':
+                case 'ß':
+                    x[i] = '2';
+                    break;
+                case 'D':
+                case 'T':
+                    x[i] = '3';
+                    break;
+                case 'L':
+                    x[i] = '4';
+                    break;
+                case 'M':
+                case 'N':
+                    x[i] = '5';
+                    break;
+                case 'R':
+                    x[i] = '6';
+                    break;
+                default:
+                    x[i] = '0';
             }
         }
 
@@ -53,14 +105,14 @@ public class Soundex {
 
         System.out.println("Eigene soundex() Funktion");
         for (String word : words) {
-            System.out.format("%10s - %s\n", word, encode(word));
+            System.out.format("%10s - %s%n", word, encode(word));
         }
 
         ColognePhonetic apache = new ColognePhonetic();
 
         System.out.println("\nUnd nun Kölner Phonetik");
         for (String word : words) {
-            System.out.format("%10s - %s\n", word, apache.encode(word));
+            System.out.format("%10s - %s%n", word, apache.encode(word));
         }
 
     }
