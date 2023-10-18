@@ -37,6 +37,7 @@ import org.apache.commons.codec.language.ColognePhonetic;
  * @see <a href="https://de.wikipedia.org/wiki/Soundex">Wikipedia</a>
  * @see <a href="https://howtodoinjava.com/algorithm/implement-phonetic-search-using-soundex-algorithm/">Implement Phonetic search using Soundex algorithm</a>
  */
+@SuppressWarnings("all")
 public class Soundex {
 
     protected static final String[] words = {
@@ -55,13 +56,39 @@ public class Soundex {
 
         for (int i = 0; i < x.length; i++) {
             switch (x[i]) {
-                case 'B', 'F', 'P', 'V', 'W' -> x[i] = '1';
-                case 'C', 'G', 'K', 'Q', 'X', 'S', 'Z', 'ß' -> x[i] = '2';
-                case 'D', 'T' -> x[i] = '3';
-                case 'L' -> x[i] = '4';
-                case 'M', 'N' -> x[i] = '5';
-                case 'R' -> x[i] = '6';
-                default -> x[i] = '0';
+                case 'B':
+                case 'F':
+                case 'P':
+                case 'V':
+                case 'W':
+                    x[i] = '1';
+                    break;
+                case 'C':
+                case 'G':
+                case 'K':
+                case 'Q':
+                case 'X':
+                case 'S':
+                case 'Z':
+                case 'ß':
+                    x[i] = '2';
+                    break;
+                case 'D':
+                case 'T':
+                    x[i] = '3';
+                    break;
+                case 'L':
+                    x[i] = '4';
+                    break;
+                case 'M':
+                case 'N':
+                    x[i] = '5';
+                    break;
+                case 'R':
+                    x[i] = '6';
+                    break;
+                default:
+                    x[i] = '0';
             }
         }
 

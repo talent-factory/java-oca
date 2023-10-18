@@ -30,7 +30,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-// Hauptfenster von Swing-Klasse JFrame ableiten
+@SuppressWarnings("all")
 public class FunkPlotter extends JFrame {
 
     PaintArea paintArea;
@@ -66,9 +66,15 @@ public class FunkPlotter extends JFrame {
                 label = e.getActionCommand();
 
                 switch (label) {
-                    case "tan(x)" -> function = 1;
-                    case "x^3" -> function = 2;
-                    case "sin(x)" -> function = 3;
+                    case "tan(x)":
+                        function = 1;
+                        break;
+                    case "x^3":
+                        function = 2;
+                        break;
+                    case "sin(x)":
+                        function = 3;
+                        break;
                 }
 
                 // Neuzeichnen veranlassen

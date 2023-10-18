@@ -30,6 +30,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@SuppressWarnings("all")
 public class LookAndFeel extends JFrame implements ActionListener {
 
     // der Konstruktor
@@ -230,12 +231,18 @@ public class LookAndFeel extends JFrame implements ActionListener {
                     "Sind Sie mit Java zufrieden? ");
 
             switch (antwort) {
-                case JOptionPane.YES_OPTION -> JOptionPane.showMessageDialog(this,
-                        "Ihre Antwort war: JA ");
-                case JOptionPane.NO_OPTION -> JOptionPane.showMessageDialog(this,
-                        "Ihre Antwort war: NEIN ");
-                default -> JOptionPane.showMessageDialog(this,
-                        "Sie haben nicht geantwortet. ");
+                case JOptionPane.YES_OPTION:
+                    JOptionPane.showMessageDialog(this,
+                            "Ihre Antwort war: JA ");
+                    break;
+                case JOptionPane.NO_OPTION:
+                    JOptionPane.showMessageDialog(this,
+                            "Ihre Antwort war: NEIN ");
+                    break;
+                default:
+                    JOptionPane.showMessageDialog(this,
+                            "Sie haben nicht geantwortet. ");
+                    break;
             }
         }
     }
