@@ -23,8 +23,10 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _9inheritance;
 
+import _09inheritance.AgeException;
+import _09inheritance.Student;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -33,30 +35,45 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class PersonTest {
+class StudentTest {
 
-    private Person person;
+    private Student student;
 
     @BeforeEach
     void setUp() {
-        LocalDate birthDate = LocalDate.parse("2000-01-01");
-        person = new Person("Peter", "Müller", birthDate);
-    }
-
-    @Test
-    void testAge() {
-        assertEquals(23, person.getAge());
+        student = new Student("Daniel", "Senften");
+        student.setBirthDate(LocalDate.parse("2000-01-01"));
     }
 
     @Test
     void testYougPerson() {
         LocalDate birthDate = LocalDate.parse("2020-01-01");
-        assertThrows(AgeException.class, () -> person = new Person("Peter", "Müller", birthDate));
+        assertThrows(AgeException.class, () -> student = new Student("Peter", "Müller", birthDate));
     }
 
     @Test
-    void testSetAge() {
-        LocalDate birthDate = LocalDate.parse("2020-01-01");
-        assertThrows(AgeException.class, () -> person.setBirthDate(birthDate));
+    void testAge() {
+        assertEquals(23, student.getAge());
     }
+
+    @Test
+    void testGetFirstName() {
+        assertEquals("Daniel", student.getFirstName());
+    }
+
+    @Test
+    void testGetLastName() {
+        assertEquals("Senften", student.getLastName());
+    }
+
+    @Test
+    void testNullValues() {
+        assertThrows(NullPointerException.class, () -> {
+            student = new Student(null, "Senften");
+        });
+        assertThrows(NullPointerException.class, () -> {
+            student = new Student("Daniel", null);
+        });
+    }
+
 }

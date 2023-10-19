@@ -23,41 +23,17 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _09inheritance;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+@SuppressWarnings("unused")
+public class AgeException extends RuntimeException {
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-class StudentTest {
-
-    private Student student;
-
-    @BeforeEach
-    void setUp() {
-        student = new Student("Daniel", "Senften");
+    public AgeException() {
+        super();
     }
 
-    @Test
-    void testGetFirstName() {
-        assertEquals("Daniel", student.getFirstName());
-    }
 
-    @Test
-    void testGetLastName() {
-        assertEquals("Senften", student.getLastName());
+    public AgeException(String message) {
+        super(message);
     }
-
-    @Test
-    void testNullValues() {
-        assertThrows(NullPointerException.class, () -> {
-            student = new Student(null, "Senften");
-        });
-        assertThrows(NullPointerException.class, () -> {
-            student = new Student("Daniel", null);
-        });
-    }
-
 }

@@ -25,6 +25,7 @@
 
 package _03class;
 
+import _09inheritance.Student;
 import lombok.Getter;
 
 import java.util.Arrays;
