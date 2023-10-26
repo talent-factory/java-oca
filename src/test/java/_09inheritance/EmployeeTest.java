@@ -23,41 +23,50 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _09inheritance;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class StudentTest {
+class EmployeeTest {
 
-    private Student student;
+    private Employee employee;
 
     @BeforeEach
     void setUp() {
-        student = new Student("Daniel", "Senften");
+        employee = new Concrete("Daniel", "Senften");
     }
 
     @Test
-    void testGetFirstName() {
-        assertEquals("Daniel", student.getFirstName());
+    void testEmployeeNumber() {
+        assertEquals(1, employee.getEmployeeNumber());
+
+        employee = new Concrete("Daniel", "Senften");
+        assertEquals(2, employee.getEmployeeNumber());
     }
 
     @Test
-    void testGetLastName() {
-        assertEquals("Senften", student.getLastName());
+    void testSalary() {
+        employee.setSalary(1_000);
+        assertEquals(1_000, employee.getSalary());
+
+        employee.raiseSalary();
+        assertEquals(2_000, employee.getSalary());
     }
 
-    @Test
-    void testNullValues() {
-        assertThrows(NullPointerException.class, () -> {
-            student = new Student(null, "Senften");
-        });
-        assertThrows(NullPointerException.class, () -> {
-            student = new Student("Daniel", null);
-        });
-    }
+    /**
+     * Konkrete Hilfsklasse für die Tests.
+     */
+    static class Concrete extends Employee {
+        public Concrete(String firstName, String lastName) {
+            super(firstName, lastName);
+        }
 
+        @Override
+        public void raiseSalary() {
+            salary *= 2;
+        }
+    }
 }

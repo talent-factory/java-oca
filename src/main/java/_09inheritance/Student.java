@@ -23,17 +23,26 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _09inheritance;
 
-@SuppressWarnings("unused")
-public class AgeException extends RuntimeException {
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NonNull;
 
-    public AgeException() {
-        super();
+import java.time.LocalDate;
+
+@Data()
+@EqualsAndHashCode(callSuper = true)
+public class Student extends Person {
+
+    private int number;
+
+    public Student(@NonNull String firstName, @NonNull String lastName, LocalDate birthDate) {
+        super(firstName, lastName, birthDate);
     }
 
-
-    public AgeException(String message) {
-        super(message);
+    public Student(String firstName, String lastName) {
+        this(firstName, lastName, null);
     }
+
 }

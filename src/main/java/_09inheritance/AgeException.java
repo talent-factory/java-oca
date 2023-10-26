@@ -23,49 +23,17 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _09inheritance;
 
-import lombok.Data;
-import lombok.NonNull;
+@SuppressWarnings("unused")
+public class AgeException extends RuntimeException {
 
-import java.time.LocalDate;
-
-@Data
-public class Person {
-
-    private static final int MIN_AGE = 18;
-
-    private String firstName;
-    private String lastName;
-    private LocalDate birthDate;
-
-    public Person(@NonNull String firstName, @NonNull String lastName, LocalDate birthDate) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-
-        setBirthDate(birthDate);
+    public AgeException() {
+        super();
     }
 
-    /**
-     * Setzen des Geburtsdatums, wobei die Person mindestens {@code MIN_AGE} Jahre
-     * alt sein muss.
-     *
-     * @param birthDate zu setzendes Geburtsdatum
-     * @throws AgeException falls das Mindestalter nicht gegeben ist
-     */
-    public void setBirthDate(LocalDate birthDate) {
-        if (birthDate != null && !birthDate.isBefore(LocalDate.now().minusYears(MIN_AGE))) {
-            throw new AgeException();
-        }
-        this.birthDate = birthDate;
-    }
 
-    /**
-     * Liefert das Alter der Person.
-     *
-     * @return Alter der Person
-     */
-    public int getAge() {
-        return LocalDate.now().getYear() - birthDate.getYear();
+    public AgeException(String message) {
+        super(message);
     }
 }
