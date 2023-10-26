@@ -46,7 +46,7 @@ public abstract class Employee extends Person {
      * Klasse geladen wurde.
      */
     static {
-        log.info("Initializing Employee");
+        log.debug("Initializing Employee");
     }
 
     @Getter
@@ -56,10 +56,15 @@ public abstract class Employee extends Person {
     @Setter
     protected double salary;
 
-    protected Employee(String firstName, String lastName, LocalDate birthdate) {
-        super(firstName, lastName, birthdate);
+    protected Employee(String firstName, String lastName) {
+        super(firstName, lastName);
         employeeNumber = counter++;
-        log.info("Employee {} initialized <{}, {}>", employeeNumber, firstName, lastName);
+        log.debug("Employee {} initialized <{}, {}>", employeeNumber, firstName, lastName);
+    }
+
+    protected Employee(String firstName, String lastName, LocalDate birthdate) {
+        this(firstName, lastName);
+        setBirthDate(birthdate);
     }
 
     /**

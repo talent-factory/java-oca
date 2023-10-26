@@ -40,10 +40,32 @@ public abstract class Person implements Comparable<Person> {
     private String firstName;
     private LocalDate birthDate;
 
-    protected Person(@NonNull String firstName, @NonNull String lastName, LocalDate birthDate) {
+    // Wird ausschliesslich durch Lombok verwendet
+    protected Person() {
+    }
+
+    /**
+     * Es ist möglich eine Person Geburtsdatum zu instanziieren. Abfragen wie
+     * {@link #getAge()} werden in diesem Fall in einer {@link IllegalStateException}
+     * enden.
+     *
+     * @param firstName Vorname der Person
+     * @param lastName  Nachname der Person
+     */
+    protected Person(@NonNull String firstName, @NonNull String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
+    }
 
+    /**
+     * Creates a new instance of Person with the given first name, last name, and birth date.
+     *
+     * @param firstName Vorname der Person
+     * @param lastName  Nachname der Person
+     * @param birthDate Geburtdatum
+     */
+    protected Person(@NonNull String firstName, @NonNull String lastName, @NonNull LocalDate birthDate) {
+        this(firstName, lastName);
         setBirthDate(birthDate);
     }
 
@@ -55,35 +77,42 @@ public abstract class Person implements Comparable<Person> {
      * @param birthDate zu setzendes Geburtsdatum
      * @throws AgeException falls das Mindestalter nicht gegeben ist
      */
-    public void setBirthDate(LocalDate birthDate) {
-        if (birthDate != null && !birthDate.isBefore(LocalDate.now().minusYears(MIN_AGE))) {
-            throw new AgeException();
+    public void setBirthDate(@NonNull LocalDate birthDate) {
+        int age = LocalDate.now().getYear() - birthDate.getYear();
+        if (age < MIN_AGE) {
+            throw new AgeException("Die Person ist zu jung: " + age + " [" + MIN_AGE + "]");
         }
         this.birthDate = birthDate;
     }
 
     /**
-     * Liefert das Alter der Person.
+     * Liefert das Alter der Person, falls das Geburtsdatum vorgängig angegeben wurde.
+     * Andernfalls wird eine {@link IllegalStateException} ausgegeben.
      *
      * @return Alter der Person
      */
     public int getAge() {
+        if (birthDate == null) {
+            throw new IllegalStateException("Geburtsdatum ist nicht definiert.");
+        }
         return LocalDate.now().getYear() - birthDate.getYear();
     }
 
 
     @Override
     public int compareTo(Person that) {
-        int lastNameComparison = this.lastName.compareTo(that.lastName);
+        int lastNameComparison = lastName.compareTo(that.lastName);
         if (lastNameComparison != 0) {
             return lastNameComparison < 0 ? -1 : 1;
         }
 
-        int firstNameComparison = this.firstName.compareTo(that.firstName);
+        int firstNameComparison = firstName.compareTo(that.firstName);
         if (firstNameComparison != 0) {
             return firstNameComparison < 0 ? -1 : 1;
         }
 
-        return this.birthDate.compareTo(that.birthDate);
+        // Falls das Geburtsdatum (noch) nicht definiert ist, dann
+        // sind die Personen identisch.
+        return birthDate == null ? 0 : birthDate.compareTo(that.birthDate);
     }
 }

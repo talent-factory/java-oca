@@ -25,13 +25,14 @@
 
 package _09inheritance;
 
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NonNull;
-import lombok.Setter;
 
 import java.time.LocalDate;
 
-@Setter
-@SuppressWarnings({"java:S2160", "unused"})
+@Data()
+@EqualsAndHashCode(callSuper = true)
 public class Student extends Person {
 
     private int number;
