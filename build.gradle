@@ -31,6 +31,7 @@ dependencies {
     implementation('org.apache.logging.log4j:log4j-slf4j-impl:2.20.0')
     implementation("com.github.stefanbirkner:system-lambda:1.2.1")
 
+    testImplementation 'com.github.stefanbirkner:system-lambda'
     testImplementation 'org.hamcrest:hamcrest-library:2.2'
     testImplementation 'org.assertj:assertj-core:3.24.2'
 

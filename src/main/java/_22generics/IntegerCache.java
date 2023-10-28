@@ -35,4 +35,9 @@ public class IntegerCache {
     public IntegerCache(Integer content) {
         this.content = content;
     }
+
+    public static void main(String[] args) {
+        IntegerCache integerCache = new IntegerCache(4711); // auto-boxing
+        System.out.println(integerCache.getContent());             // auto-unboxing
+    }
 }

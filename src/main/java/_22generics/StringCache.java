@@ -35,4 +35,9 @@ public class StringCache {
     public StringCache(String content) {
         this.content = content;
     }
+
+    public static void main(String[] args) {
+        StringCache integerCache = new StringCache("Daniel"); // auto-boxing
+        System.out.println(integerCache.getContent());               // auto-unboxing
+    }
 }

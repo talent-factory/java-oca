@@ -25,6 +25,10 @@
 
 package _22generics;
 
+import _09inheritance.Programmer;
+
+import java.time.LocalDate;
+
 @SuppressWarnings("java:S106")
 public class CacheMain {
 
@@ -34,5 +38,9 @@ public class CacheMain {
 
         Cache<String> genericString = new Cache<>("Senften");
         System.out.println(genericString.getContent());
+
+        LocalDate birthdate = LocalDate.now().minusYears(23);
+        Cache<Programmer> programmerCache = new Cache<>(new Programmer("Daniel", "Senften", birthdate));
+        System.out.println(programmerCache.getContent());
     }
 }
