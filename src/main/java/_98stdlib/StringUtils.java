@@ -23,7 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _98utils;
+package _98stdlib;
 
 /**
  * Hilfsmethoden rund um die Klasse {@code String}.
@@ -31,6 +31,9 @@ package _98utils;
  * Referenz: <a href="https://stackoverflow.com/questions/8154366/how-to-center-a-string-using-string-format">stackoverflow</a>
  */
 public class StringUtils {
+
+    private StringUtils() {
+    }
 
     /**
      * Zentrieren einer Zeichenkette.

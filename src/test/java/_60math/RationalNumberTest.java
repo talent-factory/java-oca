@@ -23,31 +23,40 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _98utils;
+package _60math;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.assertj.core.api.Assertions.assertThat;
 
-class StringUtilsTest {
+class RationalNumberTest {
 
-    @Test
-    public void centersString() {
-        assertNull(StringUtils.center(null, 0));
-        assertEquals("foo", StringUtils.center("foo", 3));
-        assertEquals("foo", StringUtils.center("foo", -1));
-        assertEquals("   moon   ", StringUtils.center("moon", 10));
-        assertEquals("****phone*****", StringUtils.center("phone", 14, '*'));
-        assertEquals("India-", StringUtils.center("India", 6, '-'));
-        assertEquals("*****Eclipse IDE*****", StringUtils.center("Eclipse IDE", 21, '*'));
+    @BeforeEach
+    void setUp() {
     }
 
     @Test
-    public void worksWithFormat() {
-        String format = "|%1$-10s|%2$-10s|%3$-20s|\n";
-        assertEquals("|FirstName |  Init.   |      LastName      |\n",
-                String.format(format, StringUtils.center("FirstName", 10), StringUtils.center("Init.", 10), StringUtils.center("LastName", 20)));
+    void defineSomeRationalNumbers() {
+        assertThat(new RationalNumber(1, 10).toString()).hasToString("1/10");
+        assertThat(new RationalNumber(-1, 10).toString()).hasToString("-1/10");
+        assertThat(new RationalNumber(1, -10).toString()).hasToString("-1/10");
+        assertThat(new RationalNumber(-1, -10).toString()).hasToString("1/10");
     }
 
+    @Test
+    void muliplySomeRationalNumbers() {
+        assertThat(new RationalNumber(1, 10)
+                .multiply(new RationalNumber(1, 10)))
+                .isEqualTo(new RationalNumber(1, 100));
+        assertThat(new RationalNumber(1, 10)
+                .multiply(new RationalNumber(-1, 10)))
+                .isEqualTo(new RationalNumber(-1, 100));
+        assertThat(new RationalNumber(-1, 10)
+                .multiply(new RationalNumber(1, 10)))
+                .isEqualTo(new RationalNumber(-1, 100));
+        assertThat(new RationalNumber(-1, 10)
+                .multiply(new RationalNumber(-1, 10)))
+                .isEqualTo(new RationalNumber(1, 100));
+    }
 }

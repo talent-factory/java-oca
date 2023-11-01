@@ -41,8 +41,7 @@ class StudentTest {
 
     @BeforeEach
     void setUp() {
-        student = new Student("Daniel", "Senften");
-        student.setBirthDate(LocalDate.parse("2000-01-01"));
+        student = new Student("Daniel", "Senften", LocalDate.parse("2000-01-01"));
     }
 
     @Test

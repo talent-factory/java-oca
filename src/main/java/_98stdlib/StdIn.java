@@ -23,7 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26format;
+package _98stdlib;
 
 import java.nio.charset.StandardCharsets;
 import java.util.InputMismatchException;
@@ -84,6 +84,22 @@ public final class StdIn {
             throw new NoSuchElementException("attemps to read an 'int' value from standard input, "
                     + NO_MORE_TOKENS);
         }
+    }
+
+    /**
+     * Reads and returns the next line, excluding the line separator if present.
+     *
+     * @return the next line, excluding the line separator if present;
+     * {@code null} if no such line
+     */
+    public static String readLine() {
+        String line;
+        try {
+            line = scanner.nextLine();
+        } catch (NoSuchElementException e) {
+            line = null;
+        }
+        return line;
     }
 
 }
