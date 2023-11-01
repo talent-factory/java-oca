@@ -23,7 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26format;
+package _98stdlib;
 
 import java.nio.charset.StandardCharsets;
 import java.util.InputMismatchException;

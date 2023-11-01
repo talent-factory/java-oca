@@ -23,7 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26format;
+package _98stdlib;
 
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
