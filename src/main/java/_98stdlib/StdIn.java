@@ -86,4 +86,20 @@ public final class StdIn {
         }
     }
 
+    /**
+     * Reads and returns the next line, excluding the line separator if present.
+     *
+     * @return the next line, excluding the line separator if present;
+     * {@code null} if no such line
+     */
+    public static String readLine() {
+        String line;
+        try {
+            line = scanner.nextLine();
+        } catch (NoSuchElementException e) {
+            line = null;
+        }
+        return line;
+    }
+
 }
