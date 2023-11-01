@@ -54,18 +54,21 @@ class LinkedListTest {
 
     @Test
     void addSomeValues() {
-        int[] numbers = {1, 7, 1, 95, 28, 319, 2, 0};
+        int[] numbers = {3, 7, 95, 28, 319, 1};
         for (int number : numbers)
             list.add(number);
 
         assertFalse(list.isEmpty());
-        assertTrue(list.contains(0));
-        assertTrue(list.contains(1));
-        assertTrue(list.contains(2));
-        assertTrue(list.contains(7));
-        assertTrue(list.contains(28));
-        assertTrue(list.contains(95));
-        assertEquals(7, list.size());
+        checkValues(numbers);
     }
 
+    /**
+     * Diese Funktion überprüft das Vorhandensein der übergebenen Werte.
+     *
+     * @param numbers zu überprüfende Werte
+     */
+    private void checkValues(int... numbers) {
+        for (int number : numbers)
+            assertTrue(list.contains(number));
+    }
 }

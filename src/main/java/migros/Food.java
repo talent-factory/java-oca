@@ -25,22 +25,18 @@
 
 package migros;
 
-import _26class.Money;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import _03class.Money;
 import lombok.Getter;
 
 import java.util.Date;
 
-@Data
-@EqualsAndHashCode(callSuper = false)
 public abstract class Food extends Product {
 
     // Verfallsdatum des Produktes
     @Getter
     private final Date expiryDate;
 
-    protected Food(Brand brand, Money price, Date expiryDate) {
+    public Food(Brand brand, Money price, Date expiryDate) {
         super(brand, price);
         this.expiryDate = expiryDate;
     }

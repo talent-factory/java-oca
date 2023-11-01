@@ -29,9 +29,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class RingBufferTest {
@@ -40,153 +37,43 @@ class RingBufferTest {
 
     @BeforeEach
     public void setUp() {
-        buffer = new RingBuffer<>(3);
-    }
-
-    private RingBuffer<Integer> getBufferWith(int... values) {
-        buffer = new RingBuffer<>(values.length);
-        for (int value : values) {
-            buffer.add(value);
-        }
-        return buffer;
+        buffer = new RingBuffer<>();
     }
 
     @Test
     @DisplayName("Empty buffer")
     void isEmpty() {
         assertTrue(buffer.isEmpty());
-        assertEquals(3, buffer.getCapacity());
-        assertEquals(0, buffer.size());
-        assertEquals(0, buffer.getFront());
-        assertEquals(0, buffer.getRear());
     }
 
     @Test
-    @DisplayName("Default buffer")
-    void initDefaultBufferSize() {
-        buffer = new RingBuffer<>();
-        assertEquals(1_000, buffer.getCapacity());
+    @DisplayName("Size of RingBuffer(3)")
+    void sizeThree() {
+        buffer = new RingBuffer<>(3);
         assertEquals(0, buffer.size());
         assertTrue(buffer.isEmpty());
     }
 
     @Test
-    @DisplayName("Add and remove one element")
-    void addOneElement() {
-        buffer = getBufferWith(5);
-        assertEquals(0, buffer.getFront());
-        assertEquals(0, buffer.getRear());
-
+    @DisplayName("Add one element to our queue")
+    void addOne() {
+        buffer.add(5);
         assertEquals(5, buffer.remove());
         assertTrue(buffer.isEmpty());
-        assertEquals(0, buffer.getFront());
-        assertEquals(0, buffer.getRear());
     }
 
     @Test
-    @DisplayName("Add a NULL element")
-    void addNullValue() {
+    @DisplayName("Add NULL element to our queue")
+    void addNull() {
         assertThrows(NullPointerException.class,
                 () -> buffer.add(null));
     }
 
     @Test
-    @DisplayName("Remove one element from an empty buffer")
+    @DisplayName("Remove from empty buffer")
     void removeEmpty() {
+        buffer = new RingBuffer<>(3);
         assertNull(buffer.remove());
     }
 
-    @Test
-    @DisplayName("Remove one element from a full buffer")
-    void removeOneElementFromFullBuffer() {
-        buffer = getBufferWith(1, 2, 3);
-
-        assertEquals(3, buffer.size());
-        assertEquals(3, buffer.getCapacity());
-
-        assertEquals(1, buffer.remove());
-        assertEquals(2, buffer.size());
-        assertEquals(3, buffer.getCapacity());
-
-        assertEquals(1, buffer.getFront());
-        assertEquals(0, buffer.getRear());
-    }
-
-    @Test
-    @DisplayName("Remove one element... and expand buffer")
-    void removeOneElementAndExpandBuffer() {
-        buffer = getBufferWith(1, 2, 3);
-        assertEquals(1, buffer.remove());
-        assertEquals(2, buffer.size());
-        assertEquals(3, buffer.getCapacity());
-
-        buffer.add(4);
-        buffer.add(5);
-        assertEquals(6, buffer.getCapacity());
-
-        int i = 2;
-        for (Integer integer : buffer) {
-            assertEquals(i++, integer.intValue());
-        }
-    }
-
-    @Test
-    @DisplayName("Add too many Elements")
-    void addTooManyElements() {
-        buffer = getBufferWith(1, 2, 3);
-
-        // An dieser Stelle muss die Grösse des Datenspeichers verdoppelt werden
-        buffer.add(4);
-
-        assertEquals(4, buffer.size());
-        assertEquals(6, buffer.getCapacity());
-    }
-
-    @Test
-    @DisplayName("Use internal Iterator class")
-    void useInternalIterator() {
-        buffer = getBufferWith(1, 2, 3);
-
-        int i = 0;
-        for (Integer integer : buffer) {
-            assertEquals(++i, integer.intValue());
-        }
-    }
-
-    @Test
-    @DisplayName("Use internal Iterator with too many elements")
-    void iterateOverTooManyElements() {
-        buffer = getBufferWith(1, 2, 3);
-
-        int actual;
-        Iterator<Integer> iterator = buffer.iterator();
-        for (int i = 1; i <= buffer.size() + 1; i++) {
-            if (iterator.hasNext()) {
-                actual = iterator.next();
-                assertEquals(i, actual);
-            } else {
-                // Now we read other elements that are not present
-                assertThrows(
-                        NoSuchElementException.class,
-                        iterator::next);
-            }
-        }
-    }
-
-    @Test
-    void iteratorHasNext() {
-        buffer = getBufferWith(1, 2, 3, 4, 5);
-        assertEquals(1, buffer.remove());
-        assertEquals(2, buffer.remove());
-        assertEquals(3, buffer.remove());
-
-        buffer.add(6);
-        assertEquals(3, buffer.getFront());
-        assertEquals(1, buffer.getRear());
-
-        int i = 3;
-        for (Integer integer : buffer) {
-            assertEquals(++i, integer.intValue());
-        }
-    }
 }

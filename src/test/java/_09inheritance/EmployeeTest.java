@@ -1,59 +1,71 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package _09inheritance;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class EmployeeTest {
 
     private Employee employee;
 
     @BeforeEach
-    public void setUp() {
-        Employee.counter = 0;
+    void setUp() {
+        employee = new Concrete("Daniel", "Senften");
     }
 
     @Test
-    @DisplayName("Employee(\"Daniel\", 4711)")
-    public void testConstructor() {
-        employee = new MyEmployee("Daniel", 4711);
+    void testEmployeeNumber() {
+        assertEquals(1, employee.getEmployeeNumber());
 
-        assertEquals("Daniel", employee.getName());
-        assertEquals(4711, employee.getEmployeeNumber());
+        employee = new Concrete("Daniel", "Senften");
+        assertEquals(2, employee.getEmployeeNumber());
     }
 
     @Test
-    @DisplayName("Employee.counter")
-    public void testCounter() {
-        employee = new MyEmployee("Daniel", 4712);
-        assertEquals(1, Employee.counter);
+    void testSalary() {
+        employee.setSalary(1_000);
+        assertEquals(1_000, employee.getSalary());
 
-        employee = new MyEmployee("Daniel", 4713);
-        assertEquals(2, Employee.counter);
+        employee.raiseSalary();
+        assertEquals(2_000, employee.getSalary());
     }
 
-    @Test
-    @DisplayName("Check for duplicate numbers")
-    public void testDuplicates() {
-        employee = new MyEmployee("Daniel", 4714);
-        Exception exception = assertThrows(IllegalArgumentException.class,
-                () -> employee = new MyEmployee("Daniel", 4714));
-        assertEquals("EmployeeNumber already used", exception.getMessage());
-    }
-
-    public static class MyEmployee extends Employee {
-
-        public MyEmployee(String name, int employeeNumber) {
-            super(name, employeeNumber);
+    /**
+     * Konkrete Hilfsklasse für die Tests.
+     */
+    static class Concrete extends Employee {
+        public Concrete(String firstName, String lastName) {
+            super(firstName, lastName);
         }
 
         @Override
         public void raiseSalary() {
-            throw new IllegalCallerException("Not implementetd yet");
+            salary *= 2;
         }
     }
-
 }

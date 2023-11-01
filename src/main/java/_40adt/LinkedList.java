@@ -29,7 +29,6 @@ import lombok.NonNull;
 
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 import java.util.Objects;
 
 @SuppressWarnings("unchecked")
@@ -47,39 +46,23 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
     @Override
     public void add(T element) {
         Objects.requireNonNull(element, "Null values are not allowed.");
-
-        if (isEmpty()) {
-            root = new Node<>(element);
-            size++;
-        }
-
-        int cmp;
-        Node<T> parent;
-        Node<T> current = root;
-
-        do {
-            cmp = current.object.compareTo(element);
-            if (cmp == 0) return; // ignore identical objects
-            parent = current;
-            current = (cmp > 0) ? null : current.next;
-        } while (current != null);
-
-        Node<T> node = new Node<>(element);
-        if (cmp > 0) {
-            node.prev = parent.prev;
-            parent.prev = node;
-            node.next = parent;
-            if (node.prev == null)
-                root = node;
-            else
-                node.prev.next = node;
-        } else {
-            node.next = parent.next;
-            node.prev = parent;
-            parent.next = node;
-        }
-
         size++;
+
+        Node<T> newNode = new Node<>(element);
+
+        if (root == null || element.compareTo(root.payload) < 0) {
+            newNode.next = root;
+            root = newNode;
+            return;
+        }
+
+        Node<T> current = root;
+        while (current.next != null && current.next.payload.compareTo(element) < 0) {
+            current = current.next;
+        }
+
+        newNode.next = current.next;
+        current.next = newNode;
     }
 
     /**
@@ -90,7 +73,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
     public T remove() {
         T element = null;
         if (root != null) {
-            element = root.object;
+            element = root.payload;
             root = root.next;
         }
         return element;
@@ -115,7 +98,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
 
         Node<T> current = root;    // Initialisierung der Schleife
         while (current != null) {  // Abbruchkriterium
-            list.add(current.object);
+            list.add(current.payload);
             current = current.next;
         }
 
@@ -136,11 +119,6 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
         return toList().equals(((LinkedList<T>) other).toList());
     }
 
-    @Override
-    public int hashCode() {
-        return toList().hashCode();
-    }
-
     /**
      * Returns an iterator over elements of type {@code T}.
      *
@@ -152,17 +130,16 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
     }
 
     /**
-     * Repräsentiert einen einzelnen Knoten in unserer Datensturktur
+     * Repräsentiert einen einzelnen Knoten in unserer Datenstruktur.
      *
      * @param <T> konkreter Datentyp eines Elementes in unserem Knoten
      */
     private static class Node<T> {
-        T object;
-        Node<T> prev;
+        T payload;
         Node<T> next;
 
         public Node(@NonNull T value) {
-            object = value;
+            payload = value;
         }
     }
 
@@ -185,14 +162,11 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
          * Returns the next element in the iteration.
          *
          * @return the next element in the iteration
-         * @throws NoSuchElementException if the iteration has no more elements
+         * @throws java.util.NoSuchElementException if the iteration has no more elements
          */
         @Override
         public T next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-            T element = current.object;
+            T element = current.payload;
             current = current.next;
             return element;
         }

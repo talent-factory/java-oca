@@ -1,6 +1,31 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package migros;
 
-import _26class.Money;
+import _03class.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -12,7 +37,7 @@ class FridgeTest {
 
     // Deklarieren des zu testenden Objektes
     private Fridge fridge;
-    private Beer bud = new Beer(Brand.BUDWEISER);
+    private final Beer bud = new Beer(Brand.BUDWEISER);
 
     @BeforeEach
     void setUp() {
@@ -36,7 +61,7 @@ class FridgeTest {
         fridge.add(beer1);
         assertEquals(1, fridge.count(beer1));
 
-        Beer beer2 = new Beer(Brand.FELDSCHLÖSSCHEN, new Money());
+        Beer beer2 = new Beer(Brand.FELDSCHLOESSCHEN, new Money());
         beer2.setAmount(3);
         fridge.add(beer2);
         assertEquals(1, fridge.count(beer2));
@@ -85,7 +110,7 @@ class FridgeTest {
     @Test
     @DisplayName("1x3dl Feldschlösschen/Hell, 1x3dl Feldschlösschen/Hell")
     void count4() {
-        Beer beer1 = new Beer(Brand.FELDSCHLÖSSCHEN, new Money(2.5));
+        Beer beer1 = new Beer(Brand.FELDSCHLOESSCHEN, new Money(2.5));
         beer1.setAmount(3);
 
         fridge.add(beer1);
