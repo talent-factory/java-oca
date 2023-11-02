@@ -25,10 +25,7 @@
 
 package _09inheritance;
 
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import lombok.extern.log4j.Log4j2;
 
 import java.time.LocalDate;
@@ -56,13 +53,13 @@ public abstract class Employee extends Person {
     @Setter
     protected double salary;
 
-    protected Employee(String firstName, String lastName) {
+    protected Employee(@NonNull String firstName, @NonNull String lastName) {
         super(firstName, lastName);
         employeeNumber = counter++;
         log.debug("Employee {} initialized <{}, {}>", employeeNumber, firstName, lastName);
     }
 
-    protected Employee(String firstName, String lastName, LocalDate birthdate) {
+    protected Employee(@NonNull String firstName, @NonNull String lastName, LocalDate birthdate) {
         this(firstName, lastName);
         setBirthDate(birthdate);
     }

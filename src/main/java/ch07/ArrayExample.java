@@ -1,9 +1,11 @@
 package ch07;
 
-import ch03.Employee;
+import _09inheritance.Employee;
+import _09inheritance.Programmer;
 
 import java.util.*;
 
+@SuppressWarnings("all")
 public class ArrayExample {
 
     public static void main(String[] args) {
@@ -14,7 +16,7 @@ public class ArrayExample {
 
 //        list.add(5711);
 //        list.add("Daniel");
-        list.add(new Employee("Senften", "Daniel", 5000));
+        list.add(new Programmer("Daniel", "Senften"));
 
         for (Object object: list)
             System.out.println(object);

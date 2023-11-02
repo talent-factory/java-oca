@@ -25,6 +25,7 @@
 
 package _09inheritance;
 
+import _98stdlib.StdOut;
 import lombok.extern.log4j.Log4j2;
 
 import java.time.LocalDate;
@@ -33,15 +34,24 @@ import java.time.LocalDate;
 @SuppressWarnings("all")
 public class Programmer extends Employee {
 
-    private String[] programmingLanguages;
-
     static {
         System.out.println("Initializing Programmer");
+    }
+
+    private String[] programmingLanguages;
+
+    public Programmer(String firstName, String lastName) {
+        super(firstName, lastName);
     }
 
     public Programmer(String firstName, String lastName, LocalDate birthDate) {
         super(firstName, lastName, birthDate);
         log.info("Programmer instantziated");
+    }
+
+    public Programmer(String firstName, String lastName, LocalDate birthDate, String[] programmingLanguages) {
+        this(firstName, lastName, birthDate);
+        this.programmingLanguages = programmingLanguages;
     }
 
     /**
@@ -55,12 +65,8 @@ public class Programmer extends Employee {
         salary *= 1.2;
     }
 
-    public Programmer(String firstName, String lastName, LocalDate birthDate, String[] programmingLanguages) {
-        this(firstName, lastName, birthDate);
-        this.programmingLanguages = programmingLanguages;
-    }
-
     public void writeCode() {
+        StdOut.println("Write code..");
     }
 
 
