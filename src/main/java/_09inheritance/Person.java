@@ -25,14 +25,16 @@
 
 package _09inheritance;
 
+import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 
 import java.time.LocalDate;
 
 @Data
+@Builder
 @SuppressWarnings("all")
-public abstract class Person implements Comparable<Person> {
+public class Person implements Comparable<Person> {
 
     private static final int MIN_AGE = 18;
 

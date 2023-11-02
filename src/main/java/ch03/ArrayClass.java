@@ -1,13 +1,16 @@
 package ch03;
 
+import _09inheritance.Employee;
+import _09inheritance.Programmer;
+
 @SuppressWarnings("all")
 public class ArrayClass {
 
     public static void main(String[] args) {
 
         Employee[] arrayOfEmployees = {
-                new Employee("Gates", "Billy", 3_500),
-                new Employee("Jobs", "Steve", 3_500)
+                new Programmer("Billy", "Gates"),
+                new Programmer("Steve", "Jobs")
         };
 
         int i = 34;

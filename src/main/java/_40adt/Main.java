@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2023 Daniel Senften
+ * Copyright (©) 2022 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,6 +25,11 @@
 
 package _40adt;
 
+import _09inheritance.Person;
+import _09inheritance.Programmer;
+
+import java.time.LocalDate;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -33,7 +38,7 @@ public class Main {
 
 
         list.add(Person.builder().firstName("Anna").lastName("Senften").build());
-        list.add(Person.builder().firstName("Daniel").lastName("Senften").build());
+        list.add(Programmer.builder().firstName("Daniel").lastName("Senften").build());
 
         for (Person person : list) {
             System.out.println(person);
