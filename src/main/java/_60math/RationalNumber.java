@@ -64,7 +64,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public RationalNumber(long numerator, long denominator) {
 
         if (denominator == 0) {
-            throw new ArithmeticException("Denominator must not be 0.");
+            throw new IllegalArgumentException("Denominator must not be 0.");
         }
 
         if (denominator < 0) {
