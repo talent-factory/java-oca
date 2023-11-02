@@ -95,8 +95,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return grösster gemeinsamer Teiler der beiden Zahlen
      */
     private static long gcd(long m, long n) {
-        m = java.lang.Math.abs(m);
-        n = java.lang.Math.abs(n);
+        m = Math.abs(m);
+        n = Math.abs(n);
         return (n == 0) ? m : gcd(n, m % n);
     }
 
@@ -109,8 +109,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return kleinstes gemeinsames Vielfaches der beiden Zahlen
      */
     private static long lcm(long m, long n) {
-        m = java.lang.Math.abs(m);
-        n = java.lang.Math.abs(n);
+        m = Math.abs(m);
+        n = Math.abs(n);
         return m * (n / gcd(m, n));
     }
 
@@ -130,7 +130,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     private void reduce() {
         if (numerator != 0) {
-            long common = gcd(java.lang.Math.abs(numerator), denominator);
+            long common = gcd(Math.abs(numerator), denominator);
             numerator = numerator / common;
             denominator = denominator / common;
         }
