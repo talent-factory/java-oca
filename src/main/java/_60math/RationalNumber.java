@@ -41,8 +41,8 @@ import java.util.Objects;
 @SuppressWarnings("unused")
 public class RationalNumber extends Number implements Comparable<RationalNumber> {
 
-    static final RationalNumber ZERO = new RationalNumber(0);
-    static final RationalNumber ONE = new RationalNumber(1);
+    public static final RationalNumber ZERO = new RationalNumber(0);
+    public static final RationalNumber ONE = new RationalNumber(1);
 
     /**
      * Zähler der rationalen Zahl
@@ -64,7 +64,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public RationalNumber(long numerator, long denominator) {
 
         if (denominator == 0) {
-            throw new ArithmeticException("Denominator must not be 0.");
+            throw new IllegalArgumentException("Denominator must not be 0.");
         }
 
         if (denominator < 0) {
@@ -125,8 +125,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     }
 
     /**
-     * Reduziert diese rationale Zahl, indem sowohl der Zähler als auch der
-     * Nenner durch ihren größten gemeinsamen Teiler dividiert werden.
+     * Reduziert (Kürzt) diese rationale Zahl, indem sowohl der Zähler als auch der
+     * Nenner durch ihren grössten gemeinsamen Teiler dividiert werden.
      */
     private void reduce() {
         if (numerator != 0) {
@@ -282,7 +282,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * Vergleicht zwei rationale Zahlen.
      *
      * @param other zu vergleichende rationale Zahl
-     * @return { -1, 0, +1 } if a &lt; b, a = b, or a &gt; b
+     * @return { -1, 0, +1 } wenn a &lt; b, a = b, oder a &gt; b
      */
     @Override
     public int compareTo(RationalNumber other) {
