@@ -37,15 +37,15 @@ class MathTest {
      */
     @Test
     void factorial() {
-        assertEquals(1, Math.factorial(0));
-        assertEquals(1, Math.factorial(1));
-        assertEquals(2, Math.factorial(2));
-        assertEquals(6, Math.factorial(3));
-        assertEquals(24, Math.factorial(4));
-        assertEquals(120, Math.factorial(5));
-        assertEquals(720, Math.factorial(6));
-        assertEquals(5_040, Math.factorial(7));
-        assertEquals(40_320, Math.factorial(8));
+        assertEquals(1, Function.factorial(0));
+        assertEquals(1, Function.factorial(1));
+        assertEquals(2, Function.factorial(2));
+        assertEquals(6, Function.factorial(3));
+        assertEquals(24, Function.factorial(4));
+        assertEquals(120, Function.factorial(5));
+        assertEquals(720, Function.factorial(6));
+        assertEquals(5_040, Function.factorial(7));
+        assertEquals(40_320, Function.factorial(8));
     }
 
     /**
@@ -54,33 +54,33 @@ class MathTest {
      */
     @Test
     void binominal() {
-        assertEquals(1, Math.binominal(0, 0));
-        assertEquals(1, Math.binominal(3, 0));
-        assertEquals(1, Math.binominal(4, 0));
+        assertEquals(1, Function.binominal(0, 0));
+        assertEquals(1, Function.binominal(3, 0));
+        assertEquals(1, Function.binominal(4, 0));
 
-        assertEquals(1, Math.binominal(1, 1));
-        assertEquals(1, Math.binominal(2, 2));
-        assertEquals(1, Math.binominal(3, 3));
+        assertEquals(1, Function.binominal(1, 1));
+        assertEquals(1, Function.binominal(2, 2));
+        assertEquals(1, Function.binominal(3, 3));
 
-        assertEquals(20, Math.binominal(6, 3));
+        assertEquals(20, Function.binominal(6, 3));
 
-        assertEquals(2, Math.binominal(2, 1));
-        assertEquals(3, Math.binominal(3, 1));
-        assertEquals(10, Math.binominal(5, 2));
+        assertEquals(2, Function.binominal(2, 1));
+        assertEquals(3, Function.binominal(3, 1));
+        assertEquals(10, Function.binominal(5, 2));
 
-        assertEquals(184_756, Math.binominal(20, 10));
+        assertEquals(184_756, Function.binominal(20, 10));
 
         Exception exception = assertThrows(IllegalArgumentException.class,
-                () -> Math.binominal(45, 6));
+                () -> Function.binominal(45, 6));
         assertEquals("Der Wertebereich ist überschritten.", exception.getMessage());
     }
 
     @Test
     void numberOfDigits() {
-        assertEquals(2, Math.numberOfDigits(-15));
-        assertEquals(1, Math.numberOfDigits(-1));
-        assertEquals(1, Math.numberOfDigits(1));
-        assertEquals(3, Math.numberOfDigits(123));
+        assertEquals(2, Function.numberOfDigits(-15));
+        assertEquals(1, Function.numberOfDigits(-1));
+        assertEquals(1, Function.numberOfDigits(1));
+        assertEquals(3, Function.numberOfDigits(123));
     }
 
 }

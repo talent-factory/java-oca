@@ -1,4 +1,31 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package _60math;
+
+import java.util.Objects;
 
 /**
  * Eine rationale Zahl ist eine reelle Zahl, die als Verhältnis zweier ganzer
@@ -21,6 +48,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * Zähler der rationalen Zahl
      */
     private long numerator;
+
     /**
      * Nenner der rationalen Zahl
      */
@@ -87,6 +115,16 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     }
 
     /**
+     * Diese Funktion berechnet den Ausdruck.
+     *
+     * @param expression zu berechnender Ausdruck
+     * @return Resultat der Berechnung
+     */
+    public static RationalNumber evaluate(String expression) {
+        return null;
+    }
+
+    /**
      * Reduziert diese rationale Zahl, indem sowohl der Zähler als auch der
      * Nenner durch ihren größten gemeinsamen Teiler dividiert werden.
      */
@@ -111,17 +149,17 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         if (other.compareTo(ZERO) == 0) return this;
 
         // Grössten gemeinsamen Teiler von Zähler und Nenner ermitteln
-        long numerator = gcd(this.numerator, other.numerator);
-        long denominator = gcd(this.denominator, other.denominator);
+        long localNumerator = gcd(this.numerator, other.numerator);
+        long localDenominator = gcd(this.denominator, other.denominator);
 
         // Kreuzproduktterme für den Zähler hinzufügen
         RationalNumber crossProduct = new RationalNumber(
-                (this.numerator / numerator) * (other.denominator / denominator) +
-                        (other.numerator / numerator) * (this.denominator / denominator),
+                (this.numerator / localNumerator) * (other.denominator / localDenominator) +
+                        (other.numerator / localNumerator) * (this.denominator / localDenominator),
                 lcm(this.denominator, other.denominator));
 
         // Zurück multiplizieren
-        crossProduct.numerator *= numerator;
+        crossProduct.numerator *= localNumerator;
         return crossProduct;
     }
 
@@ -235,6 +273,11 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         return compareTo(objToCompare) == 0;
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(numerator, denominator);
+    }
+
     /**
      * Vergleicht zwei rationale Zahlen.
      *
@@ -243,8 +286,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     @Override
     public int compareTo(RationalNumber other) {
-        double left = this.numerator * other.denominator;
-        double right = this.denominator * other.numerator;
+        double left = (double) this.numerator * other.denominator;
+        double right = (double) this.denominator * other.numerator;
         return Double.compare(left, right);
     }
 

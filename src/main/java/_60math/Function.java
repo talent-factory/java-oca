@@ -28,12 +28,12 @@ package _60math;
 /**
  * Diese Klasse stellt verschiedene statische Methoden zur Berechnung von ... zur Verfügung.
  */
-public class Math {
+public class Function {
 
     /**
      * Utility Klassen werden nicht instanziiert.
      */
-    private Math() {
+    private Function() {
     }
 
     /**

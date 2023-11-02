@@ -51,7 +51,6 @@ public class Calculator {
             if (input.equals("q")) {
                 println("Bye!");
                 quit = true;
-            } else {
                 println(RationalNumber.evaluate(input));
             }
         }
