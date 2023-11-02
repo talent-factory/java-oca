@@ -31,7 +31,7 @@ import java.util.Objects;
 /**
  * Implementation eines RungBuffers
  */
-public class RingBuffer<T> implements Buffer<T> {
+public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
 
     private final int CAPACITY;
 
