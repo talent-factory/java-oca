@@ -1,4 +1,4 @@
-package math;
+package _60math;
 
 /**
  * Eine rationale Zahl ist eine reelle Zahl, die als Verhältnis zweier ganzer
