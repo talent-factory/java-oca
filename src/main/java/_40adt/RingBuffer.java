@@ -27,6 +27,7 @@ package _40adt;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
 
@@ -36,8 +37,7 @@ import java.util.Objects;
 public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
 
     private final int capacity;
-
-    private final Object[] buffer;
+    private final ArrayList<T> buffer;
     private int front = 0;
     private int rear = 0;
 
@@ -55,7 +55,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * @param capacity gewünschte Grösse des RingBuffers
      */
     public RingBuffer(final int capacity) {
-        this.buffer = new Object[capacity];
+        this.buffer = new ArrayList<>(capacity);
         this.capacity = capacity;
     }
 
@@ -68,7 +68,7 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
     @Override
     public void add(T element) {
         Objects.requireNonNull(element);
-        buffer[rear] = element;
+        buffer.add(rear, element);
         rear = increment(rear);
     }
 
@@ -89,11 +89,13 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
      * @return das soeben gelöschte Element
      */
     @Override
-    @SuppressWarnings("unchecked")
     public T remove() {
-        T value = (T) buffer[front];
-        buffer[front] = null;
-        front = increment(front);
+        T value = null;
+        try {
+            value = buffer.remove(front);
+            front = increment(front);
+        } catch (IndexOutOfBoundsException ignore) {
+        }
         return value;
     }
 
@@ -140,9 +142,9 @@ public class RingBuffer<T extends Comparable<T>> implements Buffer<T> {
          * @throws java.util.NoSuchElementException if the iteration has no more elements
          */
         @Override
-        @SuppressWarnings("all")
         public T next() {
-            return (T) buffer[current++];
+            return buffer.get(current++);
         }
     }
+
 }
