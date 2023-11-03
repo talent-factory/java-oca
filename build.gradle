@@ -53,8 +53,6 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-java.sourceCompatibility = JavaVersion.VERSION_21
-
 javafx {
     version = '17'
     modules = ['javafx.controls', 'javafx.fxml', 'javafx.media']
