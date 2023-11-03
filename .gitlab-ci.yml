@@ -1,4 +1,4 @@
-image: gradle:8.4-jdk11
+image: gradle:8.4-jdk21
 
 stages: # List of stages for jobs, and their order of execution
   - build # build and test all classes
