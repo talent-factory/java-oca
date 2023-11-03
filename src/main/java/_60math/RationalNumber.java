@@ -1,4 +1,31 @@
-package math;
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2023 Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+package _60math;
+
+import java.util.Objects;
 
 /**
  * Eine rationale Zahl ist eine reelle Zahl, die als Verhältnis zweier ganzer
@@ -11,8 +38,11 @@ package math;
  *
  * @see <a href="https://de.wikipedia.org/wiki/Rationale_Zahl">Wikipedia</a>
  */
-@SuppressWarnings("unused")
+@SuppressWarnings({"java:S1135", "java:S1172", "unused"})
 public class RationalNumber extends Number implements Comparable<RationalNumber> {
+
+    // Einige vordefinierte Konstanten
+    public static final RationalNumber ZERO = new RationalNumber(0);
 
     /**
      * Zähler der rationalen Zahl
@@ -34,7 +64,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public RationalNumber(long numerator, long denominator) {
 
         if (denominator == 0) {
-            throw new ArithmeticException("Denominator must not be 0.");
+            throw new IllegalArgumentException("Denominator must not be 0.");
         }
 
         if (denominator < 0) {
@@ -82,6 +112,16 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         m = Math.abs(m);
         n = Math.abs(n);
         return m * (n / gcd(m, n));
+    }
+
+    /**
+     * Diese Funktion berechnet den Ausdruck.
+     *
+     * @param expression zu berechnender Ausdruck
+     * @return Resultat der Berechnung
+     */
+    public static RationalNumber evaluate(String expression) {
+        return null;
     }
 
     /**
@@ -205,16 +245,21 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         return compareTo(objToCompare) == 0;
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(numerator, denominator);
+    }
+
     /**
      * Vergleicht zwei rationale Zahlen.
      *
      * @param other zu vergleichende rationale Zahl
-     * @return { -1, 0, +1 } if a &lt; b, a = b, or a &gt; b
+     * @return { -1, 0, +1 } wenn a &lt; b, a = b, oder a &gt; b
      */
     @Override
     public int compareTo(RationalNumber other) {
-        double left = this.numerator * other.denominator;
-        double right = this.denominator * other.numerator;
+        double left = (double) this.numerator * other.denominator;
+        double right = (double) this.denominator * other.numerator;
         return Double.compare(left, right);
     }
 

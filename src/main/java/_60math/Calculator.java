@@ -23,51 +23,37 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _09inheritance;
+package _60math;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static _98stdlib.StdIn.readLine;
+import static _98stdlib.StdOut.print;
+import static _98stdlib.StdOut.println;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+/**
+ * Entwickeln Sie eine Konsolenanwendung, welche es erlaubt, Berechnungen mit
+ * rationalen Zahlen durchzuführen. Schreiben Sie dazu eine Klasse {@code Calculator},
+ * die hauptsächlich aus einer {@code main}-Methode besteht.
+ * Beim Starten dieser Applikation soll der Benutzer wie folgt in der Konsole
+ * Additionen mit rationalen Zahlen eingeben und ausführen k önnen.
+ * Wie Sie im Beispiel sehen, beendet die Eingabe von q für "quit" die Ausführung
+ * des Programms. Mögliche Eingabefehler können zu Exceptions und somit zu
+ * Programmabbrüchen führen, diese können Sie jedoch ignorieren.
+ */
+public class Calculator {
 
+    public static void main(String[] args) {
 
-class EmployeeTest {
+        boolean quit = false;
+        while (!quit) {
+            print("> ");
+            String input = readLine();
 
-    private Employee employee;
-
-    @BeforeEach
-    void setUp() {
-        employee = new Concrete("Daniel", "Senften");
-    }
-
-    @Test
-    void testEmployeeNumber() {
-        assertEquals(1, employee.getEmployeeNumber());
-
-        employee = new Concrete("Daniel", "Senften");
-        assertEquals(2, employee.getEmployeeNumber());
-    }
-
-    @Test
-    void testSalary() {
-        employee.setSalary(1_000);
-        assertEquals(1_000, employee.getSalary());
-
-        employee.raiseSalary();
-        assertEquals(2_000, employee.getSalary());
-    }
-
-    /**
-     * Konkrete Hilfsklasse für die Tests.
-     */
-    static class Concrete extends Employee {
-        public Concrete(String firstName, String lastName) {
-            super(firstName, lastName);
-        }
-
-        @Override
-        public void raiseSalary() {
-            salary *= 2;
+            if (input.equals("q")) {
+                println("Bye!");
+                quit = true;
+            } else {
+                println(RationalNumber.evaluate(input));
+            }
         }
     }
 }

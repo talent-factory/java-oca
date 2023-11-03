@@ -25,6 +25,9 @@
 
 package _40adt;
 
+import _09inheritance.Person;
+import _09inheritance.Programmer;
+
 import java.time.LocalDate;
 
 public class Main {
@@ -35,7 +38,7 @@ public class Main {
 
 
         list.add(Person.builder().firstName("Anna").lastName("Senften").build());
-        list.add(Person.builder().firstName("Daniel").lastName("Senften").build());
+        list.add(Programmer.builder().firstName("Daniel").lastName("Senften").build());
 
         for (Person person : list) {
             System.out.println(person);

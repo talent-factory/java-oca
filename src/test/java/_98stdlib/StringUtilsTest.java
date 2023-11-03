@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,24 +23,31 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package inheritance;
+package _98stdlib;
 
-import lombok.Getter;
-import lombok.Setter;
+import org.junit.jupiter.api.Test;
 
-public abstract class Employee extends Person {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-    @Setter @Getter
-    protected int salary;
+class StringUtilsTest {
 
-    public Employee(String firstName, String lastName) {
-        super(firstName, lastName);
+    @Test
+    public void centersString() {
+        assertNull(StringUtils.center(null, 0));
+        assertEquals("foo", StringUtils.center("foo", 3));
+        assertEquals("foo", StringUtils.center("foo", -1));
+        assertEquals("   moon   ", StringUtils.center("moon", 10));
+        assertEquals("****phone*****", StringUtils.center("phone", 14, '*'));
+        assertEquals("India-", StringUtils.center("India", 6, '-'));
+        assertEquals("*****Eclipse IDE*****", StringUtils.center("Eclipse IDE", 21, '*'));
     }
 
-    /**
-     * Ermöglicht eine Anpassung des Lohnes um einen bestimmten Betrag.
-     *
-     * @param amount Betrag, welcher zum aktuellen Lohn addiert wird
-     */
-    public abstract void raiseSalary(int amount);
+    @Test
+    public void worksWithFormat() {
+        String format = "|%1$-10s|%2$-10s|%3$-20s|\n";
+        assertEquals("|FirstName |  Init.   |      LastName      |\n",
+                String.format(format, StringUtils.center("FirstName", 10), StringUtils.center("Init.", 10), StringUtils.center("LastName", 20)));
+    }
+
 }

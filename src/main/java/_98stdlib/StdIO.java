@@ -23,35 +23,35 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _98stdlib;
 
-import _09inheritance.Student;
-import lombok.Getter;
+public class StdIO {
 
-import java.util.Arrays;
+    public static void main(String[] args) {
 
-public class Course {
+        int actual = StdIO.readInt("Bitte ganze Zahl eingeben: ");
+        System.out.println(actual);
 
-    private final String courseName;
-    private final Student[] students;
-
-    @Getter
-    private int size = 0;
-
-    public Course(String courseName) {
-        this.courseName = courseName;
-        this.students = new Student[10];
     }
 
-    public void addStudent(Student student) {
-        students[size++] = student;
-    }
-
-    @Override
-    public String toString() {
-        return "Course{" +
-                "courseName='" + courseName + '\'' +
-                ", students=" + Arrays.toString(students) +
-                '}';
+    /**
+     * Einlesen eines ganzzahligen Wertes. Der Benutzer wird so lange
+     * aufgefordert einen Wert einzugeben, bis die Eingabe gültig ist.
+     *
+     * @param prompt Eingabeaufforderung
+     * @return eingelesener, ganzzahliger Wert
+     */
+    public static int readInt(final String prompt) {
+        int result;
+        while (true) {
+            StdOut.print(prompt);
+            try {
+                result = StdIn.readInt();
+                break;
+            } catch (Exception ignore) {
+                // Intentionally empty
+            }
+        }
+        return result;
     }
 }

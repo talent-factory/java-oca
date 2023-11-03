@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2023 Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,7 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _98utils;
+package _98stdlib;
 
 /**
  * Hilfsmethoden rund um die Klasse {@code String}.
@@ -32,11 +32,14 @@ package _98utils;
  */
 public class StringUtils {
 
+    private StringUtils() {
+    }
+
     /**
      * Zentrieren einer Zeichenkette.
      *
      * @param string zu zentrierende Zeichenkette
-     * @param size zu verwendende Breite der resultierenden Zeichenkette
+     * @param size   zu verwendende Breite der resultierenden Zeichenkette
      * @return zentrierte Zeichenkette
      */
     public static String center(String string, int size) {
@@ -47,8 +50,8 @@ public class StringUtils {
      * Zentrieren einer Zeichenkette.
      *
      * @param string zu zentrierende Zeichenkette
-     * @param size zu verwendende Breite der resultierenden Zeichenkette
-     * @param pad Füllzeichen
+     * @param size   zu verwendende Breite der resultierenden Zeichenkette
+     * @param pad    Füllzeichen
      * @return zentrierte Zeichenkette
      */
     public static String center(String string, int size, char pad) {

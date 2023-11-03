@@ -1,6 +1,7 @@
 package ch07;
 
-import ch03.Employee;
+import _09inheritance.Employee;
+import _09inheritance.Programmer;
 import lombok.extern.java.Log;
 
 import java.util.Set;
@@ -13,8 +14,8 @@ public class SetExample {
 
         Set<Employee> employees = new TreeSet<>();
 
-        employees.add(new Employee("Müller", "Daniel", 5_000));
-        employees.add(new Employee("Müller", "Peter", 6_000));
+        employees.add(new Programmer("Daniel", "Müller"));
+        employees.add(new Programmer("Peter", "Müller"));
 
         for (Employee employee : employees) {
             log.info(employee.toString());

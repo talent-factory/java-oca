@@ -1,6 +1,7 @@
 package ch04;
 
-import ch03.Employee;
+import _09inheritance.Employee;
+import _09inheritance.Programmer;
 
 @SuppressWarnings("ForLoopReplaceableByForEach")
 public class MitarbeiterVerwaltung {
@@ -9,10 +10,10 @@ public class MitarbeiterVerwaltung {
 
         Employee[] personalliste = new Employee[4];
 
-        personalliste[0] = new Employee("Marx", "Groucho", 8000);
-        personalliste[1] = new Employee("Marx", "hico", 7000);
-        personalliste[2] = new Employee("Marx", "Harpo", 7000);
-        personalliste[3] = new Employee("Marx", "Zeppo", 7000);
+        personalliste[0] = new Programmer("Marx", "Groucho");
+        personalliste[1] = new Programmer("Marx", "hico");
+        personalliste[2] = new Programmer("Marx", "Harpo");
+        personalliste[3] = new Programmer("Marx", "Zeppo");
 
         // alle Mitarbeiter ausgeben
         for (int i = 0; i < personalliste.length; i++)

@@ -23,10 +23,10 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _9inheritance;
+package _09inheritance;
 
 import _09inheritance.AgeException;
-import _09inheritance.Student;
+import _09inheritance.Programmer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,20 +35,19 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class StudentTest {
+class ProgrammerTest {
 
-    private Student student;
+    private Programmer student;
 
     @BeforeEach
     void setUp() {
-        student = new Student("Daniel", "Senften");
-        student.setBirthDate(LocalDate.parse("2000-01-01"));
+        student = new Programmer("Daniel", "Senften", LocalDate.parse("2000-01-01"));
     }
 
     @Test
     void testYougPerson() {
         LocalDate birthDate = LocalDate.parse("2020-01-01");
-        assertThrows(AgeException.class, () -> student = new Student("Peter", "Müller", birthDate));
+        assertThrows(AgeException.class, () -> student = new Programmer("Peter", "Müller", birthDate));
     }
 
     @Test
@@ -69,10 +68,10 @@ class StudentTest {
     @Test
     void testNullValues() {
         assertThrows(NullPointerException.class, () -> {
-            student = new Student(null, "Senften");
+            student = new Programmer(null, "Senften");
         });
         assertThrows(NullPointerException.class, () -> {
-            student = new Student("Daniel", null);
+            student = new Programmer("Daniel", null);
         });
     }
 

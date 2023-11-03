@@ -23,22 +23,30 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _09inheritance;
+package _60math;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class Project {
+import static org.assertj.core.api.Assertions.assertThat;
 
-    public static void main(String[] args) {
+@SuppressWarnings("all")
+class RationalNumberTest {
 
-        Interviewer interviewer = new Manager("Daniel", "Senften", LocalDate.now());
+    @BeforeEach
+    void setUp() {
+    }
 
-        // Die Methodes bookConferenceRoom() kann nur in einem
-        // statischen Kontext verwendet werden.
-        //
-        // interviewer.bookConferenceRoom(LocalDateTime.now(), 2);
+    @Test
+    void defineSomeRationalNumbers() {
+        assertThat(new RationalNumber(1, 10).toString()).hasToString("1/10");
+        assertThat(new RationalNumber(-1, 10).toString()).hasToString("-1/10");
+        assertThat(new RationalNumber(1, -10).toString()).hasToString("-1/10");
+        assertThat(new RationalNumber(-1, -10).toString()).hasToString("1/10");
+    }
 
-        Interviewer.bookConferenceRoom(LocalDateTime.now(), 2);
+    @Test
+    void muliplySomeRationalNumbers() {
+        // TODO Add some tests
     }
 }

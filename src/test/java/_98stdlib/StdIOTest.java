@@ -23,8 +23,9 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _26format;
+package _98stdlib;
 
+import _98stdlib.StdIO;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
