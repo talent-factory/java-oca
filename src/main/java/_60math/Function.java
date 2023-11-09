@@ -85,7 +85,7 @@ public class Function {
     public static int numberOfDigits(long value) {
 
         int digits = 1;
-        value = java.lang.Math.abs(value);
+        value = Math.abs(value);
 
         while (value > 10) {
             digits++;

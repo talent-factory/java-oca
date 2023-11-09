@@ -43,6 +43,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 
     // Einige vordefinierte Konstanten
     public static final RationalNumber ZERO = new RationalNumber(0);
+    public static final RationalNumber ONE = new RationalNumber(1);
 
     /**
      * Zähler der rationalen Zahl
@@ -125,8 +126,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     }
 
     /**
-     * Reduziert diese rationale Zahl, indem sowohl der Zähler als auch der
-     * Nenner durch ihren größten gemeinsamen Teiler dividiert werden.
+     * Reduziert (Kürzt) diese rationale Zahl, indem sowohl der Zähler als auch der
+     * Nenner durch ihren grössten gemeinsamen Teiler dividiert werden.
      */
     private void reduce() {
         if (numerator != 0) {
@@ -301,5 +302,50 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     @Override
     public double doubleValue() {
         return (double) numerator / denominator;
+    }
+
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert.
+     *
+     * @param valueStr der Stringwert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(String valueStr) {
+        // TODO Your code goes here
+        return null;
+    }
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Double-Wert.
+     *
+     * @param value der Double-Wert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(double value) {
+        // TODO Your code goes here
+        return null;
+    }
+
+    /**
+     * Berechnet die Summe der übergebenen rationalen Zahlen.
+     *
+     * @param list ein Array von RationalNumber-Objekten, aus denen die Summe berechnet werden soll
+     * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
+     */
+    public static RationalNumber sum(RationalNumber[] list) {
+        // TODO Your code goes here
+        return null;
+    }
+
+    /**
+     * Berechnet den Durchschnitt der übergebenen rationalen Zahlen.
+     *
+     * @param list ein Array von RationalNumber-Objekten, aus denen der Durchschnitt berechnet werden soll
+     * @return der Durchschnitt der rationalen Zahlen als RationalNumber-Objekt
+     */
+    public static RationalNumber average(RationalNumber[] list) {
+        // TODO Your code goes here
+        return null;
     }
 }
