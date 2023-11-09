@@ -324,26 +324,24 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 
 
     /**
-     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert.
+     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert (z.B. "1/2" oder "0.5")
      *
      * @param valueStr der Stringwert, aus dem die rationale Zahl erzeugt werden soll
      * @return die erzeugte rationale Zahl
      */
     public static RationalNumber valueOf(String valueStr) {
-        RationalNumber result = null;
         valueStr = valueStr.trim();
 
         if (valueStr.contains("/")) {
-            String[] values = valueStr.trim().split("/");
+            String[] values = valueStr.split("/");
             long numerator = Long.parseLong(values[0]);
             long denominator = Long.parseLong(values[1]);
 
-            result = new RationalNumber(numerator, denominator);
+            return new RationalNumber(numerator, denominator);
         } else {
-            result = RationalNumber.valueOf(Double.parseDouble(valueStr));
+            return RationalNumber.valueOf(Double.parseDouble(valueStr));
         }
 
-        return result;
     }
 
     /**
