@@ -145,13 +145,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     public RationalNumber add(RationalNumber other) {
         // TODO Your code goes here
-        // Spezialfälle
-        if (this.compareTo(ZERO) == 0) return other;
-        if (other.compareTo(ZERO) == 0) return this;
-
-        return new RationalNumber(
-                numerator * other.denominator + other.numerator * denominator,
-                denominator * other.denominator);
+        return null;
     }
 
     /**
@@ -173,7 +167,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     public RationalNumber multiply(RationalNumber other) {
         // TODO Your code goes here
-        return new RationalNumber(numerator * other.numerator, denominator * other.denominator);
+        return null;
     }
 
     /**
@@ -329,6 +323,17 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return die erzeugte rationale Zahl
      */
     public static RationalNumber valueOf(double value) {
+        // TODO Your code goes here
+        return null;
+    }
+
+    /**
+     * Berechnet die Summe der übergebenen rationalen Zahlen.
+     *
+     * @param list ein Array von RationalNumber-Objekten, aus denen die Summe berechnet werden soll
+     * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
+     */
+    public static RationalNumber sum(RationalNumber[] list) {
         // TODO Your code goes here
         return null;
     }
