@@ -26,9 +26,11 @@
 package _60math;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SuppressWarnings("all")
 class RationalNumberTest {
@@ -38,6 +40,7 @@ class RationalNumberTest {
     }
 
     @Test
+    @DisplayName("1/10, -1/10, 1/-10, -1/-10")
     void defineSomeRationalNumbers() {
         assertThat(new RationalNumber(1, 10).toString()).hasToString("1/10");
         assertThat(new RationalNumber(-1, 10).toString()).hasToString("-1/10");
@@ -46,7 +49,36 @@ class RationalNumberTest {
     }
 
     @Test
-    void muliplySomeRationalNumbers() {
-        // TODO Add some tests
+    @DisplayName("2/6 → 1/3")
+    void testReduceRationalNumber() {
+        assertThat(new RationalNumber(2, 6).toString()).hasToString("1/3");
+    }
+
+    @Test
+    @DisplayName("1/0 → Exception")
+    void testException() {
+        assertThatThrownBy(() -> new RationalNumber(1, 0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Denominator must not be 0.");
+    }
+
+    @Test
+    @DisplayName("ZERO, ONE")
+    void testConstantValues() {
+        assertThat(RationalNumber.ZERO.toString()).hasToString("0");
+        assertThat(RationalNumber.ONE.toString()).hasToString("1");
+    }
+
+    @Test
+    @DisplayName("1/2 + 1/2 → 1; 1/3 + 1/3 → 2/3")
+    void addRationalNumbers() {
+        assertThat(new RationalNumber(1, 2).add(new RationalNumber(1, 2)).toString()).hasToString("1");
+        assertThat(new RationalNumber(1, 3).add(new RationalNumber(1, 3)).toString()).hasToString("2/3");
+    }
+
+    @Test
+    @DisplayName("3/5 x 1/4 → 3/20")
+    void multiplyRationalNumbers() {
+        assertThat(new RationalNumber(3, 5).multiply(new RationalNumber(1, 4)).toString()).hasToString("3/20");
     }
 }

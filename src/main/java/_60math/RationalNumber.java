@@ -43,6 +43,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 
     // Einige vordefinierte Konstanten
     public static final RationalNumber ZERO = new RationalNumber(0);
+    public static final RationalNumber ONE = new RationalNumber(1);
 
     /**
      * Zähler der rationalen Zahl
@@ -144,7 +145,13 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     public RationalNumber add(RationalNumber other) {
         // TODO Your code goes here
-        return null;
+        // Spezialfälle
+        if (this.compareTo(ZERO) == 0) return other;
+        if (other.compareTo(ZERO) == 0) return this;
+
+        return new RationalNumber(
+                numerator * other.denominator + other.numerator * denominator,
+                denominator * other.denominator);
     }
 
     /**
@@ -166,7 +173,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     public RationalNumber multiply(RationalNumber other) {
         // TODO Your code goes here
-        return null;
+        return new RationalNumber(numerator * other.numerator, denominator * other.denominator);
     }
 
     /**
