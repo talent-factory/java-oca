@@ -337,4 +337,15 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         // TODO Your code goes here
         return null;
     }
+
+    /**
+     * Berechnet den Durchschnitt der übergebenen rationalen Zahlen.
+     *
+     * @param list ein Array von RationalNumber-Objekten, aus denen der Durchschnitt berechnet werden soll
+     * @return der Durchschnitt der rationalen Zahlen als RationalNumber-Objekt
+     */
+    public static RationalNumber average(RationalNumber[] list) {
+        // TODO Your code goes here
+        return null;
+    }
 }
