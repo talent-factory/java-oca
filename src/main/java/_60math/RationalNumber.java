@@ -309,4 +309,27 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public double doubleValue() {
         return (double) numerator / denominator;
     }
+
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert.
+     *
+     * @param valueStr der Stringwert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(String valueStr) {
+        // TODO Your code goes here
+        return null;
+    }
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Double-Wert.
+     *
+     * @param value der Double-Wert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(double value) {
+        // TODO Your code goes here
+        return null;
+    }
 }
