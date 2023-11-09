@@ -41,6 +41,7 @@ import java.util.Objects;
 @SuppressWarnings("unused")
 public class RationalNumber extends Number implements Comparable<RationalNumber> {
 
+    // Einige vordefinierte Konstanten
     public static final RationalNumber ZERO = new RationalNumber(0);
     public static final RationalNumber ONE = new RationalNumber(1);
 
@@ -148,19 +149,9 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         if (this.compareTo(ZERO) == 0) return other;
         if (other.compareTo(ZERO) == 0) return this;
 
-        // Grössten gemeinsamen Teiler von Zähler und Nenner ermitteln
-        long localNumerator = gcd(this.numerator, other.numerator);
-        long localDenominator = gcd(this.denominator, other.denominator);
-
-        // Kreuzproduktterme für den Zähler hinzufügen
-        RationalNumber crossProduct = new RationalNumber(
-                (this.numerator / localNumerator) * (other.denominator / localDenominator) +
-                        (other.numerator / localNumerator) * (this.denominator / localDenominator),
-                lcm(this.denominator, other.denominator));
-
-        // Zurück multiplizieren
-        crossProduct.numerator *= localNumerator;
-        return crossProduct;
+        return new RationalNumber(
+                numerator * other.denominator + other.numerator * denominator,
+                denominator * other.denominator);
     }
 
     /**
