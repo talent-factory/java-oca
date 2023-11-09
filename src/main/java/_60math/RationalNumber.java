@@ -126,8 +126,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     }
 
     /**
-     * Reduziert diese rationale Zahl, indem sowohl der Zähler als auch der
-     * Nenner durch ihren größten gemeinsamen Teiler dividiert werden.
+     * Reduziert (Kürzt) diese rationale Zahl, indem sowohl der Zähler als auch der
+     * Nenner durch ihren grössten gemeinsamen Teiler dividiert werden.
      */
     private void reduce() {
         if (numerator != 0) {
