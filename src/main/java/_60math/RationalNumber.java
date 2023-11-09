@@ -321,4 +321,44 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public double doubleValue() {
         return (double) numerator / denominator;
     }
+
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert.
+     *
+     * @param valueStr der Stringwert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(String valueStr) {
+        RationalNumber result = null;
+        valueStr = valueStr.trim();
+
+        if (valueStr.contains("/")) {
+            String[] values = valueStr.trim().split("/");
+            long numerator = Long.parseLong(values[0]);
+            long denominator = Long.parseLong(values[1]);
+
+            result = new RationalNumber(numerator, denominator);
+        } else {
+            result = RationalNumber.valueOf(Double.parseDouble(valueStr));
+        }
+
+        return result;
+    }
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Double-Wert.
+     *
+     * @param value der Double-Wert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(double value) {
+        String valueStr = Double.toString(value);
+        int numOfDigits = valueStr.length() - valueStr.indexOf('.') - 1;
+
+        long numerator = (long) (value * Math.pow(10, numOfDigits));
+        long denominator = (long) Math.pow(10, numOfDigits);
+
+        return new RationalNumber(numerator, denominator);
+    }
 }

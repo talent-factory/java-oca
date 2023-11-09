@@ -81,4 +81,12 @@ class RationalNumberTest {
     void multiplyRationalNumbers() {
         assertThat(new RationalNumber(3, 5).multiply(new RationalNumber(1, 4)).toString()).hasToString("3/20");
     }
+
+    @Test
+    @DisplayName("valueOf().. 1/2, 0.5, 3")
+    void testValueOf() {
+        assertThat(RationalNumber.valueOf("1/2").toString()).hasToString("1/2");
+        assertThat(RationalNumber.valueOf("0.5").toString()).hasToString("1/2");
+        assertThat(RationalNumber.valueOf("3").toString()).hasToString("3");
+    }
 }
