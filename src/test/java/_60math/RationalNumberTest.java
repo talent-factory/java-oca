@@ -29,8 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 @SuppressWarnings("all")
 class RationalNumberTest {
@@ -88,5 +87,16 @@ class RationalNumberTest {
         assertThat(RationalNumber.valueOf("1/2").toString()).hasToString("1/2");
         assertThat(RationalNumber.valueOf("0.5").toString()).hasToString("1/2");
         assertThat(RationalNumber.valueOf("3").toString()).hasToString("3");
+    }
+
+    @Test
+    @DisplayName("sum(list)")
+    void sumOfValues() {
+        RationalNumber[] list = {
+                new RationalNumber(1, 2),
+                new RationalNumber(1, 3),
+                new RationalNumber(1, 6),
+        };
+        assertThat(RationalNumber.sum(list)).isEqualTo(RationalNumber.valueOf("1"));
     }
 }

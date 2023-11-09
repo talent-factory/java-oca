@@ -359,4 +359,21 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 
         return new RationalNumber(numerator, denominator);
     }
+
+    /**
+     * Berechnet die Summe der übergebenen rationalen Zahlen.
+     *
+     * @param list ein Array von RationalNumber-Objekten, aus denen die Summe berechnet werden soll
+     * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
+     */
+    public static RationalNumber sum(RationalNumber[] list) {
+        if (list.length > 0) {
+            RationalNumber sum = list[0];
+            for (int i = 1; i < list.length; i++) {
+                sum = sum.add(list[i]);
+            }
+            return sum;
+        }
+        return null;
+    }
 }
