@@ -161,6 +161,12 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         }
     }
 
+    /**
+     * Diese Funktion liest den nächsten Bruch aus dem Scanner und konvertiert ihn in ein RationalNumber-Objekt.
+     *
+     * @param scanner der Scanner, aus dem der Bruch gelesen werden soll
+     * @return der gelesene Bruch als RationalNumber-Objekt
+     */
     private static RationalNumber getRationalNumber(Scanner scanner) {
         RationalNumber result;
         String next = scanner.findInLine("[-+]?\\d+(/\\d+)?");
@@ -168,6 +174,12 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         return result;
     }
 
+    /**
+     * Diese Funktion liest den Operator aus dem gegebenen Scanner ein.
+     *
+     * @param scanner der Scanner, aus dem der Operator eingelesen wird
+     * @return der eingelesene Operator
+     */
     private static String getOperator(Scanner scanner) {
         return scanner.findInLine("[-+*/]");
     }
