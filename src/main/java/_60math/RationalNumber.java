@@ -26,6 +26,7 @@
 package _60math;
 
 import java.util.Objects;
+import java.util.Scanner;
 
 /**
  * Eine rationale Zahl ist eine reelle Zahl, die als Verhältnis zweier ganzer
@@ -38,7 +39,7 @@ import java.util.Objects;
  *
  * @see <a href="https://de.wikipedia.org/wiki/Rationale_Zahl">Wikipedia</a>
  */
-@SuppressWarnings("unused")
+@SuppressWarnings("all")
 public class RationalNumber extends Number implements Comparable<RationalNumber> {
 
     // Einige vordefinierte Konstanten
@@ -122,6 +123,106 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return Resultat der Berechnung
      */
     public static RationalNumber evaluate(String expression) {
+
+        // Entfernen von Leerzeichen und trimmen der Eingabe
+        expression = expression.replaceAll("\\s", "").trim();
+
+        String pattern = "^[-+]?\\d+(/\\d+)?([-+*/]\\d+(/\\d+)?)*$";
+
+        // Überprüfen, ob der Ausdruck eine valide Berechnung ist
+        if (!expression.matches(pattern)) {
+            System.out.println("Ungültiger Ausdruck. Bitte erneut eingeben.");
+            return null;
+        }
+
+        // Erstellen eines Scanners für die Eingabe
+        try (Scanner scanner = new Scanner(expression)) {
+
+            // Initialisieren des ersten Bruchs mit dem ersten eingegebenen Wert
+            RationalNumber result = getRationalNumber(scanner);
+
+            // Schleife durch die restlichen Teile der Eingabe
+            while (scanner.hasNext()) {
+                // Extrahieren des Operators und des nächsten Bruchs
+                String operator = getOperator(scanner);
+                RationalNumber operand = getRationalNumber(scanner);
+
+                // Durchführen der entsprechenden Operation
+                result = switch (operator) {
+                    case "+" -> result.add(operand);
+                    case "-" -> result.subtract(operand);
+                    case "*" -> result.multiply(operand);
+                    case "/" -> result.divide(operand);
+                    default -> throw new IllegalArgumentException("Ungültiger Operator: " + operator);
+                };
+            }
+
+            return result;
+        }
+    }
+
+    private static RationalNumber getRationalNumber(Scanner scanner) {
+        RationalNumber result;
+        String next = scanner.findInLine("[-+]?\\d+(/\\d+)?");
+        result = RationalNumber.valueOf(next);
+        return result;
+    }
+
+    private static String getOperator(Scanner scanner) {
+        return scanner.findInLine("[-+*/]");
+    }
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert (z.B. "1/2" oder "0.5")
+     *
+     * @param valueStr der Stringwert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(String valueStr) {
+        valueStr = valueStr.trim();
+
+        if (valueStr.contains("/")) {
+            String[] values = valueStr.split("/");
+            long numerator = Long.parseLong(values[0]);
+            long denominator = Long.parseLong(values[1]);
+
+            return new RationalNumber(numerator, denominator);
+        } else {
+            return RationalNumber.valueOf(Double.parseDouble(valueStr));
+        }
+
+    }
+
+    /**
+     * Erzeugt eine rationale Zahl aus dem übergebenen Double-Wert.
+     *
+     * @param value der Double-Wert, aus dem die rationale Zahl erzeugt werden soll
+     * @return die erzeugte rationale Zahl
+     */
+    public static RationalNumber valueOf(double value) {
+        String valueStr = Double.toString(value);
+        int numOfDigits = valueStr.length() - valueStr.indexOf('.') - 1;
+
+        long numerator = (long) (value * Math.pow(10, numOfDigits));
+        long denominator = (long) Math.pow(10, numOfDigits);
+
+        return new RationalNumber(numerator, denominator);
+    }
+
+    /**
+     * Berechnet die Summe der übergebenen rationalen Zahlen.
+     *
+     * @param list ein Array von RationalNumber-Objekten, aus denen die Summe berechnet werden soll
+     * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
+     */
+    public static RationalNumber sum(RationalNumber[] list) {
+        if (list.length > 0) {
+            RationalNumber sum = list[0];
+            for (int i = 1; i < list.length; i++) {
+                sum = sum.add(list[i]);
+            }
+            return sum;
+        }
         return null;
     }
 
@@ -208,7 +309,6 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public RationalNumber divide(RationalNumber other) {
         return multiply(other.reciprocal());
     }
-
 
     /**
      * Berechnen des Absolutwertes {@code |x|}.
@@ -320,60 +420,5 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     @Override
     public double doubleValue() {
         return (double) numerator / denominator;
-    }
-
-
-    /**
-     * Erzeugt eine rationale Zahl aus dem übergebenen Stringwert (z.B. "1/2" oder "0.5")
-     *
-     * @param valueStr der Stringwert, aus dem die rationale Zahl erzeugt werden soll
-     * @return die erzeugte rationale Zahl
-     */
-    public static RationalNumber valueOf(String valueStr) {
-        valueStr = valueStr.trim();
-
-        if (valueStr.contains("/")) {
-            String[] values = valueStr.split("/");
-            long numerator = Long.parseLong(values[0]);
-            long denominator = Long.parseLong(values[1]);
-
-            return new RationalNumber(numerator, denominator);
-        } else {
-            return RationalNumber.valueOf(Double.parseDouble(valueStr));
-        }
-
-    }
-
-    /**
-     * Erzeugt eine rationale Zahl aus dem übergebenen Double-Wert.
-     *
-     * @param value der Double-Wert, aus dem die rationale Zahl erzeugt werden soll
-     * @return die erzeugte rationale Zahl
-     */
-    public static RationalNumber valueOf(double value) {
-        String valueStr = Double.toString(value);
-        int numOfDigits = valueStr.length() - valueStr.indexOf('.') - 1;
-
-        long numerator = (long) (value * Math.pow(10, numOfDigits));
-        long denominator = (long) Math.pow(10, numOfDigits);
-
-        return new RationalNumber(numerator, denominator);
-    }
-
-    /**
-     * Berechnet die Summe der übergebenen rationalen Zahlen.
-     *
-     * @param list ein Array von RationalNumber-Objekten, aus denen die Summe berechnet werden soll
-     * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
-     */
-    public static RationalNumber sum(RationalNumber[] list) {
-        if (list.length > 0) {
-            RationalNumber sum = list[0];
-            for (int i = 1; i < list.length; i++) {
-                sum = sum.add(list[i]);
-            }
-            return sum;
-        }
-        return null;
     }
 }

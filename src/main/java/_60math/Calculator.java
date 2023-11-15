@@ -48,11 +48,16 @@ public class Calculator {
             print("> ");
             String input = readLine();
 
-            if (input.equals("q")) {
-                println("Bye!");
-                quit = true;
-                println(RationalNumber.evaluate(input));
+            if (!input.equals("q")) {
+                RationalNumber result = RationalNumber.evaluate(input);
+                if (result != null) {
+                    println(result);
+                }
+                continue;
             }
+
+            println("Bye!");
+            quit = true;
         }
     }
 }
