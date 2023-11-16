@@ -25,6 +25,8 @@
 
 package _60math;
 
+import lombok.NonNull;
+
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -323,6 +325,23 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     public RationalNumber divide(RationalNumber other) {
         return multiply(other.reciprocal());
+    }
+
+    /**
+     * Berechnet den Durchschnitt eines Arrays von RationalNumber-Objekten.
+     *
+     * @param list das Array von RationalNumber-Objekten zur Berechnung des Durchschnitts
+     * @return der Durchschnitt der RationalNumber-Objekte im Array, oder null, wenn das Array leer ist
+     */
+    public static RationalNumber avg(@NonNull RationalNumber[] list) {
+        if (list.length > 0) {
+            RationalNumber sum = ZERO;
+            for (int i = 0; i < list.length; i++) {
+                sum = sum.add(list[i]);
+            }
+            return sum.divide(new RationalNumber(list.length));
+        }
+        return null;
     }
 
     /**
