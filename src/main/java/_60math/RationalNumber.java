@@ -46,6 +46,11 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
     public static final RationalNumber ZERO = new RationalNumber(0);
     public static final RationalNumber ONE = new RationalNumber(1);
 
+    public static final String SIGN = "[-+]?";
+    public static final String OPERATOR = "[-+*/]";
+    public static final String RATIONAL_NUMBER = SIGN + "\\d+(/\\d+)?";
+    public static final String EVALUATION_INPUT = "^" + RATIONAL_NUMBER + "(" + OPERATOR + RATIONAL_NUMBER + ")*$";
+
     /**
      * Zähler der rationalen Zahl
      */
@@ -127,10 +132,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         // Entfernen von Leerzeichen und trimmen der Eingabe
         expression = expression.replaceAll("\\s", "").trim();
 
-        String pattern = "^[-+]?\\d+(/\\d+)?([-+*/]\\d+(/\\d+)?)*$";
-
         // Überprüfen, ob der Ausdruck eine valide Berechnung ist
-        if (!expression.matches(pattern)) {
+        if (!expression.matches(EVALUATION_INPUT)) {
             System.out.println("Ungültiger Ausdruck. Bitte erneut eingeben.");
             return null;
         }
@@ -169,7 +172,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      */
     private static RationalNumber getRationalNumber(Scanner scanner) {
         RationalNumber result;
-        String next = scanner.findInLine("[-+]?\\d+(/\\d+)?");
+        String next = scanner.findInLine(RATIONAL_NUMBER);
         result = RationalNumber.valueOf(next);
         return result;
     }
@@ -181,7 +184,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return der eingelesene Operator
      */
     private static String getOperator(Scanner scanner) {
-        return scanner.findInLine("[-+*/]");
+        return scanner.findInLine(OPERATOR);
     }
 
     /**
