@@ -29,7 +29,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SuppressWarnings("all")
 class RationalNumberTest {
@@ -98,6 +99,22 @@ class RationalNumberTest {
                 new RationalNumber(1, 6),
         };
         assertThat(RationalNumber.sum(list)).isEqualTo(RationalNumber.valueOf("1"));
+    }
+
+    @Test
+    @DisplayName("sum(null)")
+    void sumOfValuesWithNullList() {
+        assertThatThrownBy(() -> RationalNumber.sum(null))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessageContaining("list is marked non-null but is null");
+    }
+
+    @Test
+    @DisplayName("avg(null)")
+    void avgOfValuesWithNullList() {
+        assertThatThrownBy(() -> RationalNumber.avg(null))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessageContaining("list is marked non-null but is null");
     }
 
     @Test
