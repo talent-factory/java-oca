@@ -99,4 +99,54 @@ class RationalNumberTest {
         };
         assertThat(RationalNumber.sum(list)).isEqualTo(RationalNumber.valueOf("1"));
     }
+
+    @Test
+    @DisplayName("avg(list)")
+    void testAvg() {
+        RationalNumber[] list1 = {
+                new RationalNumber(1, 2),
+                new RationalNumber(3, 4)
+        };
+        assertThat(RationalNumber.avg(list1)).isEqualTo(RationalNumber.valueOf("5/8"));
+
+        RationalNumber[] list2 = {
+                new RationalNumber(1, 3),
+                new RationalNumber(2, 3),
+                new RationalNumber(4, 3)
+        };
+        assertThat(RationalNumber.avg(list2)).isEqualTo(RationalNumber.valueOf("7/9"));
+
+        RationalNumber[] list3 = {};
+        assertThat(RationalNumber.avg(list3)).isNull();
+    }
+
+    @Test
+    @DisplayName("sum(list) with empty list")
+    void sum_withEmptyList_returnsNull() {
+        RationalNumber[] numbers = {};
+        RationalNumber sum = RationalNumber.sum(numbers);
+        assertThat(sum).isNull();
+    }
+
+    @Test
+    @DisplayName("sum(list) with single element list")
+    void sum_withSingleElementList_returnsElement() {
+        RationalNumber[] numbers = {
+                new RationalNumber(1, 2)
+        };
+        RationalNumber sum = RationalNumber.sum(numbers);
+        assertThat(sum).isEqualTo(new RationalNumber(1, 2));
+    }
+
+    @Test
+    @DisplayName("sum(list) with multiple element list")
+    void sum_withMultipleElementList_returnsSum() {
+        RationalNumber[] numbers = {
+                new RationalNumber(1, 2),
+                new RationalNumber(3, 4),
+                new RationalNumber(5, 6)
+        };
+        RationalNumber sum = RationalNumber.sum(numbers);
+        assertThat(sum).isEqualTo(new RationalNumber(25, 12));
+    }
 }
