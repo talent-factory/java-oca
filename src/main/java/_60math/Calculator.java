@@ -46,18 +46,18 @@ public class Calculator {
         boolean quit = false;
         while (!quit) {
             print("> ");
-            String input = readLine();
+            String input = readLine();  // READ
 
-            if (!input.equals("q")) {
+            if (!input.equals("q")) {   // EVAL
                 RationalNumber result = RationalNumber.evaluate(input);
                 if (result != null) {
-                    println(result);
+                    println(result);    // PRINT
                 }
                 continue;
             }
 
             println("Bye!");
             quit = true;
-        }
+        }                               // LOOP
     }
 }
