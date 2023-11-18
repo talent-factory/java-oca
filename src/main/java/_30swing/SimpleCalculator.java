@@ -1,24 +1,24 @@
-package _30graphics.calculator;
+package _30swing;
 
 import javax.swing.*;
 import java.awt.*;
 
 /**
  * Einfacher Taschenrechner, welcher dir Grundoperationen abdeckt.
+ * Die entsprechenden Operationen sind in dieser Version noch nicht
+ * umgesetzt.
  */
 public class SimpleCalculator {
 
+    // Verwendete Schriftart
+    public static final Font FONT = new Font(Font.SANS_SERIF, Font.BOLD, 24);
     // Beschriftung alle Knöpfe
-    public static final String[][] LABELS = {
+    private static final String[][] LABELS = {
             {"7", "8", "9", "+"},
             {"4", "5", "6", "-"},
             {"1", "2", "3", "*"},
             {"0", ".", "/", "="}
     };
-
-    // Verwendete Schriftart
-    public static final Font FONT = new Font(Font.SANS_SERIF, Font.BOLD, 24);
-
     // Anzeigefeld des Rechners
     private JTextField display;
 
@@ -57,7 +57,7 @@ public class SimpleCalculator {
         mainPanel.add(buttonPanel, BorderLayout.CENTER);
 
         JFrame frame = new JFrame("SimpleCalculator");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.getContentPane().add(mainPanel);
         frame.pack();
         frame.setLocationRelativeTo(null);
@@ -74,8 +74,7 @@ public class SimpleCalculator {
         double value = Double.parseDouble(display.getText());
         char c = actionCommand.charAt(0);
 
-        // TODO
-        if (c >= '0' && c <= '9') { // Character.isDigit(c);
+        if (Character.isDigit(c)) {
             value = value * 10 + (c - '0');
             display.setText("" + value);
         }
