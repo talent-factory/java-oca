@@ -102,29 +102,22 @@ class RationalNumberTest {
     }
 
     @Test
-    @DisplayName("sum(null)")
-    void sumOfValuesWithNullList() {
-        assertThatThrownBy(() -> RationalNumber.sum(null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("list is marked non-null but is null");
-    }
-
-    @Test
     @DisplayName("avg(null)")
     void avgOfValuesWithNullList() {
-        assertThatThrownBy(() -> RationalNumber.avg(null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("list is marked non-null but is null");
+        RationalNumber avg = RationalNumber.avg(null);
+        assertThat(avg).isNull();
     }
 
     @Test
     @DisplayName("avg(list)")
     void testAvg() {
+        RationalNumber[] list3 = {};
+        assertThat(RationalNumber.avg(list3)).isNull();
+
         RationalNumber[] list1 = {
                 new RationalNumber(1, 2),
-                new RationalNumber(3, 4)
         };
-        assertThat(RationalNumber.avg(list1)).isEqualTo(RationalNumber.valueOf("5/8"));
+        assertThat(RationalNumber.avg(list1)).isEqualTo(RationalNumber.valueOf("1/2"));
 
         RationalNumber[] list2 = {
                 new RationalNumber(1, 3),
@@ -132,9 +125,13 @@ class RationalNumberTest {
                 new RationalNumber(4, 3)
         };
         assertThat(RationalNumber.avg(list2)).isEqualTo(RationalNumber.valueOf("7/9"));
+    }
 
-        RationalNumber[] list3 = {};
-        assertThat(RationalNumber.avg(list3)).isNull();
+    @Test
+    @DisplayName("sum(null)")
+    void sumOfValuesWithNullList() {
+        RationalNumber sum = RationalNumber.sum(null);
+        assertThat(sum).isNull();
     }
 
     @Test
@@ -157,7 +154,7 @@ class RationalNumberTest {
 
     @Test
     @DisplayName("sum(list) with multiple element list")
-    void sum_withMultipleElementList_returnsSum() {
+    void sumMultipleValues() {
         RationalNumber[] numbers = {
                 new RationalNumber(1, 2),
                 new RationalNumber(3, 4),

@@ -25,8 +25,6 @@
 
 package _60math;
 
-import lombok.NonNull;
-
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -232,8 +230,8 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @param list ein Array von RationalNumber-Objekten, aus denen die Summe berechnet werden soll
      * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
      */
-    public static RationalNumber sum(@NonNull RationalNumber[] list) {
-        if (list.length > 0) {
+    public static RationalNumber sum(RationalNumber[] list) {
+        if (list != null && list.length > 0) {
             RationalNumber sum = list[0];
             for (int i = 1; i < list.length; i++) {
                 sum = sum.add(list[i]);
@@ -249,7 +247,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @param list das Array von RationalNumber-Objekten zur Berechnung des Durchschnitts
      * @return der Durchschnitt der RationalNumber-Objekte im Array, oder null, wenn das Array leer ist
      */
-    public static RationalNumber avg(@NonNull RationalNumber[] list) {
+    public static RationalNumber avg(RationalNumber[] list) {
         RationalNumber sum = sum(list);
         return (sum == null) ? null : sum.divide(new RationalNumber(list.length));
     }
