@@ -54,7 +54,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 javafx {
-    version = '17'
+    version = '20'
     modules = ['javafx.controls', 'javafx.fxml', 'javafx.media']
 }
 
