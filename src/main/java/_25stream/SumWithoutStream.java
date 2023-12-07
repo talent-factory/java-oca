@@ -11,7 +11,7 @@ public class SumWithoutStream {
 
         int sum = 0;
         for (int n : list) {
-            if (n % 2 == 1 && n > 5) {
+            if (n % 2 == 1 && n > 6) {
                 sum += n * n;
             }
         }
