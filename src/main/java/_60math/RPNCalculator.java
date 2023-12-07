@@ -1,8 +1,10 @@
 package _60math;
 
-import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.LinkedList;
+import java.util.NoSuchElementException;
 import java.util.regex.Pattern;
+
 
 /**
  * Performs a trigonometric operation based on the given token and value.
@@ -12,11 +14,17 @@ import java.util.regex.Pattern;
 public class RPNCalculator {
 
     private static final Pattern OPERATORS_REGEX = Pattern.compile("[-+*/]");
-    private final Deque<Double> numbers = new ArrayDeque<>();
+    protected final Deque<Double> numbers = new LinkedList<>();
 
     public static void main(String[] args) {
-        RPNCalculator rpnCalculator = new RPNCalculator();
-        System.out.println(rpnCalculator.calculate("2 3 + sin"));
+        try {
+            RPNCalculator rpnCalculator;
+            rpnCalculator = new RPNCalculator();
+            String expression = "2 3 + sin";
+            System.out.format("%s → %f%n", expression, rpnCalculator.calculate(expression));
+        } catch (Exception e) {
+            System.out.printf(e.getLocalizedMessage());
+        }
     }
 
     /**
@@ -41,7 +49,7 @@ public class RPNCalculator {
      * @param number1 The first operand.
      * @param number2 The second operand.
      */
-    private void performArithmeticOperation(String token, double number1, double number2) {
+    protected void performArithmeticOperation(String token, double number1, double number2) {
         switch (token) {
             case "+" -> numbers.push(number1 + number2);
             case "-" -> numbers.push(number1 - number2);
@@ -63,6 +71,7 @@ public class RPNCalculator {
      * @param input The RPN expression as a string.
      * @return The result of the calculation.
      */
+    @SuppressWarnings("java:S112")
     public double calculate(String input) {
         String[] tokens = input.split(" ");
 
@@ -70,13 +79,16 @@ public class RPNCalculator {
             if (isNumeric(token)) {
                 numbers.push(Double.valueOf(token));
             } else {
-                double number2 = numbers.pop();
-                if (OPERATORS_REGEX.matcher(token).matches()) {
-                    double number1 = numbers.pop();
-                    performArithmeticOperation(token, number1, number2);
-
-                } else {
-                    performTrigonometricOperation(token, number2);
+                try {
+                    double number2 = numbers.pop();
+                    if (OPERATORS_REGEX.asPredicate().test(token)) {
+                        double number1 = numbers.pop();
+                        performArithmeticOperation(token, number1, number2);
+                    } else {
+                        performTrigonometricOperation(token, number2);
+                    }
+                } catch (NoSuchElementException e) {
+                    throw new RuntimeException("It has no values left on the stack");
                 }
             }
         }
@@ -95,7 +107,7 @@ public class RPNCalculator {
             return false;
         }
         try {
-            Double.valueOf(string);
+            Double.parseDouble(string);
             return true;
         } catch (NumberFormatException nfe) {
             return false;
