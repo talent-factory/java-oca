@@ -1,0 +1,8 @@
+{
+  "dockerFile": "Dockerfile",
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash"
+  },
+  "remoteUser": "dsenften",
+  "runArgs": [ "-v","/var/run/docker.sock:/var/run/docker.sock" ]
+}
