@@ -148,6 +148,14 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
         return null;
     }
 
+    public RationalNumber add(RationalNumber... others) {
+        RationalNumber result = ZERO;
+        for (RationalNumber number: others) {
+            result = result.add(number);
+        }
+        return result;
+    }
+
     /**
      * Berechnen der Differenz zweier rationaler Zahlen.
      *
