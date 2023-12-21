@@ -1,0 +1,29 @@
+{
+  "name": "JavaFX Development Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    // Hier kannst du Build-Argumente hinzufügen, falls notwendig
+    "args": { }
+  },
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash",
+    "java.home": "/usr/lib/jvm/java-21-openjdk",
+    "java.configuration.runtimes": [
+      {
+        "name": "JavaSE-21",
+        "path": "/usr/lib/jvm/java-21-openjdk",
+        "default": true
+      }
+    ]
+  },
+  // Liste von Ports, die für dein Projekt geöffnet werden sollen
+  "forwardPorts": [],
+  "postCreateCommand": "echo 'Dev Container ready!'",
+  // Eine Liste von Erweiterungen, die in der Umgebung installiert werden sollen
+  "extensions": [
+    "vscjava.vscode-java-pack",
+    "redhat.java"
+  ],
+  // Füge weitere Einstellungen hinzu, die für dein Projekt relevant sind
+  "remoteUser": "root"
+}
