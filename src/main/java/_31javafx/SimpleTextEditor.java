@@ -44,8 +44,8 @@ public class SimpleTextEditor extends Application {
      */
     private ComboBox<String> createFontComboBox(TextArea textArea) {
         ComboBox<String> fontComboBox = new ComboBox<>();
-        fontComboBox.getItems().addAll("Frutiger", "Courier New", "Times New Roman");
-        fontComboBox.getSelectionModel().select("Frutiger");
+        fontComboBox.getItems().addAll("Arial", "Courier New", "Times New Roman");
+        fontComboBox.getSelectionModel().select("Arial");
         fontComboBox.setOnAction(e -> updateFont(textArea, fontComboBox));
         return fontComboBox;
     }
