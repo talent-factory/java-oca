@@ -41,6 +41,8 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         try {
+            TicTacToeController.setStage(primaryStage);
+            primaryStage.setTitle("TicTacToe");
             BorderPane root = FXMLLoader.load(getClass().getResource("TicTacToe.fxml"));
             Scene scene = new Scene(root, 300, 320);
             scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
