@@ -30,14 +30,29 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 
+/**
+ * The Strategy class represents a strategy for playing the game.
+ * It provides methods for performing the computer's turn, finding winning and blocking moves,
+ * and checking patterns on the game board.
+ */
 public class Strategy {
 
-    ObservableList<Node> buttonList;
+    private final ObservableList<Node> buttonList;
 
+    /**
+     * This class represents a strategy for playing the game.
+     * It provides methods for performing the computer's turn, finding winning and blocking moves,
+     * and checking patterns on the game board.
+     */
     public Strategy(GridPane gameBoard) {
         buttonList = gameBoard.getChildren();
     }
 
+    /**
+     * Performs the computer's turn in the game by selecting the best possible move.
+     *
+     * @return the button where "O" should be set, or null if no move is available
+     */
     public Button computerPlay() {
         Button nextMove = getWinningMove(); // Step 1
 
