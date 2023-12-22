@@ -33,7 +33,7 @@
     <top>
         <MenuBar BorderPane.alignment="CENTER">
             <Menu text="Actions">
-                <MenuItem text="Play" onAction="#menuClickHandler"/>
+                <MenuItem text="Play" onAction="#playHandler"/>
                 <MenuItem text="Quit" onAction="#exitHandler"/>
             </Menu>
             <Menu mnemonicParsing="false" text="Help">
