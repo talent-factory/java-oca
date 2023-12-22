@@ -33,8 +33,8 @@
     <top>
         <MenuBar BorderPane.alignment="CENTER">
             <Menu text="Actions">
-                <MenuItem text="User" onAction="#setUser"/>
-                <MenuItem text="Computer" onAction="#setComputer"/>
+                <MenuItem fx:id="userMenu" text="User" onAction="#setUser"/>
+                <MenuItem fx:id="compMenu" text="Computer" onAction="#setComputer"/>
                 <MenuItem text="Play" onAction="#playHandler"/>
                 <MenuItem text="Quit" onAction="#exitHandler"/>
             </Menu>

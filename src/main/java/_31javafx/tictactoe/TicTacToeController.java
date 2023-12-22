@@ -29,19 +29,24 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import lombok.Setter;
 
-import java.util.Objects;
+import java.util.*;
 
 @SuppressWarnings("all")
 public class TicTacToeController {
 
     private static final String EMPTY_CELL = "";
+    @Setter
+    private static Stage stage;
+    @FXML
+    public MenuItem userMenu;
+    @FXML
+    public MenuItem compMenu;
     @FXML
     Button b1;
     @FXML
@@ -62,11 +67,8 @@ public class TicTacToeController {
     Button b9;
     @FXML
     GridPane gameBoard;
-
     private Player player = Player.USER;
-
-    @Setter
-    private static Stage stage;
+    private boolean gameOver = false;
 
     /**
      * Handles the event when a button is clicked.
@@ -78,15 +80,18 @@ public class TicTacToeController {
         Button clickedButton = (Button) event.getTarget();
         String buttonLabel = clickedButton.getText();
 
-        if ("".equals(buttonLabel) && player.equals(Player.USER)) {
+        // human player's turn
+        if ("".equals(buttonLabel)) {
             clickedButton.setText("X");
-            player = Player.COMPUTER;
-        } else if ("".equals(buttonLabel) && player.equals(Player.COMPUTER)) {
-            clickedButton.setText("O");
-            player = Player.USER;
-        }
+            player = player.COMPUTER;
 
-        boolean winner = find3InARow();  // is there a winner?
+            gameOver = find3InARow();  // is there a winner?
+
+            // computer's turn, if there is no winner yet
+            if (!gameOver) {
+                computersTurn();
+            }
+        }
     }
 
     /**
@@ -153,6 +158,8 @@ public class TicTacToeController {
             btn.getStyleClass().remove("winning-button");
         });
 
+        setMenuVisible(true);
+        gameOver = false;
     }
 
     /**
@@ -162,7 +169,22 @@ public class TicTacToeController {
      */
     public void setComputer(ActionEvent evt) {
         stage.setTitle("TicTacToe: COMPUTER");
-        player = Player.COMPUTER;
+        setMenuVisible(false);
+        computersTurn();
+    }
+
+    /**
+     * This method represents the computer's turn in the game.
+     * It randomly selects an empty button and sets its text to "O".
+     * Then it switches the player to the user.
+     */
+    private void computersTurn() {
+        Button emptyButton = getRandomEmptyButton();
+        if (emptyButton != null) {
+            emptyButton.setText("O");
+            player = Player.USER;
+            gameOver = find3InARow();
+        }
     }
 
     /**
@@ -172,6 +194,7 @@ public class TicTacToeController {
      */
     public void setUser(ActionEvent evt) {
         stage.setTitle("TicTacToe: USER");
+        setMenuVisible(false);
         player = Player.USER;
     }
 
@@ -184,6 +207,39 @@ public class TicTacToeController {
         System.exit(0);
     }
 
+    /**
+     * Returns a randomly selected empty button from the Tic-Tac-Toe game board.
+     *
+     * @return a randomly selected empty button, or null if no empty button is found
+     */
+    private Button getRandomEmptyButton() {
+        List<Button> emptyButtons = new ArrayList<>();
+        for (Button button : Arrays.asList(b1, b2, b3, b4, b5, b6, b7, b8, b9)) {
+            if ("".equals(button.getText())) {
+                emptyButtons.add(button);
+            }
+        }
+        if (emptyButtons.isEmpty()) {
+            return null;
+        } else {
+            int randomIndex = new Random().nextInt(emptyButtons.size());
+            return emptyButtons.get(randomIndex);
+        }
+    }
+
+    /**
+     * Sets the visibility of the menu items.
+     *
+     * @param visibility true if the menu items should be visible, false otherwise
+     */
+    private void setMenuVisible(boolean visability) {
+        userMenu.setDisable(!visability);
+        compMenu.setDisable(!visability);
+    }
+
+    /**
+     * The Player enumeration represents the different types of players in a game.
+     */
     private enum Player {
         COMPUTER,
         USER
