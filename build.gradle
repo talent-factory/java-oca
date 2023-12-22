@@ -13,6 +13,11 @@ repositories {
 }
 
 dependencies {
+    // https://github.com/gluonhq/rich-text-area
+    implementation("com.gluonhq:rich-text-area:1.1.1")
+    implementation("org.kordamp.ikonli:ikonli-javafx:12.3.1")
+    implementation("org.kordamp.ikonli:ikonli-lineawesome-pack:12.3.1")
+
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
 
     implementation 'com.googlecode.soundlibs:tritonus-share:0.3.7.4'
@@ -54,7 +59,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 javafx {
-    version = '17'
+    version = '20'
     modules = ['javafx.controls', 'javafx.fxml', 'javafx.media']
 }
 
@@ -63,7 +68,6 @@ test {
 }
 
 allprojects {
-
     gradle.projectsEvaluated {
         tasks.withType(JavaCompile).tap {
             configureEach {
