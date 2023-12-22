@@ -158,6 +158,7 @@ public class TicTacToeController {
             btn.getStyleClass().remove("winning-button");
         });
 
+        Strategy strategy = new Strategy(gameBoard);
         setMenuVisible(true);
         gameOver = false;
     }
@@ -179,7 +180,8 @@ public class TicTacToeController {
      * Then it switches the player to the user.
      */
     private void computersTurn() {
-        Button emptyButton = getRandomEmptyButton();
+        Strategy strategy = new Strategy(gameBoard);
+        Button emptyButton = strategy.computerPlay(); //getRandomEmptyButton();
         if (emptyButton != null) {
             emptyButton.setText("O");
             player = Player.USER;
