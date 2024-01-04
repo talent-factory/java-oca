@@ -91,7 +91,7 @@ public class Simulator {
     public void simuliere(int schritte) {
         for (int schritt = 1; schritt <= schritte && ansicht.istAktiv(feld); schritt++) {
             simuliereEinenSchritt();
-            //verzoegern(60);  //auskommentieren f�r langsameren Ablauf
+            verzoegern(100);
         }
     }
 
