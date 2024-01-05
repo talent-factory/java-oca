@@ -132,6 +132,13 @@ public class MineSweeper extends Application {
     private void handleAction(ActionEvent event) {
         Button node = (Button) event.getSource();
         Field field = fields.get(node);
+
+        // Falls das Feld bereits besucht wurde, sind keine Aktionen notwendig
+        if (field.revealed) {
+            return;
+        }
+
+        field.revealed = true;
         if (DEBUG) {
             System.out.format("Feld [%2d,%2d], Mine=%b, Nachbarn=%d%n", field.row, field.col, field.mine, field.neighbours);
         }
