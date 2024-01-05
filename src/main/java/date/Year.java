@@ -8,7 +8,7 @@ public class Year {
     private int year;
 
     /**
-     * Erstellen eines neuen Jahr Objektes, wobei ein Jahr im Bereich
+     * Erstellen eines Jahr Objektes, wobei ein Jahr im Bereich
      * 1900 - 2020 liegen muss.
      *
      * @param year Jahreszahl
