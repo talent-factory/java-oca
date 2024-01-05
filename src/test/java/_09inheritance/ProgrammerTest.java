@@ -38,10 +38,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class ProgrammerTest {
 
     private Programmer student;
+    LocalDate date = LocalDate.parse("2000-01-01");
 
     @BeforeEach
     void setUp() {
-        student = new Programmer("Daniel", "Senften", LocalDate.parse("2000-01-01"));
+        student = new Programmer("Daniel", "Senften", date);
     }
 
     @Test
@@ -52,7 +53,8 @@ class ProgrammerTest {
 
     @Test
     void testAge() {
-        assertEquals(23, student.getAge());
+        int delta = LocalDate.now().getYear() - date.getYear();
+        assertEquals(delta, student.getAge());
     }
 
     @Test
