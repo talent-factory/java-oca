@@ -44,12 +44,12 @@ import java.util.Random;
  * It contains methods to initialize the game board, handle user actions, and manage the game state.
  * <p>
  * The game board is represented by a grid of buttons that the user can click to reveal fields.
- * Each field can either contain a mine or be empty. Fields with mines will cause the game to end if revealed,
+ * Each field can either contain a {@code mine} or be empty. Fields with mines will cause the game to end if revealed,
  * while empty fields will display the number of neighboring mines when revealed.
  * <p>
  * The MineSweeper class also provides a debugging option to display mines on the game board,
  * as well as a static inner class Field that represents an individual field on the game board.
- * Each Field object contains information about whether it is a mine, the number of neighboring mines,
+ * Each Field object contains information about whether it is a {@code mine}, the number of neighboring mines,
  * and whether it has been revealed.
  *
  * @see <a href="https://de.wikipedia.org/wiki/Minesweeper">Wikipedia</a>
@@ -141,10 +141,9 @@ public class MineSweeper extends Application {
      */
     private void initNeighbours() {
 
+        // Hilfsarray für das Zählen der Nachbarn.
         Field[][] array = new Field[SIZE][SIZE];
-        fields.forEach((button, field) -> {
-            array[field.row][field.col] = field;
-        });
+        fields.forEach((button, field) -> array[field.row][field.col] = field);
 
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
@@ -185,7 +184,7 @@ public class MineSweeper extends Application {
      * <p>
      * This method iterates over the fields in the game and randomly sets the {@code mine} variable
      * of each field to 1 if a random number between 0 and 100 is less than {@code MINES}.
-     * Additionally, if the {@code DEBUG} flag is set to true, it sets the graphic of each field with a mine
+     * Additionally, if the {@code DEBUG} flag is set to true, it sets the graphic of each field with a {@code mine}
      * to a bomb image.
      */
     private void placeMines() {
@@ -206,16 +205,17 @@ public class MineSweeper extends Application {
     /**
      * Represents a single field in a game board.
      * Each field has a graphical representation on the UI,
-     * as well as information about whether it is a mine,
+     * as well as information about whether it is a {@code mine},
      * the number of neighboring mines, and whether it has been revealed.
      * <p>
      * The field is represented by a Button object on the UI.
-     * The minefield can be set using the 'mine' variable, with a value of 1 indicating that the field is a mine.
-     * The number of neighboring mines can be set using the 'neighbours' variable.
+     * The minefield can be set using the {@code mine}' variable, with a value of 1 indicating that the field is a {@code mine}.
+     * The number of neighboring mines can be set using the {@code neighbours} variable.
      * The 'revealed' variable indicates whether the field has been visited.
      * <p>
      * The coordinates of the field on the game board are represented by the 'row' and 'col' variables.
      */
+    @SuppressWarnings("unused")
     private static class Field {
         Button node;      // Darzstellender Knoten auf dem UI
         int mine;         // 1, falls dies eine Mine darstellt
