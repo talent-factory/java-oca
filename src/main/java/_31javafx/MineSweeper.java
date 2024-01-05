@@ -130,7 +130,9 @@ public class MineSweeper extends Application {
     private void handleAction(ActionEvent event) {
         Button node = (Button) event.getSource();
         Field field = fields.get(node);
-        System.out.format("Feld [%2d,%2d] wurde gedrückt.%n", field.row, field.col);
+        if (DEBUG) {
+            System.out.format("Feld [%2d,%2d], Mine=%b, Nachbarn=%d%n", field.row, field.col, field.mine, field.neighbours);
+        }
 
         // TODO An dieser Stelle muss die Spiellogik eingebaut werden.
     }
@@ -155,7 +157,7 @@ public class MineSweeper extends Application {
                         getMineCount(array, row + 1, col - 1) +
                         getMineCount(array, row + 1, col) +
                         getMineCount(array, row + 1, col + 1);
-                if (array[row][col].mine != 1 && DEBUG) {
+                if (!array[row][col].mine && DEBUG) {
                     array[row][col].node.setText("" + array[row][col].neighbours);
                 }
             }
@@ -173,7 +175,7 @@ public class MineSweeper extends Application {
     private int getMineCount(Field[][] array, int row, int col) {
         int count = 0;
         try {
-            count = array[row][col].mine;
+            count = (array[row][col].mine) ? 1 : 0;
         } catch (ArrayIndexOutOfBoundsException ignored) {
         }
         return count;
@@ -192,7 +194,7 @@ public class MineSweeper extends Application {
 
         fields.forEach((button, field) -> {
             if (random.nextInt(100) < MINES) {
-                field.mine = 1;
+                field.mine = true;
                 if (DEBUG) {
                     Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("bomb.png")));
                     ImageView imageView = new ImageView(image);
@@ -218,7 +220,7 @@ public class MineSweeper extends Application {
     @SuppressWarnings("unused")
     private static class Field {
         Button node;      // Darzstellender Knoten auf dem UI
-        int mine;         // 1, falls dies eine Mine darstellt
+        boolean mine;     // True, falls dies Feld mit einer Mine belegt ist
         int neighbours;   // Anzahl Minen in der Nachbarschaft
         boolean revealed; // Der Knoten wurde bereits besucht
 
