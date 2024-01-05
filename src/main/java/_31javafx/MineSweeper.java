@@ -65,6 +65,7 @@ public class MineSweeper extends Application {
     // Grösse unseres Spielfeldes (n x n)
     private final int SIZE = 15;
     private final Map<Button, Field> fields = new HashMap<>();
+    private final Field[][] fieldArray = new Field[SIZE][SIZE];
 
 
     /**
@@ -113,6 +114,7 @@ public class MineSweeper extends Application {
                 field.node = node;
 
                 fields.put(node, field);
+                fieldArray[row][col] = field;
 
                 grid.add(node, col, row); // Hinzufügen des Textfelds zum Grid
             }
@@ -145,22 +147,18 @@ public class MineSweeper extends Application {
      */
     private void initNeighbours() {
 
-        // Hilfsarray für das Zählen der Nachbarn.
-        Field[][] array = new Field[SIZE][SIZE];
-        fields.forEach((button, field) -> array[field.row][field.col] = field);
-
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
-                array[row][col].neighbours = getMineCount(array, row - 1, col - 1) +
-                        getMineCount(array, row - 1, col) +
-                        getMineCount(array, row - 1, col + 1) +
-                        getMineCount(array, row, col - 1) +
-                        getMineCount(array, row, col + 1) +
-                        getMineCount(array, row + 1, col - 1) +
-                        getMineCount(array, row + 1, col) +
-                        getMineCount(array, row + 1, col + 1);
-                if (!array[row][col].mine && DEBUG) {
-                    array[row][col].node.setText("" + array[row][col].neighbours);
+                fieldArray[row][col].neighbours = getMineCount(fieldArray, row - 1, col - 1) +
+                        getMineCount(fieldArray, row - 1, col) +
+                        getMineCount(fieldArray, row - 1, col + 1) +
+                        getMineCount(fieldArray, row, col - 1) +
+                        getMineCount(fieldArray, row, col + 1) +
+                        getMineCount(fieldArray, row + 1, col - 1) +
+                        getMineCount(fieldArray, row + 1, col) +
+                        getMineCount(fieldArray, row + 1, col + 1);
+                if (!fieldArray[row][col].mine && DEBUG) {
+                    fieldArray[row][col].node.setText("" + fieldArray[row][col].neighbours);
                 }
             }
         }
