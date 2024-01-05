@@ -138,14 +138,74 @@ public class MineSweeper extends Application {
             return;
         }
 
-        field.revealed = true;
         if (DEBUG) {
             System.out.format("Feld [%2d,%2d], Mine=%b, Nachbarn=%d%n", field.row, field.col, field.mine, field.neighbours);
         }
 
+        // Wir haben eine 💣 erwischt
         if (field.mine) {
             System.exit(0);
         }
+
+        // `0` Felder können alle aufgedeckt werden.
+        if (field.neighbours == 0) {
+            revealRecursively(field);
+            return;
+        }
+
+        field.revealed = true;
+        field.node.setText("" + field.neighbours);
+
+        if (DEBUG) {
+            field.node.setStyle("-fx-background-color: yellow;");
+        }
+    }
+
+    /**
+     * Recursively reveals fields and their neighbors.
+     * <p>
+     * If the given field is null or already revealed, the method returns without further action.
+     * If the given field has no neighboring mines, it gets revealed and its neighbors are recursively revealed as well.
+     *
+     * @param field the field to reveal
+     */
+    private void revealRecursively(Field field) {
+
+        if (field == null || field.revealed) {
+            return;
+        }
+
+        if (field.neighbours == 0) {
+
+            field.revealed = true;
+            field.node.setText("");
+            field.node.setStyle("-fx-background-color: lightgray;");
+
+            revealRecursively(getField(field.row - 1, field.col - 1));
+            revealRecursively(getField(field.row - 1, field.col));
+            revealRecursively(getField(field.row - 1, field.col + 1));
+            revealRecursively(getField(field.row, field.col - 1));
+            revealRecursively(getField(field.row, field.col + 1));
+            revealRecursively(getField(field.row + 1, field.col - 1));
+            revealRecursively(getField(field.row + 1, field.col));
+            revealRecursively(getField(field.row + 1, field.col + 1));
+        }
+    }
+
+    /**
+     * Retrieves the Field object at the specified row and column.
+     *
+     * @param row the row index of the field
+     * @param col the column index of the field
+     * @return the Field object at the specified row and column, or null if the row and column are out of bounds
+     */
+    private Field getField(int row, int col) {
+        Field field = null;
+        try {
+            field = fieldArray[row][col];
+        } catch (ArrayIndexOutOfBoundsException ignored) {
+        }
+        return field;
     }
 
     /**
@@ -156,14 +216,7 @@ public class MineSweeper extends Application {
 
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
-                fieldArray[row][col].neighbours = getMineCount(fieldArray, row - 1, col - 1) +
-                        getMineCount(fieldArray, row - 1, col) +
-                        getMineCount(fieldArray, row - 1, col + 1) +
-                        getMineCount(fieldArray, row, col - 1) +
-                        getMineCount(fieldArray, row, col + 1) +
-                        getMineCount(fieldArray, row + 1, col - 1) +
-                        getMineCount(fieldArray, row + 1, col) +
-                        getMineCount(fieldArray, row + 1, col + 1);
+                fieldArray[row][col].neighbours = getNeighbours(row, col);
                 if (!fieldArray[row][col].mine && DEBUG) {
                     fieldArray[row][col].node.setText("" + fieldArray[row][col].neighbours);
                 }
@@ -172,17 +225,34 @@ public class MineSweeper extends Application {
     }
 
     /**
+     * Computes the number of neighboring cells that contain a {@code mine}.
+     *
+     * @param row the row index of the cell
+     * @param col the column index of the cell
+     * @return the number of neighboring cells that contain a {@code mine}
+     */
+    private int getNeighbours(int row, int col) {
+        return getMineCount(row - 1, col - 1) +
+                getMineCount(row - 1, col) +
+                getMineCount(row - 1, col + 1) +
+                getMineCount(row, col - 1) +
+                getMineCount(row, col + 1) +
+                getMineCount(row + 1, col - 1) +
+                getMineCount(row + 1, col) +
+                getMineCount(row + 1, col + 1);
+    }
+
+    /**
      * Returns the number of mines in the specified field of the given array.
      *
-     * @param array the 2-dimensional array of fields
-     * @param row   the row index of the field
-     * @param col   the column index of the field
+     * @param row the row index of the field
+     * @param col the column index of the field
      * @return the number of mines in the specified field, or 0 if the field is out of bounds
      */
-    private int getMineCount(Field[][] array, int row, int col) {
+    private int getMineCount(int row, int col) {
         int count = 0;
         try {
-            count = (array[row][col].mine) ? 1 : 0;
+            count = (fieldArray[row][col].mine) ? 1 : 0;
         } catch (ArrayIndexOutOfBoundsException ignored) {
         }
         return count;
@@ -224,14 +294,13 @@ public class MineSweeper extends Application {
      * <p>
      * The coordinates of the field on the game board are represented by the 'row' and 'col' variables.
      */
-    @SuppressWarnings("unused")
     private static class Field {
         Button node;      // Darzstellender Knoten auf dem UI
         boolean mine;     // True, falls dies Feld mit einer Mine belegt ist
         int neighbours;   // Anzahl Minen in der Nachbarschaft
         boolean revealed; // Der Knoten wurde bereits besucht
 
-        int row, col;
+        final int row, col;
 
         public Field(int row, int col) {
             this.row = row;
