@@ -134,7 +134,9 @@ public class MineSweeper extends Application {
             System.out.format("Feld [%2d,%2d], Mine=%b, Nachbarn=%d%n", field.row, field.col, field.mine, field.neighbours);
         }
 
-        // TODO An dieser Stelle muss die Spiellogik eingebaut werden.
+        if (field.mine) {
+            System.exit(0);
+        }
     }
 
     /**
