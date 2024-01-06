@@ -64,20 +64,29 @@ public class Maze extends Application implements Runnable {
      * a solution, and by emptyCode if it has not yet been explored.
      */
     int[][] maze;
-    Canvas canvas;      // the canvas where the maze is drawn and which fills the whole window
-    GraphicsContext g;  // graphics context for drawing on the canvas
+
+    Canvas canvas;          // the canvas where the maze is drawn and which fills the whole window
+    GraphicsContext g;      // graphics context for drawing on the canvas
     Color[] color;          // colors associated with the preceding 5 constants;
+
     int rows = 31;          // number of rows of cells in maze, including a wall around edges
     int columns = 41;       // number of columns of cells in maze, including a wall around edges
     int blockSize = 12;     // size of each cell
     int sleepTime = 4000;   // wait time after solving one maze before making another, in milliseconds
-    int speedSleep = 20;    // short delay between steps in making and solving maze
+    int speedSleep = 40;    // short delay between steps in making and solving maze
 
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Sets up the application by creating a maze and displaying it on the stage.
+     *
+     * @param stage the primary stage for this application, onto which the application scene can be set.
+     *              Applications may create other stages, if needed, but they will not be primary stages.
+     */
     public void start(Stage stage) {
+
         color = new Color[]{
                 Color.rgb(200, 0, 0),
                 Color.rgb(200, 0, 0),
@@ -85,6 +94,7 @@ public class Maze extends Application implements Runnable {
                 Color.WHITE,
                 Color.rgb(200, 200, 200)
         };
+
         maze = new int[rows][columns];
         canvas = new Canvas(columns * blockSize, rows * blockSize);
         g = canvas.getGraphicsContext2D();
@@ -92,10 +102,12 @@ public class Maze extends Application implements Runnable {
         g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
         Pane root = new Pane(canvas);
         Scene scene = new Scene(root);
+
         stage.setScene(scene);
         stage.setResizable(false);
         stage.setTitle("Maze Generator/Solve");
         stage.show();
+
         Thread runner = new Thread(this);
         runner.setDaemon(true);  // so thread will not stop program from ending
         runner.start();
@@ -123,20 +135,24 @@ public class Maze extends Application implements Runnable {
      */
     @SuppressWarnings({"BusyWait", "InfiniteLoopStatement"})
     public void run() {
+
         while (true) {
             try {
                 Thread.sleep(1000);
             } // wait a bit before starting
             catch (InterruptedException ignored) {
             }
+
             makeMaze();
             solveMaze(1, 1);
+
             synchronized (this) {
                 try {
                     wait(sleepTime);
                 } catch (InterruptedException ignored) {
                 }
             }
+
             Platform.runLater(() -> {
                 g.setFill(color[backgroundCode]);
                 g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -152,14 +168,18 @@ public class Maze extends Application implements Runnable {
      * in the maze, then tear it down.  Otherwise, leave it in place.
      */
     void makeMaze() {
+
         int i, j;
         int emptyCt = 0; // number of rooms
         int wallCt = 0;  // number of walls
+
         int[] wallrow = new int[(rows * columns) / 2];  // position of walls between rooms
         int[] wallcol = new int[(rows * columns) / 2];
+
         for (i = 0; i < rows; i++)  // start with everything being a wall
             for (j = 0; j < columns; j++)
                 maze[i][j] = wallCode;
+
         for (i = 1; i < rows - 1; i += 2) { // make a grid of empty rooms
             for (j = 1; j < columns - 1; j += 2) {
                 emptyCt++;
@@ -176,6 +196,7 @@ public class Maze extends Application implements Runnable {
                 }
             }
         }
+
         Platform.runLater(() -> {
             g.setFill(color[emptyCode]);
             for (int r = 0; r < rows; r++) {
@@ -185,12 +206,14 @@ public class Maze extends Application implements Runnable {
                 }
             }
         });
+
         synchronized (this) {
             try {
                 wait(1000);
             } catch (InterruptedException ignored) {
             }
         }
+
         int r;
         for (i = wallCt - 1; i > 0; i--) {
             r = (int) (Math.random() * i);  // choose a wall randomly and maybe tear it down
@@ -198,10 +221,12 @@ public class Maze extends Application implements Runnable {
             wallrow[r] = wallrow[i];
             wallcol[r] = wallcol[i];
         }
+
         for (i = 1; i < rows - 1; i++)  // replace negative values in maze[][] with emptyCode
             for (j = 1; j < columns - 1; j++)
                 if (maze[i][j] < 0)
                     maze[i][j] = emptyCode;
+
         synchronized (this) {
             try {
                 wait(1000);
@@ -228,7 +253,7 @@ public class Maze extends Application implements Runnable {
             synchronized (this) {
                 try {
                     wait(speedSleep);
-                } catch (InterruptedException ignored) {
+                } catch (InterruptedException ignore) {
                 }
             }
         } else if (row % 2 == 0 && maze[row - 1][col] != maze[row + 1][col]) {
@@ -239,7 +264,7 @@ public class Maze extends Application implements Runnable {
             synchronized (this) {
                 try {
                     wait(speedSleep);
-                } catch (InterruptedException ignored) {
+                } catch (InterruptedException ignore) {
                 }
             }
         }
@@ -273,7 +298,7 @@ public class Maze extends Application implements Runnable {
                 return true;  // path has reached goal
             try {
                 Thread.sleep(speedSleep);
-            } catch (InterruptedException ignored) {
+            } catch (InterruptedException ignore) {
             }
             if (solveMaze(row - 1, col) ||     // try to solve maze by extending a path
                     solveMaze(row, col - 1) ||     //    in each possible direction
@@ -286,7 +311,7 @@ public class Maze extends Application implements Runnable {
             synchronized (this) {
                 try {
                     wait(speedSleep);
-                } catch (InterruptedException ignored) {
+                } catch (InterruptedException ignore) {
                 }
             }
         }
