@@ -1,0 +1,26 @@
+\documentclass{article}
+
+\RequirePackage{amsmath}
+\RequirePackage{algorithm}
+\RequirePackage[]{algpseudocodex}
+
+\begin{document}
+    \begin{algorithm}
+        \caption{Randomized Depth-First-Search}\label{alg:dfs}
+        \begin{algorithmic}[1]
+            \Procedure{createMaze}{}
+                \State $\textit{startVertex} \gets \textit{Vertex(0,0)}$
+                \State \Call{randomizedDFS}{startVertex}
+            \EndProcedure
+            \Procedure{randomizedDFS}{vertex}
+                \State \Call{markVisited}{vertex}
+                \State $\textit{nextVertex} \gets \Call{randomUnvisitedNeighbour}{vertex}$
+                \While{nextVertex != null}
+                    \State \Call{connectCells}{vertex, nextVertex}
+                    \State \Call{randomizedDFS}{nextVertex}
+                    \State $\textit{nextVertex} \gets \Call{randomUnvisitedNeighbour}{vertex}$
+                \EndWhile
+            \EndProcedure
+        \end{algorithmic}
+    \end{algorithm}
+\end{document}
