@@ -32,7 +32,7 @@ import static maze.model.Cell.Type.PASSAGE;
  * ██████  ██
  * </pre>
  * <p>
- * Internally, it it creates a tree of edges between cells in a square
+ * Internally, it is creating a tree of edges between cells in a square
  * of doubly decreased size such that all cells are in the one
  * <a href="https://en.wikipedia.org/wiki/Component_(graph_theory)">
  * connected component</a>.
@@ -43,11 +43,11 @@ import static maze.model.Cell.Type.PASSAGE;
  * Initially, there is a set of all possible edges in the small grid.
  * On each step of the algorithm it removes one of the edges such
  * that an edge connects two distinct connected components.
- * At the end, each cell is connected to the others in a one way.
+ * In the end, each cell is connected to the others in a one way.
  * <p>
  * For example, ({@code width = 9} and {@code height = 9}) were given.
  * It corresponds with the following maze where the entrance, the exit
- * and an every second cell are passages while others are walls:
+ * and every second cell are passages while others are walls:
  * <pre>
  * ██  ██████████████
  * ██  ██  ██  ██  ██
@@ -60,7 +60,7 @@ import static maze.model.Cell.Type.PASSAGE;
  * ██████████████  ██
  * </pre>
  * It is needed to connect these passages to make a simply connected
- * maze. After the size is decreased grid turns into the following
+ * maze. After the size is decreased, the grid turns into the following
  * imaginary form in terms of edges:
  * <pre>
  *    _____
@@ -101,12 +101,12 @@ public class PassageTree {
     /**
      * The height of the maze in an imaginary edge form.
      */
-    private int height;
+    private final int height;
 
     /**
      * The width of the maze in an imaginary edge form.
      */
-    private int width;
+    private final int width;
 
     /**
      * Creates a new imaginary edge form
@@ -177,7 +177,7 @@ public class PassageTree {
      * <a href="https://en.wikipedia.org/wiki/Maze_generation_algorithm#Randomized_Kruskal's_algorithm">
      * Randomized Kruskal's algorithm</a> implementation.
      * <p>
-     * On each step of the algorithm an edge is added to the list
+     * On each step of the algorithm, an edge is added to the list
      * only if it connects two disjoint subsets.
      *
      * @param edges a randomized list of all edges
@@ -206,7 +206,7 @@ public class PassageTree {
 
     /**
      * Scales and converts edges in an imaginary edge form to the cells
-     * which connect passages in a original form.
+     * which connect passages in an original form.
      *
      * @param spanningTree a random list of edges that connect passages
      * @return a list of cells that connect passages
@@ -238,9 +238,9 @@ public class PassageTree {
 
     /**
      * Given the coordinates of two cells that compose an edge in
-     * an imaginary edge form, it scales and transforms them to
+     * an imaginary-edge form, it scales and transforms them to
      * the coordinates of the cell that connect passages in an
-     * original form. Returns a passage cell with this coordinates.
+     * original form. Returns a passage cell with these coordinates.
      *
      * @param first  one edge ending
      * @param second another edge ending

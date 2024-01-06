@@ -1,9 +1,11 @@
 package maze.model;
 
+import lombok.Getter;
+
 import java.util.Objects;
 
 /**
- * This class stores an information about the particular cell in a grid.
+ * This class stores information about the particular cell in a grid.
  *
  * @author Philipp Malkovsky
  */
@@ -12,10 +14,12 @@ public class Cell {
     /**
      * The vertical coordinate of this cell in a grid.
      */
+    @Getter
     private final int row;
     /**
      * The horizontal coordinate of this cell in a grid.
      */
+    @Getter
     private final int column;
     /**
      * The type of this cell: a passage, a wall or an escape.
@@ -26,14 +30,6 @@ public class Cell {
         this.row = row;
         this.column = column;
         this.type = type;
-    }
-
-    public int getRow() {
-        return row;
-    }
-
-    public int getColumn() {
-        return column;
     }
 
     public boolean isPassage() {
@@ -73,7 +69,7 @@ public class Cell {
     }
 
     /**
-     * Cell can be either a passage, a wall
+     * The Cell can be either a passage, a wall
      * or be a part of an escape path.
      */
     public enum Type {
