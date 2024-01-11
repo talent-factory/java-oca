@@ -190,6 +190,14 @@ public class MineSweeper extends Application {
             revealRecursively(getField(field.row + 1, field.col));
             revealRecursively(getField(field.row + 1, field.col + 1));
         }
+
+        field.revealed = true;
+        if (field.neighbours != 0) {
+            field.node.setText("" + field.neighbours);
+            if (DEBUG) {
+                field.node.setStyle("-fx-background-color: yellow;");
+            }
+        }
     }
 
     /**
