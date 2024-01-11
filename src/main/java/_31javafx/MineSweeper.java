@@ -303,12 +303,11 @@ public class MineSweeper extends Application {
      * The coordinates of the field on the game board are represented by the 'row' and 'col' variables.
      */
     private static class Field {
+        final int row, col;
         Button node;      // Darzstellender Knoten auf dem UI
         boolean mine;     // True, falls dies Feld mit einer Mine belegt ist
         int neighbours;   // Anzahl Minen in der Nachbarschaft
         boolean revealed; // Der Knoten wurde bereits besucht
-
-        final int row, col;
 
         public Field(int row, int col) {
             this.row = row;
