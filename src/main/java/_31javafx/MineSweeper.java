@@ -63,9 +63,9 @@ public class MineSweeper extends Application {
     private static final int MINES = 20;
 
     // Grösse unseres Spielfeldes (n x n)
-    private final int SIZE = 15;
-    private final Map<Button, Field> fields = new HashMap<>();
-    private final Field[][] fieldArray = new Field[SIZE][SIZE];
+    final int SIZE = 15;
+    final Map<Button, Field> fields = new HashMap<>();
+    final Field[][] fieldArray = new Field[SIZE][SIZE];
 
 
     /**
@@ -100,7 +100,7 @@ public class MineSweeper extends Application {
      *
      * @param grid the GridPane to initialize the fields in
      */
-    private void initFields(GridPane grid) {
+    void initFields(GridPane grid) {
 
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
@@ -207,7 +207,7 @@ public class MineSweeper extends Application {
      * @param col the column index of the field
      * @return the Field object at the specified row and column, or null if the row and column are out of bounds
      */
-    private Field getField(int row, int col) {
+    Field getField(int row, int col) {
         Field field = null;
         try {
             field = fieldArray[row][col];
@@ -289,29 +289,4 @@ public class MineSweeper extends Application {
         });
     }
 
-    /**
-     * Represents a single field in a game board.
-     * Each field has a graphical representation on the UI,
-     * as well as information about whether it is a {@code mine},
-     * the number of neighboring mines, and whether it has been revealed.
-     * <p>
-     * The field is represented by a Button object on the UI.
-     * The minefield can be set using the {@code mine}' variable, with a value of 1 indicating that the field is a {@code mine}.
-     * The number of neighboring mines can be set using the {@code neighbours} variable.
-     * The 'revealed' variable indicates whether the field has been visited.
-     * <p>
-     * The coordinates of the field on the game board are represented by the 'row' and 'col' variables.
-     */
-    private static class Field {
-        final int row, col;
-        Button node;      // Darzstellender Knoten auf dem UI
-        boolean mine;     // True, falls dies Feld mit einer Mine belegt ist
-        int neighbours;   // Anzahl Minen in der Nachbarschaft
-        boolean revealed; // Der Knoten wurde bereits besucht
-
-        public Field(int row, int col) {
-            this.row = row;
-            this.col = col;
-        }
-    }
 }
