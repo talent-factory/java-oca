@@ -40,9 +40,8 @@ import javafx.scene.control.Button;
  * <p>
  * The coordinates of the field on the game board are represented by the 'row' and 'col' variables.
  */
-class Field {
+class Field extends Button {
     final int row, col;
-    Button node;      // Darzstellender Knoten auf dem UI
     boolean mine;     // True, falls dies Feld mit einer Mine belegt ist
     int neighbours;   // Anzahl Minen in der Nachbarschaft
     boolean revealed; // Der Knoten wurde bereits besucht

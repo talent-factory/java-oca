@@ -28,14 +28,11 @@ package _31javafx;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
 
@@ -64,7 +61,6 @@ public class MineSweeper extends Application {
 
     // Grösse unseres Spielfeldes (n x n)
     final int SIZE = 15;
-    final Map<Button, Field> fields = new HashMap<>();
     final Field[][] fieldArray = new Field[SIZE][SIZE];
 
 
@@ -100,23 +96,18 @@ public class MineSweeper extends Application {
      *
      * @param grid the GridPane to initialize the fields in
      */
-    void initFields(GridPane grid) {
+    private void initFields(GridPane grid) {
 
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
 
-                Button node = new Button();
-                node.setMinWidth(30);  // Setzt die Breite des Buttons auf 30
-                node.setMinHeight(30); // Setzt die Höhe des Buttons auf 30
-                node.setOnAction(this::handleAction);
-
                 Field field = new Field(row, col);
-                field.node = node;
+                field.setMinWidth(30);  // Setzt die Breite des Buttons auf 30
+                field.setMinHeight(30); // Setzt die Höhe des Buttons auf 30
+                field.setOnAction(this::handleAction);
 
-                fields.put(node, field);
                 fieldArray[row][col] = field;
-
-                grid.add(node, col, row); // Hinzufügen des Textfelds zum Grid
+                grid.add(field, col, row); // Hinzufügen des Textfelds zum Grid
             }
         }
 
@@ -130,8 +121,7 @@ public class MineSweeper extends Application {
      * @param event the ActionEvent triggered by the button
      */
     private void handleAction(ActionEvent event) {
-        Button node = (Button) event.getSource();
-        Field field = fields.get(node);
+        Field field = (Field) event.getSource();
 
         // Falls das Feld bereits besucht wurde, sind keine Aktionen notwendig
         if (field.revealed) {
@@ -154,10 +144,10 @@ public class MineSweeper extends Application {
         }
 
         field.revealed = true;
-        field.node.setText("" + field.neighbours);
+        field.setText("" + field.neighbours);
 
         if (DEBUG) {
-            field.node.setStyle("-fx-background-color: yellow;");
+            field.setStyle("-fx-background-color: yellow;");
         }
     }
 
@@ -178,8 +168,8 @@ public class MineSweeper extends Application {
         if (field.neighbours == 0) {
 
             field.revealed = true;
-            field.node.setText("");
-            field.node.setStyle("-fx-background-color: lightgray;");
+            field.setText("");
+            field.setStyle("-fx-background-color: lightgray;");
 
             revealRecursively(getField(field.row - 1, field.col - 1));
             revealRecursively(getField(field.row - 1, field.col));
@@ -193,9 +183,9 @@ public class MineSweeper extends Application {
 
         field.revealed = true;
         if (field.neighbours != 0) {
-            field.node.setText("" + field.neighbours);
+            field.setText("" + field.neighbours);
             if (DEBUG) {
-                field.node.setStyle("-fx-background-color: yellow;");
+                field.setStyle("-fx-background-color: yellow;");
             }
         }
     }
@@ -207,13 +197,9 @@ public class MineSweeper extends Application {
      * @param col the column index of the field
      * @return the Field object at the specified row and column, or null if the row and column are out of bounds
      */
-    Field getField(int row, int col) {
-        Field field = null;
-        try {
-            field = fieldArray[row][col];
-        } catch (ArrayIndexOutOfBoundsException ignored) {
-        }
-        return field;
+    private Field getField(int row, int col) {
+        if (!isValidIndex(row, col)) return null;
+        return fieldArray[row][col];
     }
 
     /**
@@ -226,7 +212,7 @@ public class MineSweeper extends Application {
             for (int col = 0; col < SIZE; col++) {
                 fieldArray[row][col].neighbours = getNeighbours(row, col);
                 if (!fieldArray[row][col].mine && DEBUG) {
-                    fieldArray[row][col].node.setText("" + fieldArray[row][col].neighbours);
+                    fieldArray[row][col].setText("" + fieldArray[row][col].neighbours);
                 }
             }
         }
@@ -258,12 +244,18 @@ public class MineSweeper extends Application {
      * @return the number of mines in the specified field, or 0 if the field is out of bounds
      */
     private int getMineCount(int row, int col) {
-        int count = 0;
-        try {
-            count = (fieldArray[row][col].mine) ? 1 : 0;
-        } catch (ArrayIndexOutOfBoundsException ignored) {
-        }
-        return count;
+        return isValidIndex(row, col) && fieldArray[row][col].mine ? 1 : 0;
+    }
+
+    /**
+     * Checks if the given row and column index is valid for the game board.
+     *
+     * @param row the row index to check
+     * @param col the column index to check
+     * @return {@code true} if the row and column index are valid, {@code false} otherwise
+     */
+    private boolean isValidIndex(int row, int col) {
+        return row >= 0 && row < SIZE && col >= 0 && col < SIZE;
     }
 
     /**
@@ -277,16 +269,20 @@ public class MineSweeper extends Application {
     private void placeMines() {
         Random random = new Random();
 
-        fields.forEach((button, field) -> {
-            if (random.nextInt(100) < MINES) {
-                field.mine = true;
-                if (DEBUG) {
-                    Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("bomb.png")));
-                    ImageView imageView = new ImageView(image);
-                    field.node.setGraphic(imageView);
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
+
+                if (random.nextInt(100) < MINES) {
+                    Field field = fieldArray[row][col];
+                    field.mine = true;
+                    if (DEBUG) {
+                        Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("bomb.png")));
+                        ImageView imageView = new ImageView(image);
+                        field.setGraphic(imageView);
+                    }
                 }
             }
-        });
+        }
     }
 
 }
