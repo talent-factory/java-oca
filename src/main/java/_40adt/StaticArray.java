@@ -33,12 +33,35 @@ import java.util.Iterator;
 @SuppressWarnings("unchecked")
 public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
 
-    private Object[] array;
+    Object[] array;
     private int currentIndex = 0;
 
+    /**
+     * Constructs a StaticArray with the specified initial size.
+     *
+     * @param initialSize the initial size of the array
+     * @throws IllegalArgumentException if the initial size is less than or equal to 0
+     */
     public StaticArray(int initialSize) {
         if (initialSize <= 0) throw new IllegalArgumentException("initialSize must be geater than 0");
         array = new Object[initialSize];
+    }
+
+
+    /**
+     * Creates a new StaticArray with the default initial size of 10.
+     */
+    public StaticArray() {
+        this(10);
+    }
+
+    /**
+     * Returns the length of the array. Will be used by testclasse only.
+     *
+     * @return the length of the array.
+     */
+    int getLength() {
+        return array.length;
     }
 
     public T remove(int position) {

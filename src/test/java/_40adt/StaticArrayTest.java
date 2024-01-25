@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2022 Daniel Senften
+ * Copyright (©) 2024. Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,23 +25,32 @@
 
 package _40adt;
 
-import _09inheritance.Person;
-import _09inheritance.Programmer;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class Main {
+class StaticArrayTest {
 
-    public static void main(String[] args) {
+    private StaticArray<String> array;
 
-        Buffer<Person> list = new RingBuffer<>();
-
-
-        list.add(Person.builder().firstName("Anna").lastName("Senften").build());
-        list.add(Programmer.builder().firstName("Daniel").lastName("Senften").build());
-
-        for (Person person : list) {
-            System.out.println(person);
-        }
+    @BeforeEach
+    void setup() {
+        array = new StaticArray<>(3);
     }
+
+
+    @Test
+    void testArraySize() {
+        assertEquals(3, array.getLength());
+    }
+
+    @Test
+    void testAddElements() {
+        assertEquals(0, array.size());
+        array.add("A");
+        assertEquals(1, array.size());
+        assertEquals(3, array.getLength());
+    }
+
 }

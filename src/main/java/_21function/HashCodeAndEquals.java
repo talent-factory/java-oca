@@ -73,13 +73,13 @@ public class HashCodeAndEquals implements Serializable {
     }
 
     public int hashCode() {
-        return new HashCodeBuilder()
-                .append(id)
-                .append(title)
-                .append(author)
-                .toHashCode();
+//        return new HashCodeBuilder()
+//                .append(id)
+//                .append(title)
+//                .append(author)
+//                .toHashCode();
 
         // Or even use the simplest method using reflection below.
-        // return HashCodeBuilder.reflectionHashCode(this);
+        return HashCodeBuilder.reflectionHashCode(this);
     }
 }
