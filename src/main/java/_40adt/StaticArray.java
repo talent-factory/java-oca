@@ -105,6 +105,21 @@ public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
     @NotNull
     @Override
     public Iterator<T> iterator() {
-        return null;
+        return new StaticArrayIterator<T>();
+    }
+
+    private class StaticArrayIterator<T> implements Iterator<T>{
+
+        private int index = 0; // Aktuelle Position in unserem Array
+
+        @Override
+        public boolean hasNext() {
+            return currentIndex != index;
+        }
+
+        @Override
+        public T next() {
+            return (T) array[index++];
+        }
     }
 }

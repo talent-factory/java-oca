@@ -28,6 +28,9 @@ package _40adt;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Collection;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class StaticArrayTest {
@@ -48,9 +51,47 @@ class StaticArrayTest {
     @Test
     void testAddElements() {
         assertEquals(0, array.size());
+
         array.add("A");
         assertEquals(1, array.size());
         assertEquals(3, array.getLength());
+
+        assertTrue(array.contains("A"));
+        assertFalse(array.contains("B"));
+    }
+
+    @Test
+    void testMultipleElements() {
+        String[] strings = {"A", "B", "C"};
+        for (String element : strings) {
+            array.add(element);
+        }
+
+        for (String element : strings) {
+            String string = array.remove();
+            assertEquals(element, string);
+        }
+
+        assertFalse(array.contains("B"));
+        assertEquals(0, array.size());
+    }
+
+    @Test
+    void testRemoveElements() {
+        Collection<String> elements = List.of("A", "B", "C", "D");
+
+        array.addAll(elements);
+
+        assertEquals("B", array.remove(1));
+        assertEquals(3, array.size());
+
+        String[] newList = {"A", "C", "D"};
+        for (String element : newList) {
+            String string = array.remove();
+            assertEquals(element, string);
+        }
+
+        assertEquals(0, array.size());
     }
 
 }
