@@ -1,0 +1,87 @@
+/*
+ * Released under MIT License
+ *
+ * Copyright (©) 2024. Daniel Senften
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to
+ * do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+ * OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+package _40adt;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Iterator;
+
+//@SuppressWarnings("all")
+@SuppressWarnings("unchecked")
+public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
+
+    private Object[] array;
+    private int currentIndex = 0;
+
+    public StaticArray(int initialSize) {
+        if (initialSize <= 0) throw new IllegalArgumentException("initialSize must be geater than 0");
+        array = new Object[initialSize];
+    }
+
+    public T remove(int position) {
+        T value = (T) array[position];
+
+        for (int i = position; i < array.length - 1; i++) {
+            array[i] = array[i + 1];
+        }
+
+        if (position == array.length - 1) array[position] = null;
+
+        currentIndex--;
+        return value;
+    }
+
+    private void resizeArray() {
+        Object[] newArray = new Object[array.length * 2];
+
+        System.arraycopy(array, 0, newArray, 0, array.length);
+        array = newArray;
+    }
+
+    @Override
+    public void add(T element) {
+        if (currentIndex >= array.length) {
+            resizeArray();
+        }
+        array[currentIndex++] = element;
+    }
+
+    @Override
+    public T remove() {
+        return remove(0);
+    }
+
+    @Override
+    public int size() {
+        return currentIndex;
+    }
+
+    @NotNull
+    @Override
+    public Iterator<T> iterator() {
+        return null;
+    }
+}

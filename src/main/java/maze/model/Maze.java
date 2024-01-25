@@ -103,7 +103,7 @@ public class Maze {
      * 1 0 0 0 0 0 1
      * 1 1 1 1 1 0 1
      * </pre>
-     * (a serialized form)<br>
+     * (A serialized form)<br>
      * corresponds to
      * <pre>
      * ██  ██████████
@@ -112,7 +112,7 @@ public class Maze {
      * ██          ██
      * ██████████  ██
      * </pre>
-     * (a regular form)<br>
+     * (A regular form)<br>
      *
      * @param str a serialized maze representation
      * @return a new maze from a given string
@@ -133,16 +133,13 @@ public class Maze {
             }
             return new Maze(height, width, grid);
         } catch (Exception e) {
-            throw new IllegalArgumentException(
-                    "Cannot load the maze. " +
-                            "It has an invalid format"
-            );
+            throw new IllegalArgumentException("Cannot load the maze. It has an invalid format");
         }
     }
 
     /**
      * Converts 1 to the WALL and 0 to the PASSAGE.
-     * The path is not serialized so there are only 2 choices.
+     * The path is not serialized, so there are only 2 choices.
      *
      * @param val value to convert
      * @return converted WALL or PASSAGE
@@ -152,8 +149,8 @@ public class Maze {
     }
 
     /**
-     * Fills the cells of the new maze such that the maze becomes
-     * simply connected, i.e. containing no loops and no detached walls.
+     * Fills the cells with the new maze such that the maze becomes
+     * simply connected, i.e., containing no loops and no detached walls.
      */
     private void fillGrid() {
         fillAlternately();
@@ -254,7 +251,7 @@ public class Maze {
     }
 
     /**
-     * Puts entrance and exit passages to upper left and lower right
+     * Puts entrance and exit passages to the upper left and lower right
      * corners. For example:
      * <pre>
      * ████████████
