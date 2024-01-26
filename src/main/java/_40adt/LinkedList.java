@@ -1,12 +1,18 @@
 package _40adt;
 
 import lombok.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
 
-@SuppressWarnings("unchecked")
+/**
+ * Repräsentiert eine einfach verkettete Listen-Datenstruktur, die das Buffer-Interface implementiert.
+ * Diese Klasse ermöglicht das Hinzufügen, Entfernen und Iterieren über Elemente in der Liste.
+ *
+ * @param <T> der Typ der Elemente in der Liste muss Comparable<T> erweitern
+ */
 public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
 
     private Node<T> root;
@@ -81,6 +87,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public boolean equals(Object other) {
         if (this == other)
             return true;
@@ -100,7 +107,7 @@ public class LinkedList<T extends Comparable<T>> implements Buffer<T> {
      * @return an Iterator.
      */
     @Override
-    public Iterator<T> iterator() {
+    public @NotNull Iterator<T> iterator() {
         return new LinkedListIterator();
     }
 

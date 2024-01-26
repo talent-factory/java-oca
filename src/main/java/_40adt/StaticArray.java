@@ -29,12 +29,16 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
 
-//@SuppressWarnings("all")
-@SuppressWarnings("unchecked")
+/**
+ * A class that represents a static array data structure.
+ *
+ * @param <T> the type of elements held in this array
+ */
+@SuppressWarnings("unused")
 public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
 
     Object[] array;
-    private int currentIndex = 0;
+    private int arrayIndex = 0;
 
     /**
      * Constructs a StaticArray with the specified initial size.
@@ -64,6 +68,14 @@ public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
         return array.length;
     }
 
+
+    /**
+     * Removes the element at the specified position in the array.
+     *
+     * @param position the position of the element to be removed
+     * @return the element that was removed
+     */
+    @SuppressWarnings("unchecked")
     public T remove(int position) {
         T value = (T) array[position];
 
@@ -73,10 +85,14 @@ public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
 
         if (position == array.length - 1) array[position] = null;
 
-        currentIndex--;
+        arrayIndex--;
         return value;
     }
 
+    /**
+     * Resizes the array by creating a new array with double the length and copying
+     * the elements from the old array to the new array.
+     */
     private void resizeArray() {
         Object[] newArray = new Object[array.length * 2];
 
@@ -84,42 +100,80 @@ public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
         array = newArray;
     }
 
+    /**
+     * Adds an element to the StaticArray.
+     *
+     * @param element the element to be added
+     */
     @Override
     public void add(T element) {
-        if (currentIndex >= array.length) {
+        if (arrayIndex >= array.length) {
             resizeArray();
         }
-        array[currentIndex++] = element;
+        array[arrayIndex++] = element;
     }
 
+    /**
+     * Removes the first element from the array.
+     *
+     * @return the element that was removed
+     */
     @Override
     public T remove() {
         return remove(0);
     }
 
+    /**
+     * Returns the current size of the array.
+     *
+     * @return the current size of the array
+     */
     @Override
     public int size() {
-        return currentIndex;
+        return arrayIndex;
     }
 
-    @NotNull
+    /**
+     * Returns an iterator over the elements in the StaticArray.
+     *
+     * @return an iterator over the elements in the StaticArray
+     */
     @Override
-    public Iterator<T> iterator() {
-        return new StaticArrayIterator<T>();
+    public @NotNull Iterator<T> iterator() {
+        return new StaticArrayIterator();
     }
 
-    private class StaticArrayIterator<T> implements Iterator<T>{
+    /**
+     * An iterator implementation for the StaticArray class.
+     * This iterator allows iterating over the elements in the StaticArray class.
+     * It implements the Iterator interface and provides methods to check if
+     * there are more elements and to retrieve the next element.
+     */
+    private class StaticArrayIterator implements Iterator<T> {
 
-        private int index = 0; // Aktuelle Position in unserem Array
+        private int iteratorIndex = 0; // Aktuelle Position in unserem Array
 
+        /**
+         * Returns {@code true} if there are more elements in the iterator.
+         * {@code false} otherwise.
+         *
+         * @return {@code true} if there are more elements in the iterator,
+         * {@code false} otherwise.
+         */
         @Override
         public boolean hasNext() {
-            return currentIndex != index;
+            return arrayIndex != iteratorIndex;
         }
 
+        /**
+         * Retrieves the next element from the iterator.
+         *
+         * @return the next element in the iterator
+         */
         @Override
+        @SuppressWarnings("unchecked")
         public T next() {
-            return (T) array[index++];
+            return (T) array[iteratorIndex++];
         }
     }
 }
