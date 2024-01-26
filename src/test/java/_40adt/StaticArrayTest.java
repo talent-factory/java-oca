@@ -33,21 +33,38 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Class representing a test suite for the StaticArray class.
+ */
 class StaticArrayTest {
 
     private StaticArray<String> array;
 
+    /**
+     * Sets up the test environment before each test method.
+     * It initializes a new instance of the StaticArray class with an initial size of 3.
+     */
     @BeforeEach
     void setup() {
         array = new StaticArray<>(3);
     }
 
 
+    /**
+     * Tests the functionality of the {@code getLength} method in the {@code StaticArray} class.
+     * This method checks if the length of the array returned by the {@code getLength} method
+     * is equal to the expected length.
+     */
     @Test
     void testArraySize() {
         assertEquals(3, array.getLength());
     }
 
+    /**
+     * Tests the functionality of the {@code add} method in the {@code StaticArray} class.
+     * This method checks if the size and length of the array are updated correctly after adding elements,
+     * and if the added elements are present in the array.
+     */
     @Test
     void testAddElements() {
         assertEquals(0, array.size());
@@ -60,6 +77,11 @@ class StaticArrayTest {
         assertFalse(array.contains("B"));
     }
 
+    /**
+     * Tests the functionality of the {@code testMultipleElements} method in the {@code StaticArrayTest} class.
+     * This method checks if the elements are added and removed correctly from the StaticArray.
+     * It also checks if the size and content of the array are updated correctly.
+     */
     @Test
     void testMultipleElements() {
         String[] strings = {"A", "B", "C"};
@@ -76,6 +98,13 @@ class StaticArrayTest {
         assertEquals(0, array.size());
     }
 
+    /**
+     * Tests the functionality of the {@code testRemoveElements} method in the {@code StaticArrayTest} class.
+     * This method tests the removal of elements from the {@code StaticArray} instance.
+     * It adds elements to the array using the {@code addAll} method, removes an element at a specified position,
+     * and then removes the remaining elements from the array using the {@code remove} method.
+     * It also checks if the size of the array is updated correctly after each removal.
+     */
     @Test
     void testRemoveElements() {
         Collection<String> elements = List.of("A", "B", "C", "D");
