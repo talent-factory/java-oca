@@ -35,10 +35,10 @@ import java.util.Iterator;
  * @param <T> the type of elements held in this array
  */
 @SuppressWarnings("unused")
-public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
+public class StaticArray<T> implements Buffer<T> {
 
     Object[] array;
-    private int arrayIndex = 0;
+    protected int arrayIndex = 0;
 
     /**
      * Constructs a StaticArray with the specified initial size.
@@ -93,7 +93,7 @@ public class StaticArray<T extends Comparable<T>> implements Buffer<T> {
      * Resizes the array by creating a new array with double the length and copying
      * the elements from the old array to the new array.
      */
-    private void resizeArray() {
+    protected void resizeArray() {
         Object[] newArray = new Object[array.length * 2];
 
         System.arraycopy(array, 0, newArray, 0, array.length);
