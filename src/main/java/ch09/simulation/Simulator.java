@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Ein einfacher J�ger-Beute-Simulator, basierend auf einem
- * Feld mit F�chsen und Hasen.
+ * Ein einfacher Jäger-Beute-Simulator, basierend auf einem
+ * Feld mit Füchsen und Hasen.
  *
- * @author David J. Barnes und Michael K�lling
+ * @author David J. Barnes und Michael Kölling
  * @version 2016.02.29 (2)
  */
 public class Simulator {
@@ -19,10 +19,10 @@ public class Simulator {
     private static final int STANDARD_BREITE = 120;
     // Die Standardtiefe f�r ein Feld.
     private static final int STANDARD_TIEFE = 80;
-    // Die Wahrscheinlichkeit f�r die Geburt eines Fuchses an
+    // Die Wahrscheinlichkeit für die Geburt eines Fuchses an
     // einer beliebigen Position im Feld.
     private static final double FUCHSGEBURT_WAHRSCHEINLICH = 0.02;
-    // Die Wahrscheinlichkeit f�r die Geburt eines Hasen an
+    // Die Wahrscheinlichkeit für die Geburt eines Hasen an
     // einer beliebigen Position im Feld.
     private static final double HASENGEBURT_WAHRSCHEINLICH = 0.08;
 
@@ -50,7 +50,7 @@ public class Simulator {
      */
     public Simulator(int tiefe, int breite) {
         if (breite <= 0 || tiefe <= 0) {
-            System.out.println("Abmessungen m�ssen gr��er als null sein.");
+            System.out.println("Abmessungen müssen grösser als null sein.");
             System.out.println("Benutze Standardwerte.");
             tiefe = STANDARD_TIEFE;
             breite = STANDARD_BREITE;
@@ -59,7 +59,7 @@ public class Simulator {
         tiere = new ArrayList<>();
         feld = new Feld(tiefe, breite);
 
-        // Eine Ansicht der Zust�nde aller Positionen im Feld erzeugen.
+        // Eine Ansicht der Zustände aller Positionen im Feld erzeugen.
         ansicht = new Simulationsansicht(tiefe, breite);
         ansicht.setzeFarbe(Fuchs.class, Color.blue);
         ansicht.setzeFarbe(Hase.class, Color.orange);

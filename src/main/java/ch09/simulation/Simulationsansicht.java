@@ -16,6 +16,7 @@ import java.util.Map;
  * @author David J. Barnes und Michael K�lling
  * @version 2016.02.29
  */
+@SuppressWarnings("rawtypes")
 public class Simulationsansicht extends JFrame {
     // Die Farbe f�r leere Positionen
     private static final Color LEER_FARBE = Color.white;
@@ -25,14 +26,15 @@ public class Simulationsansicht extends JFrame {
 
     private final String SCHRITT_PREFIX = "Schritt: ";
     private final String POPULATION_PREFIX = "Population: ";
-    private JLabel schrittLabel, population;
-    private Feldansicht feldansicht;
+    private final JLabel schrittLabel;
+    private final JLabel population;
+    private final Feldansicht feldansicht;
 
-    // Eine Map f�r die Farben der Simulationsteilnehmer
-    private Map<Class, Color> farben;
+    // Eine Map für die Farben der Simulationsteilnehmer
+    private final Map<Class, Color> farben;
     // Ein Statistik-Objekt zur Berechnung und Speicherung
     // von Simulationsdaten
-    private FeldStatistik stats;
+    private final transient FeldStatistik stats;
 
     /**
      * Erzeuge eine Ansicht mit der gegebenen Breite und H�he.
@@ -44,7 +46,7 @@ public class Simulationsansicht extends JFrame {
         stats = new FeldStatistik();
         farben = new LinkedHashMap<>();
 
-        setTitle("Simulation von F�chsen und Hasen");
+        setTitle("Simulation von Füchsen und Hasen");
         schrittLabel = new JLabel(SCHRITT_PREFIX, JLabel.CENTER);
         population = new JLabel(POPULATION_PREFIX, JLabel.CENTER);
 
@@ -136,7 +138,8 @@ public class Simulationsansicht extends JFrame {
     private class Feldansicht extends JPanel {
         private final int DEHN_FAKTOR = 6;
         Dimension groesse;
-        private int feldBreite, feldHoehe;
+        private final int feldBreite;
+        private final int feldHoehe;
         private int xFaktor, yFaktor;
         private Graphics g;
         private Image feldImage;

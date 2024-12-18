@@ -25,11 +25,14 @@
 
 package _01hello;
 
+import java.math.BigInteger;
+
 /**
  * Dies ist die Dokumentation meiner Klasse ...
  */
 @SuppressWarnings("all")
 public class HelloWorld {
+
 
     /**
      * Dies ist die Beschreibung meiner Methode. Es soll dem
@@ -39,7 +42,13 @@ public class HelloWorld {
      * @param args Argumente, die beim Aufruf übergeben können
      */
     public static void main(String[] args) {
-        System.out.println("Hello, World");
+
+        int value = 5;
+
+        value += 5;
+
+        System.out.println(value);
     }
+
 
 }
