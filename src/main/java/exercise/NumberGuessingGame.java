@@ -42,18 +42,19 @@ import java.util.Scanner;
  */
 public class NumberGuessingGame {
 
-    public static void main(String[] args) {
-        // Create random number generator
-        Random random = new Random();
+    // Maximum number of attempts allowed
+    private static final int MAX_ATTEMPTS = 7;
 
-        // Create scanner for user input
-        Scanner scanner = new Scanner(System.in);
+    // Create random number generator
+    private static final Random random = new Random();
+
+    // Create scanner for user input
+    private static final Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
 
         // Generate random number between 1 and 100
         final int TARGET_NUMBER = random.nextInt(100) + 1;
-
-        // Maximum number of attempts allowed
-        final int MAX_ATTEMPTS = 7;
 
         // Counter for the attempts
         int attemptNumber = 1;
