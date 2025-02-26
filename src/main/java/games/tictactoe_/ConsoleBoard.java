@@ -1,4 +1,4 @@
-package games.tictactoe;
+package games.tictactoe_;
 
 import static java.lang.System.out;
 

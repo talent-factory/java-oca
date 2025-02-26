@@ -1,4 +1,4 @@
-package games.tictactoe;
+package games.tictactoe_;
 
 import lombok.Data;
 

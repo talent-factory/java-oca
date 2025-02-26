@@ -1,4 +1,4 @@
-package games.tictactoe;
+package games.tictactoe_;
 
 /**
  * Aufzählung aller möglichen Inhalte, welche eine Zelle aufnehmen

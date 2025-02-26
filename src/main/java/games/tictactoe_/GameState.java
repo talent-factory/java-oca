@@ -1,4 +1,4 @@
-package games.tictactoe;
+package games.tictactoe_;
 
 /**
  * Das Spiel ist immer in einem der folgenden Zustäne.

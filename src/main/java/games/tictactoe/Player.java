@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2023 Daniel Senften
+ * Copyright (©) 2025. Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,29 +25,16 @@
 
 package games.tictactoe;
 
-import static java.lang.System.out;
+public class Player {
 
-/**
- * Abbild einer einzelnen Zelle, wobei die Ausgabe auf der Konsole
- * sein wird.
- */
-public class ConsoleCell extends AbstractCell {
+    private final char symbol;
 
-    /**
-     * Ausgabe der aktuellen Zelle.
-     */
-    public void paint() {
-        switch (content) {
-            case CROSS:
-                out.print(" X ");
-                break;
-            case CIRCLE:
-                out.print(" O ");
-                break;
-            case EMPTY:
-                out.print("   ");
-                break;
-        }
+    public Player(char symbol) {
+        this.symbol = symbol;
+    }
+
+    public char getSymbol() {
+        return symbol;
     }
 
 }
