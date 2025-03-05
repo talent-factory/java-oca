@@ -1,0 +1,19 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+
+class Person {
+    - firstName : String
+    - lastName : String
+    - birthDate : LocalDate
+
+    + Person( firstName : String, lastName : String)
+    + getAge() : int
+}
+
+class PersonMain {
+    + {static} main(args : String[]) : void
+}
+
+PersonMain -> Person
+@enduml
