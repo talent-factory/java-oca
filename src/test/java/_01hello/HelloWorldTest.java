@@ -49,7 +49,7 @@ class HelloWorldTest {
 
     @Test
     void testMain() {
-        String[] args = new String[0];
+        String[] args = new String[]{"Hello, World"};
         HelloWorld.main(args);
         assertEquals("Hello, World\n", outContent.toString());
     }

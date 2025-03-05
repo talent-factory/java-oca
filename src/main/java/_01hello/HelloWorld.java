@@ -39,16 +39,10 @@ public class HelloWorld {
      * Anwender meiner Funktion aufzeigen, wie diese verwendet
      * werden kann oder was diese macht.
      *
-     * @param args Argumente, die beim Aufruf übergeben können
+     * @param args Argumente, die beim Aufruf übergeben wird
      */
     public static void main(String[] args) {
-
-        int value = 5;
-
-        value += 5;
-
-        System.out.println(value);
+        System.out.println(args[0]);
     }
-
 
 }
