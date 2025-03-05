@@ -30,7 +30,7 @@ package _40adt;
  *
  * @param <T> the type of elements held in this array, must implement Comparable interface
  */
-@SuppressWarnings("all")
+@SuppressWarnings("unchecked")
 public class SortedStaticArray<T extends Comparable<T>> extends StaticArray<T> {
 
     /**
@@ -40,27 +40,20 @@ public class SortedStaticArray<T extends Comparable<T>> extends StaticArray<T> {
      */
     @Override
     public void add(T element) {
-
         if (arrayIndex >= array.length) {
             super.resizeArray();
         }
 
         int index = 0;
-        for (; index < arrayIndex; index++) {
-            T currentElement = (T) array[index];
-            if (currentElement.compareTo(element) > 0) {
-                for (int j = arrayIndex; j > index; j--) {
-                    array[j] = array[j-1];
-                }
-                array[index] = element;
-                arrayIndex++;
-                return;
-            }
+        while (index < arrayIndex && ((T) array[index]).compareTo(element) <= 0) {
+            index++;
         }
 
-        // Das Ende des Arrays ist erreicht
+        // Verschiebe alle Elemente nach rechts
+        System.arraycopy(array, index, array, index + 1, arrayIndex - index);
+
         array[index] = element;
         arrayIndex++;
-
     }
+
 }
