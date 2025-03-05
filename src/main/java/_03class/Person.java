@@ -37,6 +37,7 @@ import java.time.LocalDate;
  */
 @Getter
 @ToString
+@SuppressWarnings( "unused")
 public class Person {
 
     // Eigenschaften
