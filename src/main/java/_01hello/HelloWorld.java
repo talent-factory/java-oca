@@ -25,8 +25,6 @@
 
 package _01hello;
 
-import java.math.BigInteger;
-
 /**
  * Dies ist die Dokumentation meiner Klasse ...
  */
