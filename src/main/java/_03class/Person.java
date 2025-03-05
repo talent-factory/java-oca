@@ -27,10 +27,16 @@ package _03class;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.time.LocalDate;
 
+/**
+ * Represents a person with a first name, last name, and an optional birthdate.
+ * The person's age can be dynamically calculated based on the current date if the birthdate is set.
+ */
 @Getter
+@ToString
 public class Person {
 
     // Eigenschaften
@@ -47,17 +53,9 @@ public class Person {
     }
 
     // Methoden
+    @ToString.Include(name = "age")
     public int getAge() {
         return LocalDate.now().getYear() - birthDate.getYear();
     }
 
-    @Override
-    public String toString() {
-        return "day5.Person{" +
-                "firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", birthDate=" + birthDate +
-                ", age=" + getAge() +
-                '}';
-    }
 }
