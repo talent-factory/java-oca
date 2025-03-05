@@ -34,7 +34,7 @@ public class PersonMain {
 
         Person peter = new Person("Peter", "Parker");
 
-        peter.setBirthDate(LocalDate.parse("2000-45-31"));
+        peter.setBirthDate(LocalDate.parse("2000-5-31"));
         System.out.println(peter);
 
     }
