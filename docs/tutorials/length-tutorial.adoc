@@ -1,0 +1,851 @@
+= Tutorial: Eine Length-Klasse in Java implementieren
+:toc:
+:toc-title: Inhaltsverzeichnis
+:source-highlighter: highlight.js
+:icons: font
+:imagesdir: images
+
+== Einführung
+
+In diesem Tutorial werden wir eine `Length`-Klasse entwickeln, die Längen in verschiedenen Einheiten (Meter, Millimeter, Zoll, etc.) darstellen und arithmetische Operationen zwischen ihnen durchführen kann. Dies ist eine ausgezeichnete Übung, um objektorientierte Programmierkonzepte wie Kapselung, Konstruktoren, Methodenüberschreibung und Operatorenimplementierung zu üben.
+
+Am Ende dieses Tutorials werden Sie in der Lage sein, Operationen wie diese durchzuführen:
+
+[source,java]
+----
+Length ergebnis = new Length(1.2, LengthUnit.METER)
+                .add(new Length(3.4, LengthUnit.MILLIMETER))
+                .subtract(new Length(7, LengthUnit.INCH));
+----
+
+== Projektstruktur
+
+Wir werden die folgenden Klassen erstellen:
+
+1. `LengthUnit` - Ein Enum, das verschiedene Maßeinheiten repräsentiert
+2. `Length` - Unsere Hauptklasse zur Darstellung und Manipulation von Längen
+3. `LengthTest` - JUnit 5 Tests zur Überprüfung unserer Implementierung
+
+== Schritt-für-Schritt Implementierung
+
+=== Schritt 1: Erstellen des LengthUnit Enums
+
+Zuerst definieren wir unsere Maßeinheiten:
+
+[source,java]
+----
+/**
+ * Enum zur Darstellung verschiedener Längenmaßeinheiten.
+ * Jede Einheit hat einen Umrechnungsfaktor, um in Meter (die Basiseinheit) umzurechnen.
+ */
+public enum LengthUnit {
+    // Basiseinheit
+    METER(1.0),
+    
+    // Metrische Einheiten
+    KILOMETER(1000.0),
+    CENTIMETER(0.01),
+    MILLIMETER(0.001),
+    
+    // Imperiale Einheiten
+    INCH(0.0254),
+    FOOT(0.3048),
+    YARD(0.9144),
+    MILE(1609.344);
+    
+    private final double conversionFactor;
+    
+    /**
+     * Konstruktor für LengthUnit
+     * 
+     * @param conversionFactor Faktor zur Umrechnung von dieser Einheit in Meter
+     */
+    LengthUnit(double conversionFactor) {
+        this.conversionFactor = conversionFactor;
+    }
+    
+    /**
+     * Gibt den Umrechnungsfaktor zurück, um von dieser Einheit in Meter umzurechnen
+     * 
+     * @return Der Umrechnungsfaktor
+     */
+    public double getConversionFactor() {
+        return conversionFactor;
+    }
+    
+    /**
+     * Rechnet einen Wert von dieser Einheit in die angegebene Einheit um
+     * 
+     * @param value Der umzurechnende Wert
+     * @param targetUnit Die Zieleinheit, in die umgerechnet werden soll
+     * @return Der umgerechnete Wert
+     */
+    public double convert(double value, LengthUnit targetUnit) {
+        // Zuerst in Meter umrechnen
+        double valueInMeters = value * this.conversionFactor;
+        
+        // Dann von Meter in die Zieleinheit umrechnen
+        return valueInMeters / targetUnit.conversionFactor;
+    }
+}
+----
+
+=== Schritt 2: Implementierung der Length-Klasse
+
+Nun erstellen wir unsere Hauptklasse `Length`:
+
+[source,java]
+----
+/**
+ * Klasse zur Darstellung eines Längenwerts mit einer bestimmten Einheit.
+ * Unterstützt arithmetische Operationen zwischen Längen in verschiedenen Einheiten.
+ */
+public class Length {
+    private final double value;
+    private final LengthUnit unit;
+    
+    /**
+     * Konstruktor für eine Länge mit angegebenem Wert und Einheit.
+     * 
+     * @param value Die Größe der Länge
+     * @param unit Die Maßeinheit
+     */
+    public Length(double value, LengthUnit unit) {
+        this.value = value;
+        this.unit = unit;
+    }
+    
+    /**
+     * Gibt den Wert in der aktuellen Einheit zurück
+     * 
+     * @return Der Rohwert
+     */
+    public double getValue() {
+        return value;
+    }
+    
+    /**
+     * Gibt die Einheit dieser Länge zurück
+     * 
+     * @return Die Einheit
+     */
+    public LengthUnit getUnit() {
+        return unit;
+    }
+    
+    /**
+     * Konvertiert diese Länge in die angegebene Einheit
+     * 
+     * @param targetUnit Die Einheit, in die konvertiert werden soll
+     * @return Ein neues Length-Objekt mit dem konvertierten Wert und der Einheit
+     */
+    public Length to(LengthUnit targetUnit) {
+        double convertedValue = this.unit.convert(this.value, targetUnit);
+        return new Length(convertedValue, targetUnit);
+    }
+    
+    /**
+     * Addiert eine andere Länge zu dieser
+     * 
+     * @param other Die zu addierende Länge
+     * @return Ein neues Length-Objekt mit dem Ergebnis in der Einheit dieser Länge
+     */
+    public Length add(Length other) {
+        // Die andere Länge in diese Einheit umrechnen
+        Length otherConverted = other.to(this.unit);
+        
+        // Werte addieren und die gleiche Einheit beibehalten
+        return new Length(this.value + otherConverted.getValue(), this.unit);
+    }
+    
+    /**
+     * Subtrahiert eine andere Länge von dieser
+     * 
+     * @param other Die zu subtrahierende Länge
+     * @return Ein neues Length-Objekt mit dem Ergebnis in der Einheit dieser Länge
+     */
+    public Length subtract(Length other) {
+        // Die andere Länge in diese Einheit umrechnen
+        Length otherConverted = other.to(this.unit);
+        
+        // Werte subtrahieren und die gleiche Einheit beibehalten
+        return new Length(this.value - otherConverted.getValue(), this.unit);
+    }
+    
+    /**
+     * Multipliziert diese Länge mit einem Skalierungsfaktor
+     * 
+     * @param factor Der Multiplikationsfaktor
+     * @return Ein neues Length-Objekt mit dem skalierten Wert
+     */
+    public Length multiply(double factor) {
+        return new Length(this.value * factor, this.unit);
+    }
+    
+    /**
+     * Dividiert diese Länge durch einen Skalierungsfaktor
+     * 
+     * @param divisor Der Wert, durch den dividiert werden soll
+     * @return Ein neues Length-Objekt mit dem dividierten Wert
+     * @throws IllegalArgumentException wenn der Divisor Null ist
+     */
+    public Length divide(double divisor) {
+        if (divisor == 0) {
+            throw new IllegalArgumentException("Division durch Null ist nicht möglich");
+        }
+        return new Length(this.value / divisor, this.unit);
+    }
+    
+    /**
+     * Vergleicht diese Länge mit einer anderen Länge
+     * 
+     * @param obj Das zu vergleichende Objekt
+     * @return true, wenn die Längen gleich sind, sonst false
+     */
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        
+        Length other = (Length) obj;
+        
+        // Beide für den Vergleich in Meter umrechnen
+        double thisInMeters = this.unit.convert(this.value, LengthUnit.METER);
+        double otherInMeters = other.unit.convert(other.value, LengthUnit.METER);
+        
+        // Mit einer kleinen Toleranz für Fließkomma-Vergleiche vergleichen
+        return Math.abs(thisInMeters - otherInMeters) < 1e-10;
+    }
+    
+    /**
+     * Generiert einen Hash-Code für diese Länge
+     * 
+     * @return Der Hash-Code
+     */
+    @Override
+    public int hashCode() {
+        // In Meter umrechnen für einen konsistenten Hash-Code
+        double valueInMeters = this.unit.convert(this.value, LengthUnit.METER);
+        return Double.hashCode(valueInMeters);
+    }
+    
+    /**
+     * Gibt eine String-Darstellung dieser Länge zurück
+     * 
+     * @return Ein String im Format "Wert Einheit"
+     */
+    @Override
+    public String toString() {
+        return value + " " + unit.name().toLowerCase();
+    }
+    
+    /**
+     * Vergleicht diese Länge mit einer anderen und gibt die größere zurück
+     * 
+     * @param other Die zu vergleichende Länge
+     * @return Die größere Länge
+     */
+    public Length max(Length other) {
+        // Beide für den Vergleich in Meter umrechnen
+        double thisInMeters = this.unit.convert(this.value, LengthUnit.METER);
+        double otherInMeters = other.unit.convert(other.value, LengthUnit.METER);
+        
+        if (thisInMeters >= otherInMeters) {
+            return this;
+        } else {
+            return other;
+        }
+    }
+    
+    /**
+     * Vergleicht diese Länge mit einer anderen und gibt die kleinere zurück
+     * 
+     * @param other Die zu vergleichende Länge
+     * @return Die kleinere Länge
+     */
+    public Length min(Length other) {
+        // Beide für den Vergleich in Meter umrechnen
+        double thisInMeters = this.unit.convert(this.value, LengthUnit.METER);
+        double otherInMeters = other.unit.convert(other.value, LengthUnit.METER);
+        
+        if (thisInMeters <= otherInMeters) {
+            return this;
+        } else {
+            return other;
+        }
+    }
+    
+    /**
+     * Erstellt einen Absolutwert dieser Länge
+     * 
+     * @return Eine neue Länge mit dem Absolutwert
+     */
+    public Length abs() {
+        return new Length(Math.abs(this.value), this.unit);
+    }
+}
+----
+
+=== Schritt 3: Erstellen der JUnit 5 Tests
+
+Jetzt erstellen wir umfassende Tests, um unsere Implementierung zu überprüfen:
+
+[source,java]
+----
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Tests für die Length-Klasse.
+ */
+class LengthTest {
+
+    @Test
+    @DisplayName("Test Erstellung und Getter")
+    void testCreationAndGetters() {
+        Length length = new Length(5.0, LengthUnit.METER);
+        
+        assertThat(length.getValue(), is(5.0));
+        assertThat(length.getUnit(), is(LengthUnit.METER));
+    }
+
+    @Test
+    @DisplayName("Test Umrechnung zwischen Einheiten")
+    void testConversion() {
+        Length meters = new Length(1.0, LengthUnit.METER);
+        Length centimeters = meters.to(LengthUnit.CENTIMETER);
+        
+        assertThat(centimeters.getValue(), is(closeTo(100.0, 0.001)));
+        assertThat(centimeters.getUnit(), is(LengthUnit.CENTIMETER));
+        
+        Length inches = new Length(10.0, LengthUnit.INCH);
+        Length millimeters = inches.to(LengthUnit.MILLIMETER);
+        
+        assertThat(millimeters.getValue(), is(closeTo(254.0, 0.001)));
+        assertThat(millimeters.getUnit(), is(LengthUnit.MILLIMETER));
+    }
+
+    @Test
+    @DisplayName("Test Addition von Längen")
+    void testAddition() {
+        Length meters = new Length(1.0, LengthUnit.METER);
+        Length centimeters = new Length(50.0, LengthUnit.CENTIMETER);
+        
+        Length sum = meters.add(centimeters);
+        
+        assertThat(sum.getValue(), is(closeTo(1.5, 0.001)));
+        assertThat(sum.getUnit(), is(LengthUnit.METER));
+        
+        // Addition mit einer anderen Ergebniseinheit
+        Length sumInCm = centimeters.add(meters);
+        
+        assertThat(sumInCm.getValue(), is(closeTo(150.0, 0.001)));
+        assertThat(sumInCm.getUnit(), is(LengthUnit.CENTIMETER));
+    }
+
+    @Test
+    @DisplayName("Test Subtraktion von Längen")
+    void testSubtraction() {
+        Length meters = new Length(1.0, LengthUnit.METER);
+        Length centimeters = new Length(50.0, LengthUnit.CENTIMETER);
+        
+        Length difference = meters.subtract(centimeters);
+        
+        assertThat(difference.getValue(), is(closeTo(0.5, 0.001)));
+        assertThat(difference.getUnit(), is(LengthUnit.METER));
+        
+        // Subtraktion mit einer anderen Ergebniseinheit
+        Length differenceInCm = centimeters.subtract(meters);
+        
+        assertThat(differenceInCm.getValue(), is(closeTo(-50.0, 0.001)));
+        assertThat(differenceInCm.getUnit(), is(LengthUnit.CENTIMETER));
+    }
+
+    @Test
+    @DisplayName("Test Multiplikation mit Skalar")
+    void testMultiplication() {
+        Length meters = new Length(2.5, LengthUnit.METER);
+        Length result = meters.multiply(3.0);
+        
+        assertThat(result.getValue(), is(closeTo(7.5, 0.001)));
+        assertThat(result.getUnit(), is(LengthUnit.METER));
+    }
+
+    @Test
+    @DisplayName("Test Division durch Skalar")
+    void testDivision() {
+        Length meters = new Length(10.0, LengthUnit.METER);
+        Length result = meters.divide(4.0);
+
+        assertThat(result.getValue(), is(closeTo(2.5, 0.001)));
+        assertThat(result.getUnit(), is(LengthUnit.METER));
+
+        // Test Division durch Null
+        assertThrows(IllegalArgumentException.class, () -> {
+            meters.divide(0.0);
+        });
+    }
+
+    @Test
+    @DisplayName("Test Gleichheit von Längen")
+    void testEquality() {
+        Length length1 = new Length(1.0, LengthUnit.METER);
+        Length length2 = new Length(100.0, LengthUnit.CENTIMETER);
+        Length length3 = new Length(1.1, LengthUnit.METER);
+
+        assertThat(length1, is(equalTo(length2)));
+        assertThat(length1, is(not(equalTo(length3))));
+    }
+
+    @Test
+    @DisplayName("Test toString Methode")
+    void testToString() {
+        Length length = new Length(5.0, LengthUnit.METER);
+
+        assertThat(length.toString(), is("5.0 meter"));
+    }
+
+    @Test
+    @DisplayName("Test max und min Methoden")
+    void testMaxAndMin() {
+        Length length1 = new Length(1.0, LengthUnit.METER);
+        Length length2 = new Length(200.0, LengthUnit.CENTIMETER);
+
+        Length max = length1.max(length2);
+        Length min = length1.min(length2);
+
+        assertThat(max, is(equalTo(length2)));
+        assertThat(min, is(equalTo(length1)));
+    }
+
+    @Test
+    @DisplayName("Test Absolutwert")
+    void testAbs() {
+        Length negative = new Length(-5.0, LengthUnit.METER);
+        Length positive = negative.abs();
+
+        assertThat(positive.getValue(), is(5.0));
+        assertThat(positive.getUnit(), is(LengthUnit.METER));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "1.0, METER, 3.0, FOOT, 1.9144",
+        "1.2, METER, 3.4, MILLIMETER, 1.2034",
+        "5.0, INCH, 10.0, CENTIMETER, 0.227",
+        "1.0, KILOMETER, 500.0, METER, 1.5"
+    })
+    @DisplayName("Test Addition mit verschiedenen Einheiten")
+    void testParameterizedAddition(double value1, String unit1, double value2, String unit2, double expectedResult) {
+        Length length1 = new Length(value1, LengthUnit.valueOf(unit1));
+        Length length2 = new Length(value2, LengthUnit.valueOf(unit2));
+
+        Length result = length1.add(length2);
+
+        assertThat(result.getValue(), is(closeTo(expectedResult, 0.001)));
+        assertThat(result.getUnit(), is(LengthUnit.valueOf(unit1)));
+    }
+
+    @Test
+    @DisplayName("Test komplexe Berechnung")
+    void testComplexCalculation() {
+        // Test 1.2m + 3.4mm - 7in = ??
+        Length meters = new Length(1.2, LengthUnit.METER);
+        Length millimeters = new Length(3.4, LengthUnit.MILLIMETER);
+        Length inches = new Length(7, LengthUnit.INCH);
+
+        Length result = meters.add(millimeters).subtract(inches);
+
+        // Erwartet: 1.2m + 0.0034m - 0.1778m = 1.0256m
+        assertThat(result.getValue(), is(closeTo(1.0256, 0.001)));
+        assertThat(result.getUnit(), is(LengthUnit.METER));
+
+        // Test der gleichen Berechnung aber mit anderer Einheitsreihenfolge
+        Length result2 = inches.subtract(meters.add(millimeters)).abs();
+
+        // Erwartet: |0.1778m - 1.2034m| = 1.0256m (aber in Zoll)
+        assertThat(result2.getValue(), is(closeTo(40.38, 0.01)));
+        assertThat(result2.getUnit(), is(LengthUnit.INCH));
+    }
+}
+----
+
+=== Schritt 4: Erstellen einer Demo-Klasse
+
+Erstellen wir auch eine einfache Demo-Klasse, um die Verwendung der `Length`-Klasse zu demonstrieren:
+
+[source,java]
+----
+/**
+ * Demonstration der Length-Klasse Funktionalität.
+ */
+public class LengthDemo {
+
+    public static void main(String[] args) {
+        // Erstellen einiger Längen in verschiedenen Einheiten
+        Length meter = new Length(1.2, LengthUnit.METER);
+        Length millimeter = new Length(3.4, LengthUnit.MILLIMETER);
+        Length inch = new Length(7, LengthUnit.INCH);
+
+        System.out.println("Ursprüngliche Längen:");
+        System.out.println("Meter: " + meter);
+        System.out.println("Millimeter: " + millimeter);
+        System.out.println("Zoll: " + inch);
+
+        // Umrechnung zwischen Einheiten
+        System.out.println("\nUmrechnungen:");
+        System.out.println("1.2 Meter in Zentimeter: " + meter.to(LengthUnit.CENTIMETER));
+        System.out.println("7 Zoll in Millimeter: " + inch.to(LengthUnit.MILLIMETER));
+
+        // Durchführen einiger arithmetischer Operationen
+        System.out.println("\nArithmetische Operationen:");
+        Length sum = meter.add(millimeter);
+        System.out.println("1.2m + 3.4mm = " + sum);
+
+        Length difference = meter.subtract(inch);
+        System.out.println("1.2m - 7in = " + difference);
+
+        Length scaled = meter.multiply(2.5);
+        System.out.println("1.2m * 2.5 = " + scaled);
+
+        // Komplexe Berechnung: 1.2m + 3.4mm - 7in
+        Length complexResult = meter.add(millimeter).subtract(inch);
+        System.out.println("\nKomplexe Berechnung:");
+        System.out.println("1.2m + 3.4mm - 7in = " + complexResult);
+        System.out.println("Ergebnis in verschiedenen Einheiten:");
+        System.out.println("In Zentimeter: " + complexResult.to(LengthUnit.CENTIMETER));
+        System.out.println("In Zoll: " + complexResult.to(LengthUnit.INCH));
+
+        // Längen vergleichen
+        System.out.println("\nVergleiche:");
+        Length length1 = new Length(1, LengthUnit.METER);
+        Length length2 = new Length(100, LengthUnit.CENTIMETER);
+        System.out.println("Ist 1m gleich 100cm? " + length1.equals(length2));
+
+        Length length3 = new Length(39.37, LengthUnit.INCH);
+        System.out.println("Ist 1m gleich 39.37in? " + length1.equals(length3));
+
+        // Maximum/Minimum finden
+        Length length4 = new Length(1.5, LengthUnit.METER);
+        System.out.println("\nMaximum und Minimum:");
+        System.out.println("Maximum von 1m und 1.5m: " + length1.max(length4));
+        System.out.println("Minimum von 1m und 1.5m: " + length1.min(length4));
+    }
+}
+----
+
+== Erklärung der Implementierung
+
+=== LengthUnit Enum
+
+Das `LengthUnit` Enum repräsentiert verschiedene Längenmaßeinheiten:
+
+1. *Definierte Einheiten*: Wir definieren gängige metrische Einheiten (Meter, Kilometer, Zentimeter, Millimeter) und imperiale Einheiten (Zoll, Fuß, Yard, Meile).
+
+2. *Umrechnungsfaktoren*: Jede Einheit hat einen Umrechnungsfaktor relativ zum Meter, unserer Basiseinheit. Dies ermöglicht eine einfache Konvertierung zwischen Einheiten.
+
+3. *Umrechnungsmethode*: Die `convert`-Methode ermöglicht die Umrechnung von Werten von einer Einheit in eine andere.
+
+=== Length Klasse
+
+Die `Length`-Klasse kapselt einen Wert und seine Einheit und bietet Methoden für verschiedene Operationen:
+
+1. *Unveränderlichkeit*: Die Klasse ist unveränderlich (immutable) - Operationen geben neue `Length`-Objekte zurück, anstatt die bestehenden zu modifizieren.
+
+2. *Grundoperationen*: Wir implementieren Methoden für:
+* Einheitenumrechnung (`to`)
+* Addition (`add`)
+* Subtraktion (`subtract`)
+* Multiplikation mit einem Skalar (`multiply`)
+* Division durch einen Skalar (`divide`)
+
+3. *Vergleichsmethoden*: Wir implementieren:
+* `equals` und `hashCode` zum Vergleichen von Längen
+* `max` und `min` zum Finden der größeren oder kleineren von zwei Längen
+* `abs` zum Ermitteln des Absolutwerts
+
+4. *String-Darstellung*: Die `toString`-Methode bietet eine formatierte String-Darstellung.
+
+=== JUnit 5 Tests
+
+Unsere Testklasse überprüft alle Aspekte der Implementierung:
+
+1. *Grundlegende Tests*: Wir testen Erstellung, Getter und einfache Konvertierung.
+
+2. *Operationstests*: Wir überprüfen, dass Addition, Subtraktion, Multiplikation und Division korrekt funktionieren.
+
+3. *Parametrisierte Tests*: Wir verwenden JUnit 5's parametrisierte Tests, um mehrere Kombinationen von Einheiten und Werten zu überprüfen.
+
+4. *Komplexe Berechnungstests*: Wir testen eine komplexe Berechnung (1.2m + 3.4mm - 7in), um sicherzustellen, dass alle Komponenten zusammenarbeiten.
+
+== Wie man die Length-Klasse verwendet
+
+=== Längen erstellen
+
+[source,java]
+----
+// Längen mit verschiedenen Einheiten erstellen
+Length lengthInMeters = new Length(5.0, LengthUnit.METER);
+Length lengthInFeet = new Length(10.0, LengthUnit.FOOT);
+----
+
+=== Zwischen Einheiten umrechnen
+
+[source,java]
+----
+// Von Meter in Fuß umrechnen
+Length feetLength = lengthInMeters.to(LengthUnit.FOOT);
+
+// Von Fuß in Zentimeter umrechnen
+Length centimeterLength = lengthInFeet.to(LengthUnit.CENTIMETER);
+----
+
+=== Arithmetische Operationen durchführen
+
+[source,java]
+----
+// Addition
+Length sum = lengthInMeters.add(lengthInFeet);
+
+// Subtraktion
+Length difference = lengthInMeters.subtract(lengthInFeet);
+
+// Multiplikation mit Skalar
+Length doubled = lengthInMeters.multiply(2.0);
+
+// Division durch Skalar
+Length halved = lengthInMeters.divide(2.0);
+----
+
+=== Komplexe Berechnungen
+
+[source,java]
+----
+// Komplexe Berechnungen mit mehreren Operationen
+Length result = new Length(1.2, LengthUnit.METER)
+                .add(new Length(3.4, LengthUnit.MILLIMETER))
+                .subtract(new Length(7, LengthUnit.INCH));
+
+// Ergebnis in eine andere Einheit umrechnen
+Length resultInCentimeters = result.to(LengthUnit.CENTIMETER);
+----
+
+== Testen mit JUnit 5 und Hamcrest
+
+Die bereitgestellte Testklasse verwendet JUnit 5 für Tests und Hamcrest für Assertions. Um die Tests auszuführen, benötigen Sie JUnit 5 und Hamcrest-Abhängigkeiten in Ihrem Projekt.
+
+Für Gradle:
+
+[source,groovy]
+----
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+
+    // JUnit Platform-Unterstützung für Gradle
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+----
+
+== Übungen für Studierende
+
+Hier sind einige vorgeschlagene Übungen für Ihre Studierenden:
+
+1. *Fügen Sie neue Längeneinheiten hinzu* wie nautische Meile, Lichtjahr oder astronomische Einheit.
+
+2. *Implementieren Sie Vergleichsmethoden* wie `isLessThan()`, `isGreaterThan()`, `isLessThanOrEqualTo()` und `isGreaterThanOrEqualTo()`.
+
+3. *Erstellen Sie eine Methode*, die den Unterschied zwischen zwei Längen als Prozentsatz berechnet.
+
+4. *Implementieren Sie eine `parse()`-Methode*, die Strings wie "5.2m" oder "10 inch" in Length-Objekte umwandeln kann.
+
+5. *Erstellen Sie eine `round()`-Methode*, die den Längenwert auf eine angegebene Anzahl von Dezimalstellen rundet.
+
+6. *Fügen Sie Unterstützung für Fläche und Volumen hinzu*, indem Sie `square()`- und `cube()`-Methoden implementieren.
+
+7. *Optimieren Sie die Implementierung*, um die Objekterstellung bei komplexen Berechnungen zu reduzieren.
+
+== Fazit
+
+Diese Implementierung bietet ein robustes Framework für die Arbeit mit Längen in verschiedenen Einheiten. Die Unveränderlichkeit der `Length`-Klasse macht sie threadsicher und einfacher zu verstehen. Die fluent interface erlaubt lesbare, verkettbare Operationen.
+
+Durch das Durcharbeiten dieses Tutorials sollten die Studierenden ein tieferes Verständnis für folgende Konzepte erlangt haben:
+
+- Enums und ihre fortgeschrittene Verwendung
+- Unveränderliches Klassendesign (Immutable Class Design)
+- Methodenverkettung für fluent interfaces
+- Logik für Einheitenumrechnungen
+- Testen mit JUnit 5 und Hamcrest
+
+== Weiterführende Themen
+
+=== Implementierung mit dem Builder-Pattern
+
+Eine fortgeschrittene Möglichkeit, mit komplexen Längenberechnungen umzugehen, wäre die Implementierung eines Builder-Patterns, das mehrere Operationen durchführen kann, bevor ein endgültiges `Length`-Objekt erstellt wird.
+
+[source,java]
+----
+public class LengthBuilder {
+    private double valueInMeters = 0.0;
+
+    public LengthBuilder add(Length length) {
+        this.valueInMeters += length.to(LengthUnit.METER).getValue();
+        return this;
+    }
+
+    public LengthBuilder subtract(Length length) {
+        this.valueInMeters -= length.to(LengthUnit.METER).getValue();
+        return this;
+    }
+
+    public Length build(LengthUnit unit) {
+        double convertedValue = valueInMeters / unit.getConversionFactor();
+        return new Length(convertedValue, unit);
+    }
+}
+----
+
+=== Integration mit externen Bibliotheken
+
+Bei der Arbeit mit Längen in realen Anwendungen könnten Sie erwägen, eine bereits vorhandene Bibliothek wie https://github.com/unitsofmeasurement/uom-se[JSR-385 Units of Measurement] zu verwenden, anstatt eine eigene Lösung zu implementieren.
+
+[source,java]
+----
+// Beispiel mit JSR-385
+import javax.measure.Quantity;
+import javax.measure.quantity.Length;
+import static tech.units.indriya.unit.Units.*;
+
+public class MeasurementExample {
+    public static void main(String[] args) {
+        Quantity<Length> height = Quantities.getQuantity(1.78, METRE);
+        Quantity<Length> width = Quantities.getQuantity(20, CENTIMETRE);
+
+        Quantity<Length> total = height.add(width);
+        System.out.println(total);
+    }
+}
+----
+
+== Anhang: Gradle-Build-Konfiguration
+
+Hier ist eine vollständige Gradle-Build-Konfiguration für das Projekt:
+
+.build.gradle
+[source,groovy]
+----
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+sourceCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Test-Abhängigkeiten
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.8.2'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
+}
+
+application {
+    mainClassName = 'com.example.LengthDemo'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+// Generiert Javadoc
+javadoc {
+    options.encoding = 'UTF-8'
+    options.addBooleanOption('html5', true)
+}
+
+// Erstellt ein ausführbares JAR mit allen Abhängigkeiten
+task fatJar(type: Jar) {
+    manifest {
+        attributes 'Main-Class': 'com.example.LengthDemo'
+    }
+    archiveClassifier = 'all'
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.findAll { it.name.endsWith('jar') }.collect { zipTree(it) }
+    }
+}
+----
+
+== Anhang: Projektstruktur
+
+Eine empfohlene Projektstruktur für dieses Tutorial:
+
+----
+length-project/
+├── build.gradle
+├── settings.gradle
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/
+│   │           └── example/
+│   │               ├── Length.java
+│   │               ├── LengthUnit.java
+│   │               └── LengthDemo.java
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── example/
+│                   └── LengthTest.java
+└── gradle/
+    └── wrapper/
+        ├── gradle-wrapper.jar
+        └── gradle-wrapper.properties
+----
+
+== Schlussfolgerung
+
+Die Implementierung einer `Length`-Klasse ist ein ausgezeichnetes Übungsprojekt, um viele fundamentale Konzepte der objektorientierten Programmierung zu üben. Durch die Kapselung von Werten und ihren Einheiten und die Bereitstellung von Methoden zur Umrechnung und für arithmetische Operationen haben wir eine robuste und wiederverwendbare Komponente geschaffen.
+
+Die Schlüsselkonzepte, die wir dabei gelernt haben, umfassen:
+
+1. *Unveränderlichkeit (Immutability)*: Die Length-Klasse ist unveränderlich, was sie threadsicher und leichter zu verstehen macht.
+
+2. *Fluent Interface*: Die Methoden geben `this` oder ein neues Objekt zurück, was Methodenverkettung ermöglicht.
+
+3. *Typensicherheit*: Durch die Kapselung von Werten mit ihren Einheiten verhindern wir Fehler durch falsche Einheitenkonvertierungen.
+
+4. *Testgetriebene Entwicklung*: Wir haben umfangreiche Tests geschrieben, um die Korrektheit unserer Implementierung zu gewährleisten.
+
+Mit diesen Grundlagen können Studierende ähnliche Klassen für andere physikalische Größen wie Zeit, Masse oder Temperatur entwickeln und komplexere Systeme erstellen, die mit verschiedenen Arten von Messungen arbeiten.
+
+== Referenzen und weiterführende Literatur
+
+* Joshua Bloch. "Effective Java". 3rd Edition. Addison-Wesley Professional, 2018.
+* Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides. "Design Patterns: Elements of Reusable Object-Oriented Software". Addison-Wesley Professional, 1994.
+* Brian Goetz et al. "Java Concurrency in Practice". Addison-Wesley Professional, 2006.
+* https://junit.org/junit5/docs/current/user-guide/[JUnit 5 User Guide]
+* https://hamcrest.org/JavaHamcrest/[Hamcrest Documentation]
+* https://docs.gradle.org/current/userguide/userguide.html[Gradle User Guide]

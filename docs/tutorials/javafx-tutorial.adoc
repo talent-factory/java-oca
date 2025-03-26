@@ -1,0 +1,1396 @@
+= JavaFX: Ein umfassendes Tutorial
+:toc:
+:toc-title: Inhaltsverzeichnis
+:sectnums:
+:source-highlighter: highlight.js
+
+== Einführung in JavaFX
+
+JavaFX ist eine Bibliothek, die für die Erstellung von Rich Client Applications (RCAs) entwickelt wurde und Java Swing als primäre GUI-Bibliothek für Java ersetzt. JavaFX bietet moderne Grafikfunktionen, Medienfunktionen, sowie verbesserte Unterstützung für UI-Controls und CSS-Styling.
+
+=== Was ist JavaFX?
+
+JavaFX ist eine Plattform für die Entwicklung von Rich Internet Applications (RIAs) und Desktop-Anwendungen mit einer ansprechenden Benutzeroberfläche. Es bietet eine leistungsstarke und flexible Architektur, die auf modernen Grafikverarbeitungstechnologien basiert.
+
+=== Vorteile von JavaFX
+
+* *Moderne UI*: JavaFX bietet moderne UI-Kontrollelemente und -Designs
+* *FXML*: XML-basierte Beschreibungssprache für die Benutzeroberfläche
+* *CSS-Styling*: Vollständige Unterstützung für CSS3
+* *Scene Builder*: Visuelles Designtool für JavaFX-Anwendungen
+* *Multimedia*: Integrierte Unterstützung für Medien (Audio, Video)
+* *Hardware-Beschleunigung*: Nutzt die GPU für bessere Leistung
+* *Plattformunabhängigkeit*: Läuft auf allen gängigen Betriebssystemen
+
+=== Installation und Einrichtung
+
+Seit Java 11 ist JavaFX nicht mehr Teil des JDK. Um JavaFX zu verwenden, müssen wir es separat installieren. Die einfachste Methode ist die Verwendung von Maven oder Gradle als Build-Tool.
+
+Hier ist ein Beispiel für eine `pom.xml`-Datei mit JavaFX-Abhängigkeiten:
+
+[source,xml]
+----
+<dependencies>
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-controls</artifactId>
+        <version>17.0.2</version>
+    </dependency>
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-fxml</artifactId>
+        <version>17.0.2</version>
+    </dependency>
+</dependencies>
+----
+
+== Grundlegende Konzepte eines GUI
+
+=== Die JavaFX-Anwendungsstruktur
+
+Eine JavaFX-Anwendung basiert auf mehreren grundlegenden Konzepten:
+
+* *Stage*: Das Hauptfenster der Anwendung
+* *Scene*: Der Container für alle UI-Elemente innerhalb einer Stage
+* *Nodes*: Die UI-Elemente selbst (Buttons, Labels, etc.)
+* *Layout Panes*: Container zur Organisation von Nodes
+
+=== Anatomie einer JavaFX-Anwendung
+
+Eine grundlegende JavaFX-Anwendung muss von der Klasse `javafx.application.Application` erben und die Methode `start()` implementieren:
+
+[source,java]
+----
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
+public class HelloWorldApp extends Application {
+    
+    @Override
+    public void start(Stage primaryStage) {
+        // Button erstellen
+        Button btnHello = new Button("Hello World!");
+        
+        // Layout erstellen und Button hinzufügen
+        StackPane root = new StackPane();
+        root.getChildren().add(btnHello);
+        
+        // Scene erstellen
+        Scene scene = new Scene(root, 300, 200);
+        
+        // Stage konfigurieren
+        primaryStage.setTitle("Hello JavaFX");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+In diesem Beispiel:
+
+1. Wir erstellen einen Button mit dem Text "Hello World!"
+2. Wir fügen diesen Button zu einem StackPane hinzu
+3. Wir erstellen eine Scene mit dem StackPane als Root-Node
+4. Wir setzen die Scene auf die Stage und zeigen die Stage an
+
+=== Der Scene Graph
+
+JavaFX verwendet ein Baummodell, den sogenannten Scene Graph, um die UI-Komponenten darzustellen. Jeder Node im Baum kann ein Container, ein Steuerlement oder ein visuelles Element sein.
+
+image::scene-graph.png[Scene Graph, 400, 300]
+
+Der Scene Graph bietet mehrere Vorteile:
+
+* *Komponentenbasiertes Design*: Jeder Teil der UI ist ein separater Node
+* *Ereignisverteilung*: Events werden entlang des Baums weitergeleitet
+* *CSS-Styling*: Styling kann auf Teile des Baums angewendet werden
+* *Layoutmechanismen*: Elemente werden automatisch in der Hierarchie positioniert
+
+== Layout und seine Möglichkeiten
+
+JavaFX bietet verschiedene Layout Panes, die jeweils unterschiedliche Strategien zur Anordnung von UI-Elementen verfolgen.
+
+=== StackPane
+
+`StackPane` stapelt Elemente übereinander. Das zuletzt hinzugefügte Element erscheint oben.
+
+[source,java]
+----
+StackPane stackPane = new StackPane();
+stackPane.getChildren().addAll(
+    new Rectangle(200, 200, Color.LIGHTBLUE),
+    new Label("Ich bin über dem Rechteck")
+);
+----
+
+=== HBox und VBox
+
+`HBox` ordnet Elemente horizontal an, `VBox` ordnet sie vertikal an.
+
+[source,java]
+----
+HBox hbox = new HBox(10); // 10 Pixel Spacing zwischen Elementen
+hbox.getChildren().addAll(
+    new Button("Button 1"),
+    new Button("Button 2"),
+    new Button("Button 3")
+);
+
+VBox vbox = new VBox(10);
+vbox.getChildren().addAll(
+    new Label("Oben"),
+    new TextField(),
+    new Label("Unten")
+);
+----
+
+=== BorderPane
+
+`BorderPane` teilt den Raum in fünf Regionen auf: top, right, bottom, left und center.
+
+[source,java]
+----
+BorderPane borderPane = new BorderPane();
+borderPane.setTop(new Label("Header"));
+borderPane.setLeft(new Button("Left"));
+borderPane.setCenter(new TextArea());
+borderPane.setRight(new Button("Right"));
+borderPane.setBottom(new Label("Footer"));
+----
+
+=== GridPane
+
+`GridPane` ermöglicht die Anordnung von Elementen in einem Raster aus Zeilen und Spalten.
+
+[source,java]
+----
+GridPane grid = new GridPane();
+grid.setHgap(10); // Horizontaler Abstand
+grid.setVgap(10); // Vertikaler Abstand
+
+// Elemente in das Grid einfügen (Spalte, Zeile)
+grid.add(new Label("Name:"), 0, 0);
+grid.add(new TextField(), 1, 0);
+grid.add(new Label("Email:"), 0, 1);
+grid.add(new TextField(), 1, 1);
+grid.add(new Button("Submit"), 1, 2);
+----
+
+=== FlowPane und TilePane
+
+`FlowPane` ordnet Elemente in Zeilen oder Spalten an und bricht am Rand um. `TilePane` ist ähnlich, ordnet aber alle Elemente in gleichgroßen Zellen an.
+
+[source,java]
+----
+FlowPane flowPane = new FlowPane();
+flowPane.setHgap(10);
+flowPane.setVgap(10);
+for (int i = 0; i < 10; i++) {
+    Button button = new Button("Button " + i);
+    flowPane.getChildren().add(button);
+}
+----
+
+=== AnchorPane
+
+`AnchorPane` ermöglicht die Positionierung von Elementen relativ zu den Rändern des Containers.
+
+[source,java]
+----
+AnchorPane anchor = new AnchorPane();
+Button button = new Button("Bottom Right");
+
+// Verankerung des Buttons unten rechts
+AnchorPane.setBottomAnchor(button, 10.0);
+AnchorPane.setRightAnchor(button, 10.0);
+
+anchor.getChildren().add(button);
+----
+
+=== Verschachtelte Layouts
+
+In der Praxis werden Layouts oft verschachtelt, um komplexere UIs zu erstellen:
+
+[source,java]
+----
+BorderPane mainLayout = new BorderPane();
+
+// Top-Bereich mit Menü
+HBox menuBar = new HBox(10);
+menuBar.getChildren().addAll(
+    new Button("File"),
+    new Button("Edit"),
+    new Button("View")
+);
+mainLayout.setTop(menuBar);
+
+// Center-Bereich mit Content
+VBox content = new VBox(10);
+content.getChildren().addAll(
+    new Label("Welcome to My App"),
+    new TextArea()
+);
+mainLayout.setCenter(content);
+
+// Bottom-Bereich mit Status
+mainLayout.setBottom(new Label("Status: Ready"));
+----
+
+== UI-Kontrollelemente
+
+JavaFX bietet eine breite Palette von UI-Kontrollelementen, die für verschiedene Zwecke verwendet werden können.
+
+=== Basiskontrollen
+
+==== Label
+
+Label werden verwendet, um Text oder Bilder anzuzeigen:
+
+[source,java]
+----
+Label label = new Label("Hallo JavaFX");
+Label labelWithIcon = new Label("Mit Icon", new ImageView(new Image("icon.png")));
+----
+
+==== Button
+
+Buttons lösen Aktionen aus, wenn sie geklickt werden:
+
+[source,java]
+----
+Button button = new Button("Klick mich");
+button.setOnAction(e -> System.out.println("Button wurde geklickt!"));
+----
+
+==== TextField und TextArea
+
+Für Texteingaben:
+
+[source,java]
+----
+TextField textField = new TextField("Einzeilige Eingabe");
+TextArea textArea = new TextArea("Mehrzeilige\nEingabe");
+----
+
+=== Auswahlelemente
+
+==== CheckBox
+
+Für binäre Auswahlmöglichkeiten:
+
+[source,java]
+----
+CheckBox checkBox = new CheckBox("Ich stimme zu");
+checkBox.setSelected(true);
+----
+
+==== RadioButton
+
+Für gegenseitig ausschließende Optionen in einer Gruppe:
+
+[source,java]
+----
+ToggleGroup group = new ToggleGroup();
+RadioButton rb1 = new RadioButton("Option 1");
+RadioButton rb2 = new RadioButton("Option 2");
+rb1.setToggleGroup(group);
+rb2.setToggleGroup(group);
+rb1.setSelected(true);
+----
+
+==== ComboBox und ListView
+
+Für Auswahlen aus einer Liste:
+
+[source,java]
+----
+ComboBox<String> comboBox = new ComboBox<>();
+comboBox.getItems().addAll("Option 1", "Option 2", "Option 3");
+
+ListView<String> listView = new ListView<>();
+listView.getItems().addAll("Element 1", "Element 2", "Element 3");
+----
+
+=== Erweiterte Kontrollen
+
+==== TableView
+
+Für tabellarische Daten:
+
+[source,java]
+----
+TableView<Person> tableView = new TableView<>();
+
+TableColumn<Person, String> nameColumn = new TableColumn<>("Name");
+nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+TableColumn<Person, Integer> ageColumn = new TableColumn<>("Alter");
+ageColumn.setCellValueFactory(new PropertyValueFactory<>("age"));
+
+tableView.getColumns().addAll(nameColumn, ageColumn);
+
+// Daten hinzufügen
+tableView.getItems().addAll(
+    new Person("Max Mustermann", 30),
+    new Person("Erika Musterfrau", 28)
+);
+----
+
+==== DatePicker
+
+Für Datumsauswahl:
+
+[source,java]
+----
+DatePicker datePicker = new DatePicker();
+datePicker.setValue(LocalDate.now());
+----
+
+==== Slider
+
+Für numerische Werte in einem Bereich:
+
+[source,java]
+----
+Slider slider = new Slider(0, 100, 50);
+slider.setShowTickLabels(true);
+slider.setShowTickMarks(true);
+----
+
+== EventHandling in JavaFX
+
+JavaFX verwendet ein Event-basiertes Modell für die Benutzerinteraktion.
+
+=== EventHandler und Events
+
+JavaFX verwendet das Interface `EventHandler<T extends Event>` für die Ereignisbehandlung:
+
+[source,java]
+----
+Button button = new Button("Klick mich");
+button.setOnAction(new EventHandler<ActionEvent>() {
+    @Override
+    public void handle(ActionEvent event) {
+        System.out.println("Button wurde geklickt!");
+    }
+});
+----
+
+=== Arten von Events
+
+JavaFX unterstützt verschiedene Arten von Events:
+
+* *Mouse Events*: `MouseEvent` - Klicks, Bewegungen, etc.
+* *Key Events*: `KeyEvent` - Tastatureingaben
+* *Action Events*: `ActionEvent` - Benutzeraktionen wie Button-Klicks
+* *Window Events*: `WindowEvent` - Fensteraktionen (schließen, minimieren, etc.)
+* *Input Events*: `InputEvent` - Allgemeine Eingabeereignisse
+* Und viele mehr...
+
+=== Event-Handler mit Lambda-Ausdrücken
+
+Mit Java 8 und später können Lambda-Ausdrücke verwendet werden, um Event-Handler kompakter zu schreiben:
+
+[source,java]
+----
+Button button = new Button("Klick mich");
+button.setOnAction(event -> System.out.println("Button wurde geklickt!"));
+
+TextField textField = new TextField();
+textField.setOnKeyPressed(event -> {
+    if (event.getCode() == KeyCode.ENTER) {
+        System.out.println("Text eingegeben: " + textField.getText());
+    }
+});
+----
+
+=== Event Bubbling und Capturing
+
+JavaFX verwendet ein Bubbling-Modell für Events, ähnlich wie in Web-Browsern:
+
+1. Ein Event wird an das direkteste Node-Element zugestellt
+2. Wenn es nicht verarbeitet wird, "bubbles" es zum Elternelement hoch
+3. Dies setzt sich fort, bis das Event verarbeitet wird oder die Wurzel erreicht ist
+
+[source,java]
+----
+// Event-Verarbeitung auf verschiedenen Ebenen
+Button button = new Button("Click");
+VBox vbox = new VBox(button);
+
+button.setOnAction(event -> {
+    System.out.println("Button handler");
+    // event.consume(); // Verhindert Bubbling
+});
+
+vbox.addEventHandler(ActionEvent.ANY, event -> {
+    System.out.println("VBox handler - Event bubbled up");
+});
+----
+
+=== Event Filter
+
+Zusätzlich zum Bubbling bietet JavaFX auch das Konzept des "Event Filters", welches es ermöglicht, Events zu bearbeiten, bevor sie ihr Ziel erreichen:
+
+[source,java]
+----
+vbox.addEventFilter(ActionEvent.ANY, event -> {
+    System.out.println("VBox filter - Before the event reaches the button");
+    // event.consume(); // Verhindert, dass das Event das Ziel erreicht
+});
+----
+
+=== Eigene Events erstellen
+
+Für komplexere Anwendungen kann es sinnvoll sein, eigene Event-Typen zu erstellen:
+
+[source,java]
+----
+// Eigenes Event definieren
+public class GameEvent extends Event {
+    public static final EventType<GameEvent> GAME_OVER = 
+            new EventType<>(Event.ANY, "GAME_OVER");
+    
+    private final String winner;
+    
+    public GameEvent(EventType<? extends Event> eventType, String winner) {
+        super(eventType);
+        this.winner = winner;
+    }
+    
+    public String getWinner() {
+        return winner;
+    }
+}
+
+// Event-Handler für das eigene Event
+Node gameNode = new StackPane();
+gameNode.addEventHandler(GameEvent.GAME_OVER, event -> {
+    System.out.println("Game over! Winner: " + event.getWinner());
+});
+
+// Event auslösen
+gameNode.fireEvent(new GameEvent(GameEvent.GAME_OVER, "Player 1"));
+----
+
+== Lambda-Ausdrücke in JavaFX
+
+Lambda-Ausdrücke wurden mit Java 8 eingeführt und haben die JavaFX-Programmierung erheblich vereinfacht, insbesondere bei der Event-Verarbeitung.
+
+=== Grundlagen von Lambda-Ausdrücken
+
+Lambda-Ausdrücke sind anonyme Funktionen, die in folgender Form geschrieben werden:
+
+[source,java]
+----
+(parameter) -> expression
+----
+
+oder
+
+[source,java]
+----
+(parameter) -> {
+    statements;
+}
+----
+
+=== Lambda vs. Anonymous Inner Classes
+
+Vor Java 8 mussten anonyme innere Klassen verwendet werden:
+
+[source,java]
+----
+// Vor Java 8 (anonyme innere Klasse)
+button.setOnAction(new EventHandler<ActionEvent>() {
+    @Override
+    public void handle(ActionEvent event) {
+        System.out.println("Button geklickt");
+    }
+});
+
+// Mit Java 8+ (Lambda-Ausdruck)
+button.setOnAction(event -> System.out.println("Button geklickt"));
+----
+
+=== Functional Interfaces in JavaFX
+
+Lambda-Ausdrücke können für jedes Functional Interface verwendet werden. In JavaFX sind viele Interfaces "functional", einschließlich:
+
+* `EventHandler<T extends Event>`
+* `ChangeListener<T>`
+* `InvalidationListener`
+* `Callback<P,R>`
+
+=== Praktische Anwendungen von Lambda-Ausdrücken
+
+==== Event-Handling
+
+[source,java]
+----
+// Button-Klick
+button.setOnAction(event -> handleButtonClick());
+
+// Maus-Events
+node.setOnMouseClicked(event -> {
+    if (event.getClickCount() == 2) {
+        handleDoubleClick();
+    }
+});
+
+// Key-Events
+textField.setOnKeyPressed(event -> {
+    if (event.getCode() == KeyCode.ENTER) {
+        processInput(textField.getText());
+    }
+});
+----
+
+==== Listener
+
+[source,java]
+----
+// Property-Änderungen überwachen
+slider.valueProperty().addListener((obs, oldValue, newValue) -> {
+    System.out.println("Slider value changed: " + newValue);
+});
+
+// Observable Collections
+observableList.addListener((ListChangeListener<String>) change -> {
+    while (change.next()) {
+        if (change.wasAdded()) {
+            System.out.println("Added: " + change.getAddedSubList());
+        }
+        if (change.wasRemoved()) {
+            System.out.println("Removed: " + change.getRemoved());
+        }
+    }
+});
+----
+
+==== Threads und Tasks
+
+[source,java]
+----
+// Background-Tasks mit Task
+Task<Integer> task = new Task<>() {
+    @Override
+    protected Integer call() throws Exception {
+        // Lange Operation
+        return result;
+    }
+};
+
+task.setOnSucceeded(event -> {
+    Integer result = task.getValue();
+    resultLabel.setText("Result: " + result);
+});
+
+new Thread(task).start();
+
+// Oder mit Platform.runLater
+Platform.runLater(() -> updateUI());
+----
+
+=== Method References
+
+Wenn ein Lambda-Ausdruck einfach eine bestehende Methode aufruft, kann eine Methodenreferenz verwendet werden:
+
+[source,java]
+----
+// Lambda-Ausdruck
+button.setOnAction(event -> handleButtonClick());
+
+// Methodenreferenz
+button.setOnAction(this::handleButtonClick);
+----
+
+== FXML und Scene Builder
+
+JavaFX unterstützt die Trennung von UI-Design und Programmlogik durch FXML, eine XML-basierte Markup-Sprache.
+
+=== Was ist FXML?
+
+FXML ist eine deklarative Markup-Sprache, mit der die Benutzeroberfläche einer JavaFX-Anwendung beschrieben werden kann. Vorteile von FXML:
+
+* Trennung von UI und Code
+* Leichteres Verständnis der UI-Struktur
+* Zusammenarbeit zwischen Designern und Entwicklern
+* Integration mit Scene Builder
+
+=== Grundlegende FXML-Struktur
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.MainController"
+            prefHeight="400.0" prefWidth="600.0">
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem text="New" onAction="#handleNew"/>
+                        <MenuItem text="Open" onAction="#handleOpen"/>
+                        <MenuItem text="Save" onAction="#handleSave"/>
+                        <MenuItem text="Exit" onAction="#handleExit"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <TextArea fx:id="textArea"/>
+    </center>
+    <bottom>
+        <HBox spacing="10">
+            <Button text="Clear" onAction="#handleClear"/>
+            <Label fx:id="statusLabel" text="Ready"/>
+        </HBox>
+    </bottom>
+</BorderPane>
+----
+
+=== Controller-Klasse
+
+Die Controller-Klasse verbindet die FXML-Datei mit dem Java-Code:
+
+[source,java]
+----
+package com.example;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+
+public class MainController {
+    
+    @FXML
+    private TextArea textArea;
+    
+    @FXML
+    private Label statusLabel;
+    
+    @FXML
+    private void handleNew() {
+        textArea.clear();
+        statusLabel.setText("New document created");
+    }
+    
+    @FXML
+    private void handleOpen() {
+        // Implementierung für Öffnen
+        statusLabel.setText("Document opened");
+    }
+    
+    @FXML
+    private void handleSave() {
+        // Implementierung für Speichern
+        statusLabel.setText("Document saved");
+    }
+    
+    @FXML
+    private void handleExit() {
+        // Implementierung für Beenden
+        System.exit(0);
+    }
+    
+    @FXML
+    private void handleClear() {
+        textArea.clear();
+        statusLabel.setText("Document cleared");
+    }
+}
+----
+
+=== FXML laden
+
+Um eine FXML-Datei zu laden und anzuzeigen:
+
+[source,java]
+----
+public void start(Stage primaryStage) throws Exception {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/main.fxml"));
+    Parent root = loader.load();
+    
+    // Optional: Controller-Referenz erhalten
+    MainController controller = loader.getController();
+    
+    Scene scene = new Scene(root, 800, 600);
+    primaryStage.setTitle("FXML Example");
+    primaryStage.setScene(scene);
+    primaryStage.show();
+}
+----
+
+=== Scene Builder
+
+Scene Builder ist ein visuelles Design-Tool für JavaFX-Anwendungen:
+
+* Drag-and-Drop-Interface
+* Automatische FXML-Generierung
+* Property-Editor für alle UI-Komponenten
+* CSS-Styling-Unterstützung
+* Controller-Bindung
+
+== CSS-Styling in JavaFX
+
+JavaFX unterstützt CSS (Cascading Style Sheets) zur Gestaltung der Benutzeroberfläche.
+
+=== Grundlegendes CSS in JavaFX
+
+JavaFX verwendet eine Untermenge von CSS3 mit einigen JavaFX-spezifischen Erweiterungen:
+
+[source,css]
+----
+/* style.css */
+.root {
+    -fx-font-family: "Arial";
+    -fx-background-color: #f0f0f0;
+}
+
+.button {
+    -fx-background-color: #4286f4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+}
+
+.button:hover {
+    -fx-background-color: #2a5db0;
+}
+
+#specialLabel {
+    -fx-text-fill: red;
+    -fx-font-size: 16px;
+}
+----
+
+=== CSS in JavaFX anwenden
+
+[source,java]
+----
+// CSS auf die gesamte Scene anwenden
+scene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
+
+// CSS auf einen spezifischen Node anwenden
+vbox.getStylesheets().add(getClass().getResource("/styles/special.css").toExternalForm());
+
+// Inline-Style anwenden
+button.setStyle("-fx-background-color: green; -fx-text-fill: white;");
+
+// CSS-Klassen hinzufügen
+label.getStyleClass().add("important-text");
+
+// ID setzen für CSS-Selektor
+specialLabel.setId("specialLabel");
+----
+
+=== JavaFX-spezifische CSS-Eigenschaften
+
+JavaFX-CSS-Eigenschaften beginnen mit dem Präfix `-fx-`:
+
+* `-fx-background-color` statt `background-color`
+* `-fx-text-fill` statt `color`
+* `-fx-font-size` statt `font-size`
+* `-fx-padding` statt `padding`
+
+=== Pseudoklassen
+
+JavaFX unterstützt verschiedene Pseudoklassen für unterschiedliche Zustände:
+
+* `:hover` - Maus über dem Element
+* `:pressed` - Element wird gedrückt
+* `:focused` - Element hat den Fokus
+* `:disabled` - Element ist deaktiviert
+* `:selected` - Element ist ausgewählt
+
+== Ein Anwendungsbeispiel: TicTacToe
+
+Wir werden nun ein einfaches TicTacToe-Spiel entwickeln, um die gelernten Konzepte anzuwenden.
+
+=== Projektstruktur
+
+[source]
+----
+src/
+├── main/
+│   ├── java/
+│   │   └── com/
+│   │       └── example/
+│   │           └── tictactoe/
+│   │               ├── TicTacToeApp.java
+│   │               ├── TicTacToeController.java
+│   │               └── model/
+│   │                   └── GameModel.java
+│   └── resources/
+│       ├── com/
+│       │   └── example/
+│       │       └── tictactoe/
+│       │           └── TicTacToe.fxml
+│       └── styles/
+│           └── tictactoe.css
+----
+
+=== Das Datenmodell (GameModel.java)
+
+[source,java]
+----
+package com.example.tictactoe.model;
+
+import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+
+public class GameModel {
+    
+    public enum Player { EMPTY, X, O }
+    
+    private final int SIZE = 3;
+    private final Player[][] board = new Player[SIZE][SIZE];
+    private final ReadOnlyObjectWrapper<Player> currentPlayer = new ReadOnlyObjectWrapper<>(Player.X);
+    private final ReadOnlyObjectWrapper<Player> winner = new ReadOnlyObjectWrapper<>(Player.EMPTY);
+    private boolean gameOver = false;
+    
+    public GameModel() {
+        resetGame();
+    }
+    
+    public void resetGame() {
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                board[i][j] = Player.EMPTY;
+            }
+        }
+        currentPlayer.set(Player.X);
+        winner.set(Player.EMPTY);
+        gameOver = false;
+    }
+    
+    public boolean makeMove(int row, int col) {
+        if (gameOver || row < 0 || row >= SIZE || col < 0 || col >= SIZE || board[row][col] != Player.EMPTY) {
+            return false;
+        }
+        
+        board[row][col] = currentPlayer.get();
+        
+        // Überprüfen, ob der aktuelle Spieler gewonnen hat
+        if (checkWin(currentPlayer.get())) {
+            winner.set(currentPlayer.get());
+            gameOver = true;
+            return true;
+        }
+        
+        // Überprüfen, ob es ein Unentschieden gibt
+        boolean isFull = true;
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                if (board[i][j] == Player.EMPTY) {
+                    isFull = false;
+                    break;
+                }
+            }
+            if (!isFull) break;
+        }
+        
+        if (isFull) {
+            gameOver = true;
+            return true;
+        }
+        
+        // Spieler wechseln
+        currentPlayer.set(currentPlayer.get() == Player.X ? Player.O : Player.X);
+        return true;
+    }
+    
+    private boolean checkWin(Player player) {
+        // Zeilen überprüfen
+        for (int i = 0; i < SIZE; i++) {
+            if (board[i][0] == player && board[i][1] == player && board[i][2] == player) {
+                return true;
+            }
+        }
+        
+        // Spalten überprüfen
+        for (int i = 0; i < SIZE; i++) {
+            if (board[0][i] == player && board[1][i] == player && board[2][i] == player) {
+                return true;
+            }
+        }
+        
+        // Diagonalen überprüfen
+        if (board[0][0] == player && board[1][1] == player && board[2][2] == player) {
+            return true;
+        }
+        if (board[0][2] == player && board[1][1] == player && board[2][0] == player) {
+            return true;
+        }
+        
+        return false;
+    }
+    
+    public Player getCell(int row, int col) {
+        return board[row][col];
+    }
+    
+    public ReadOnlyObjectProperty<Player> currentPlayerProperty() {
+        return currentPlayer.getReadOnlyProperty();
+    }
+    
+    public Player getCurrentPlayer() {
+        return currentPlayer.get();
+    }
+    
+    public ReadOnlyObjectProperty<Player> winnerProperty() {
+        return winner.getReadOnlyProperty();
+    }
+    
+    public Player getWinner() {
+        return winner.get();
+    }
+    
+    public boolean isGameOver() {
+        return gameOver;
+    }
+}
+----
+
+=== Die FXML-Datei (TicTacToe.fxml)
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.tictactoe.TicTacToeController"
+            prefHeight="400.0" prefWidth="400.0"
+            stylesheets="@../../styles/tictactoe.css">
+    <top>
+        <Label text="Tic Tac Toe" styleClass="title-label">
+            <BorderPane.margin>
+                <Insets top="20.0" />
+            </BorderPane.margin>
+            <font>
+                <Font size="24.0" />
+            </font>
+        </Label>
+    </top>
+    <center>
+        <GridPane fx:id="gameBoard" alignment="CENTER" hgap="10.0" vgap="10.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </GridPane>
+    </center>
+    <bottom>
+        <VBox alignment="CENTER" spacing="10">
+            <Label fx:id="statusLabel" text="Spieler X ist am Zug" styleClass="status-label" />
+            <Button fx:id="resetButton" text="Neues Spiel" onAction="#handleReset" styleClass="reset-button" />
+            <padding>
+                <Insets bottom="20.0" />
+            </padding>
+        </VBox>
+    </bottom>
+</BorderPane>
+----
+
+=== Die Controller-Klasse (TicTacToeController.java)
+
+[source,java]
+----
+package com.example.tictactoe;
+
+import com.example.tictactoe.model.GameModel;
+import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+import javafx.scene.text.Font;
+
+public class TicTacToeController {
+    
+    @FXML
+    private GridPane gameBoard;
+    
+    @FXML
+    private Label statusLabel;
+    
+    @FXML
+    private Button resetButton;
+    
+    private GameModel gameModel;
+    private Button[][] buttons;
+    
+    @FXML
+    private void initialize() {
+        gameModel = new GameModel();
+        buttons = new Button[3][3];
+        
+        // Spielfeld erstellen
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                Button button = createButton(row, col);
+                buttons[row][col] = button;
+                gameBoard.add(button, col, row);
+            }
+        }
+        
+        // Spielstatus anzeigen
+        updateStatusLabel();
+        
+        // Aktuellen Spieler überwachen
+        gameModel.currentPlayerProperty().addListener((obs, oldPlayer, newPlayer) -> {
+            updateStatusLabel();
+        });
+        
+        // Gewinner überwachen
+        gameModel.winnerProperty().addListener((obs, oldWinner, newWinner) -> {
+            if (newWinner != GameModel.Player.EMPTY) {
+                statusLabel.setText("Spieler " + newWinner + " hat gewonnen!");
+            } else if (gameModel.isGameOver()) {
+                statusLabel.setText("Unentschieden!");
+            }
+        });
+    }
+    
+    private Button createButton(int row, int col) {
+        Button button = new Button();
+        button.setMinSize(80, 80);
+        button.setPrefSize(80, 80);
+        button.setFont(Font.font(36));
+        button.setAlignment(Pos.CENTER);
+        
+        button.setOnAction(event -> {
+            if (!gameModel.isGameOver() && gameModel.makeMove(row, col)) {
+                updateButton(row, col);
+            }
+        });
+        
+        return button;
+    }
+    
+    private void updateButton(int row, int col) {
+        GameModel.Player player = gameModel.getCell(row, col);
+        Button button = buttons[row][col];
+        
+        switch (player) {
+            case X:
+                button.setText("X");
+                button.getStyleClass().add("x-button");
+                break;
+            case O:
+                button.setText("O");
+                button.getStyleClass().add("o-button");
+                break;
+            default:
+                button.setText("");
+                break;
+        }
+    }
+    
+    private void updateStatusLabel() {
+        if (!gameModel.isGameOver()) {
+            statusLabel.setText("Spieler " + gameModel.getCurrentPlayer() + " ist am Zug");
+        }
+    }
+    
+    @FXML
+    private void handleReset() {
+        gameModel.resetGame();
+        
+        // Spielfeld zurücksetzen
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                buttons[row][col].setText("");
+                buttons[row][col].getStyleClass().removeAll("x-button", "o-button");
+            }
+        }
+        
+        updateStatusLabel();
+    }
+}
+----
+
+=== Die Hauptanwendung (TicTacToeApp.java)
+
+[source,java]
+----
+package com.example.tictactoe;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class TicTacToeApp extends Application {
+    
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        Parent root = FXMLLoader.load(getClass().getResource("TicTacToe.fxml"));
+        
+        Scene scene = new Scene(root, 400, 400);
+        
+        primaryStage.setTitle("Tic Tac Toe");
+        primaryStage.setScene(scene);
+        primaryStage.setResizable(false);
+        primaryStage.show();
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+=== Das CSS-Styling (tictactoe.css)
+
+[source,css]
+----
+.root {
+    -fx-font-family: "Arial";
+    -fx-background-color: #f0f0f0;
+}
+
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.status-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #555555;
+}
+
+.reset-button {
+    -fx-background-color: #4286f4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+}
+
+.reset-button:hover {
+    -fx-background-color: #2a5db0;
+}
+
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+}
+
+.x-button {
+    -fx-text-fill: #e74c3c;
+}
+
+.o-button {
+    -fx-text-fill: #3498db;
+}
+----
+
+=== Analyse des TicTacToe-Beispiels
+
+Das TicTacToe-Beispiel zeigt die Anwendung vieler bereits besprochener Konzepte:
+
+1. *MVC-Muster*:
+   - Model: `GameModel` kapselt die Spiellogik
+   - View: FXML-Datei definiert die UI
+   - Controller: `TicTacToeController` verbindet Model und View
+
+2. *Layout*:
+   - `BorderPane` für die Gesamtstruktur
+   - `GridPane` für das Spielfeld
+   - `VBox` für den unteren Bereich
+
+3. *Event-Handling*:
+   - `Button.setOnAction()` mit Lambda-Ausdrücken für Klick-Events
+   - `@FXML private void handleReset()` für den Reset-Button
+
+4. *Bindung und Properties*:
+   - `currentPlayerProperty()` und `winnerProperty()` für reaktive Aktualisierungen
+   - Listener für Statusänderungen
+
+5. *CSS-Styling*:
+   - Verschiedene Stile für X und O
+   - Hover-Effekte für Buttons
+   - Anpassung von Schriftarten und Farben
+
+== Fortgeschrittene JavaFX-Konzepte
+
+=== Binding-Eigenschaften
+
+JavaFX bietet ein umfangreiches Property-System für die Bindung von Werten:
+
+[source,java]
+----
+// Einfache Bindung
+TextField textField = new TextField();
+Label label = new Label();
+label.textProperty().bind(textField.textProperty());
+
+// Bidirektionale Bindung
+Slider slider = new Slider(0, 100, 50);
+TextField valueField = new TextField("50");
+slider.valueProperty().bindBidirectional(
+    valueField.textProperty(), 
+    new NumberStringConverter()
+);
+
+// Berechnete Bindung
+DoubleProperty width = new SimpleDoubleProperty(10);
+DoubleProperty height = new SimpleDoubleProperty(20);
+DoubleProperty area = new SimpleDoubleProperty();
+area.bind(width.multiply(height));
+----
+
+=== Observable Collections
+
+Für die Verwaltung von Daten bietet JavaFX spezielle Collections:
+
+[source,java]
+----
+// ObservableList
+ObservableList<String> items = FXCollections.observableArrayList();
+items.addListener((ListChangeListener<String>) change -> {
+    while (change.next()) {
+        System.out.println("List changed!");
+    }
+});
+
+// Verbindung mit UI-Elementen
+ListView<String> listView = new ListView<>(items);
+----
+
+=== Animation
+
+JavaFX bietet verschiedene Möglichkeiten für Animationen:
+
+[source,java]
+----
+// Einfache Transition
+FadeTransition fade = new FadeTransition(Duration.millis(1000), node);
+fade.setFromValue(1.0);
+fade.setToValue(0.0);
+fade.play();
+
+// Parallele Animationen
+ParallelTransition parallel = new ParallelTransition();
+parallel.getChildren().addAll(
+    new FadeTransition(Duration.millis(1000), node1),
+    new RotateTransition(Duration.millis(1000), node2)
+);
+parallel.play();
+
+// Sequentielle Animationen
+SequentialTransition sequence = new SequentialTransition();
+sequence.getChildren().addAll(
+    new FadeTransition(Duration.millis(500), node),
+    new PauseTransition(Duration.millis(200)),
+    new FadeTransition(Duration.millis(500), node)
+);
+sequence.play();
+----
+
+=== Multithreading in JavaFX
+
+JavaFX verwendet ein Single-Thread-Modell für die UI. Für längere Operationen sollten Background-Threads verwendet werden:
+
+[source,java]
+----
+// Task für lange Operationen
+Task<String> task = new Task<String>() {
+    @Override
+    protected String call() throws Exception {
+        // Lange Operation
+        for (int i = 0; i < 100; i++) {
+            updateProgress(i, 100);
+            Thread.sleep(100);
+        }
+        return "Fertig!";
+    }
+};
+
+ProgressBar progressBar = new ProgressBar();
+progressBar.progressProperty().bind(task.progressProperty());
+
+task.setOnSucceeded(event -> {
+    resultLabel.setText(task.getValue());
+});
+
+new Thread(task).start();
+
+// Oder mit Platform.runLater für UI-Updates
+new Thread(() -> {
+    // Lange Operation
+    final String result = performLongOperation();
+    
+    Platform.runLater(() -> {
+        resultLabel.setText(result);
+    });
+}).start();
+----
+
+=== Internationalisierung
+
+JavaFX-Anwendungen können mit ResourceBundles internationalisiert werden:
+
+[source,java]
+----
+// ResourceBundle laden
+ResourceBundle bundle = ResourceBundle.getBundle("com.example.messages", 
+                                                 new Locale("de", "DE"));
+
+// In Code verwenden
+Label label = new Label(bundle.getString("greeting"));
+
+// In FXML verwenden
+FXMLLoader loader = new FXMLLoader(getClass().getResource("Main.fxml"));
+loader.setResources(bundle);
+Parent root = loader.load();
+----
+
+== Schlussfolgerung und Best Practices
+
+=== Best Practices für JavaFX-Anwendungen
+
+1. *Trennung von UI und Logik*:
+   - Verwenden Sie das MVC- oder MVVM-Muster
+   - Nutzen Sie FXML für die UI-Definition
+   - Halten Sie Controller schlank
+
+2. *Responsive UI*:
+   - Führen Sie lange Operationen in separaten Threads aus
+   - Verwenden Sie Task und Service für Background-Operationen
+   - Aktualisieren Sie die UI mit Platform.runLater()
+
+3. *Effiziente Datenverarbeitung*:
+   - Nutzen Sie Properties und Bindings
+   - Verwenden Sie Observable Collections
+   - Implementieren Sie Lazy Loading für große Datenmengen
+
+4. *Wartbare Codebasis*:
+   - Organisieren Sie Ihr Projekt in logische Pakete
+   - Verwenden Sie aussagekräftige Namen
+   - Dokumentieren Sie Ihren

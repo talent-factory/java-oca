@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2023 Daniel Senften
+ * Copyright (©) 2025. Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,26 +23,26 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _02operators;
 
+import _03class.Person;
 import lombok.Getter;
 
-/**
- * Abbild der verschiedenen Masseinheiten
- * (s. <a href="https://de.wikipedia.org/wiki/L%C3%A4ngenma%C3%9F">Wikipedia</a>).
- */
-public enum LengthUnit {
+@Getter
+public class Employee extends Person {
 
-    FEET(0.3048),
-    INCH(0.0254),
-    MEILE(1.482),
-    METER(1.0),
-    YARD(0.9144);
+    private static int counter;         // Zählt Anzhal Mitarbeitende
+    private final int employeeNumber;
 
-    @Getter
-    private final double conversionFactor;
-
-    LengthUnit(double conversionFactor) {
-        this.conversionFactor = conversionFactor;
+    public Employee() {
+        this("", "");
     }
+
+    public Employee(String firstName, String lastName) {
+        super(firstName, lastName);
+
+        counter = counter + 1;
+        employeeNumber = counter;
+    }
+
 }
