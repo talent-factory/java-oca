@@ -151,7 +151,7 @@ class LengthTest {
     void testToString() {
         Length length = new Length(5.0, LengthUnit.METER);
 
-        assertThat(length.toString(), is("5.0 meter"));
+        assertThat(length.toString(), is("5.0 m"));
     }
 
     @Test

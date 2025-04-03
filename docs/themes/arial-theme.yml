@@ -1,0 +1,14 @@
+font:
+  catalog:
+    Arial:
+      normal: arial.ttf
+      bold: arial-bold.ttf
+      italic: arial-italic.ttf
+      bold_italic: arial-bold-italic.ttf
+
+  # Schriftart für Haupttext
+  default_family: Arial
+
+  # Schriftart für Überschriften
+  heading:
+    font_family: Arial

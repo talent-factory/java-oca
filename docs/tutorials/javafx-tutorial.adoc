@@ -1,8 +1,17 @@
 = JavaFX: Ein umfassendes Tutorial
-:toc:
+:author: Daniel Senften
+:email: daniel.senften@talent-factory.ch
+:doctype: book
+:revnumber: 1.0.0-RC1+0002
+:revdate: {localdate}
+:toc: left
+include::../locale/attributes-de.adoc[]
 :toc-title: Inhaltsverzeichnis
 :sectnums:
 :source-highlighter: highlight.js
+:title-page-background-image: image:../images/title-image.png[top=0%, align=left, width=20%]
+:pdf-page-size: A4
+:ref: https://falconbyte.net/javafx-tutorial-und-einstieg
 
 == Einführung in JavaFX
 
@@ -104,8 +113,9 @@ In diesem Beispiel:
 
 JavaFX verwendet ein Baummodell, den sogenannten Scene Graph, um die UI-Komponenten darzustellen. Jeder Node im Baum kann ein Container, ein Steuerlement oder ein visuelles Element sein.
 
-image::scene-graph.png[Scene Graph, 400, 300]
+image::../images/scene-graph.svg[Scene Graph, 400, 300]
 
+.JavaFX Grndkomponenten
 Der Scene Graph bietet mehrere Vorteile:
 
 * *Komponentenbasiertes Design*: Jeder Teil der UI ist ein separater Node

@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2023 Daniel Senften
+ * Copyright (©) 2025. Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,7 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _03class;
+package _03class.currency;
 
 import lombok.Getter;
 

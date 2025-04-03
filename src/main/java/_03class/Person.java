@@ -25,9 +25,8 @@
 
 package _03class;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import _03class.length.Length;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -35,17 +34,19 @@ import java.time.LocalDate;
  * Represents a person with a first name, last name, and an optional birthdate.
  * The person's age can be dynamically calculated based on the current date if the birthdate is set.
  */
-@Getter
-@ToString
-@SuppressWarnings( "unused")
+@Data
 public class Person {
 
     // Eigenschaften
     private final String firstName;
     private final String lastName;
-
-    @Setter
     private LocalDate birthDate;
+    private int height;
+
+    // Null-Argument Constructor
+    public Person() {
+        this("", "");
+    }
 
     // Konstruktor
     public Person(String firstName, String lastName) {
@@ -56,7 +57,22 @@ public class Person {
     // Methoden
     @ToString.Include(name = "age")
     public int getAge() {
+        if (birthDate == null) {
+            return 0;
+        }
         return LocalDate.now().getYear() - birthDate.getYear();
+    }
+
+    @SuppressWarnings("all")
+    public void setBirthDate(@NonNull LocalDate birthDate) {
+        if (birthDate.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("BithDate must not be in the future");
+        }
+        this.birthDate = birthDate;
+    }
+
+    public boolean isGreaterThan(Person other) {
+        return this.height > other.getHeight();
     }
 
 }

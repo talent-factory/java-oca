@@ -25,6 +25,9 @@
 
 package _03class;
 
+import _03class.currency.Currency;
+import _03class.currency.Money;
+import _03class.currency.MoneyException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

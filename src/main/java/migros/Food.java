@@ -25,7 +25,7 @@
 
 package migros;
 
-import _03class.Money;
+import _03class.currency.Money;
 import lombok.Getter;
 
 import java.util.Date;

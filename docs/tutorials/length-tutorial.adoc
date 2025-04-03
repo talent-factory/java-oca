@@ -1,9 +1,16 @@
 = Tutorial: Eine Length-Klasse in Java implementieren
-:toc:
-:toc-title: Inhaltsverzeichnis
+:author: Daniel Senften
+:email: daniel.senften@talent-factory.ch
+:doctype: book
+:revnumber: 1.0.0-RC1+0002
+:revdate: {localdate}
+:toc: left
+include::../locale/attributes-de.adoc[]
+:sectnums:
 :source-highlighter: highlight.js
-:icons: font
-:imagesdir: images
+:title-logo-image: image:../images/length-title-image.png[top=5%, align=left, width=20%]
+:pdf-theme: ../themes/arial-theme.yml   // Für PDF-Ausgabe
+:pdf-page-size: A4
 
 == Einführung
 

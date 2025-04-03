@@ -4,6 +4,11 @@ plugins {
     id 'org.openjfx.javafxplugin' version '0.0.13'
 }
 
+
+group = 'education'
+version = '1.0.0-RC1+0002'
+description = 'oca'
+
 repositories {
     mavenLocal()
     maven {
@@ -41,6 +46,7 @@ dependencies {
     testImplementation 'org.hamcrest:hamcrest-library:2.2'
     testImplementation 'org.assertj:assertj-core:3.24.2'
 
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.10.0'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
 
@@ -51,10 +57,6 @@ dependencies {
     testAnnotationProcessor('org.projectlombok:lombok:1.18.36')
 }
 
-group = 'education'
-version = '1.0-SNAPSHOT'
-description = 'oca'
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
@@ -62,6 +64,30 @@ tasks.withType(JavaCompile).configureEach {
 javafx {
     version = '20'
     modules = ['javafx.controls', 'javafx.fxml', 'javafx.media']
+}
+
+tasks.register('updateAllAdocVersions') {
+    group = 'documentation'
+    description = 'Aktualisiert die Versionsnummer in allen .adoc Dateien'
+    doLast {
+        // Alle .adoc Dateien im Projekt suchen
+        fileTree(dir: projectDir, include: '**/*.adoc').each { adocFile ->
+            println "Aktualisiere Version in: ${adocFile.path}"
+            def content = adocFile.text
+            // Nur aktualisieren, wenn die Datei einen revnumber Eintrag hat
+            if (content.contains(':revnumber:')) {
+                content = content.replaceAll(':revnumber: .*', ':revnumber: ' + project.version)
+                adocFile.text = content
+                println "   Version aktualisiert auf: ${project.version}"
+            } else {
+                println "   Keine revnumber gefunden, überspringe Datei"
+            }
+        }
+    }
+}
+
+tasks.named('classes') {
+    dependsOn 'updateAllAdocVersions'
 }
 
 test {

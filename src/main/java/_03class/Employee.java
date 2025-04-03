@@ -23,9 +23,8 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _02operators;
+package _03class;
 
-import _03class.Person;
 import lombok.Getter;
 
 @Getter
