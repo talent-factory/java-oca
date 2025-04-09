@@ -1,0 +1,54 @@
+== Length-Klasse: Eine Implementierung für Längenberechnungen
+:author: Daniel Senften
+:email: daniel.senften@talent-factory.ch
+
+In diesem Abschnitt wird die Implementierung einer `Length`-Klasse beschrieben, die Längen in verschiedenen Einheiten (Meter, Millimeter, Zoll, etc.) darstellen und arithmetische Operationen zwischen ihnen durchführen kann.
+
+=== Überblick
+
+Die Length-Klasse ist ein ausgezeichnetes Beispiel für objektorientierte Programmierkonzepte wie Kapselung, Konstruktoren, Methodenüberschreibung und arithmetische Operationen.
+
+.Beispiel für die Verwendung der Length-Klasse
+[source,java]
+----
+Length ergebnis = new Length(1.2, LengthUnit.METER)
+                .add(new Length(3.4, LengthUnit.MILLIMETER))
+                .subtract(new Length(7, LengthUnit.INCH));
+----
+
+=== Hauptkomponenten
+
+Die Implementierung besteht aus den folgenden Hauptkomponenten:
+
+. *LengthUnit Enum*: Definiert verschiedene Maßeinheiten mit ihren Umrechnungsfaktoren
+. *Length Klasse*: Kapselt einen Längenwert mit seiner Einheit
+. *Tests*: JUnit 5 Tests zur Überprüfung der korrekten Funktionalität
+
+.Struktur der Length-Klasse
+[source,java]
+----
+/**
+ * Klasse zur Darstellung eines Längenwerts mit einer bestimmten Einheit.
+ * Unterstützt arithmetische Operationen zwischen Längen in verschiedenen Einheiten.
+ */
+public class Length {
+    private final double value;
+    private final LengthUnit unit;
+    
+    // Konstruktor und Methoden...
+}
+----
+
+=== Besonderheiten der Implementierung
+
+* *Unveränderlichkeit*: Die Klasse ist unveränderlich (immutable), was sie threadsicher macht
+* *Fluent Interface*: Methoden wie `add()` und `subtract()` ermöglichen Methodenverkettung
+* *Einheitenumrechnung*: Automatische Umrechnung zwischen verschiedenen Maßeinheiten
+* *Rechenoperationen*: Unterstützung für Addition, Subtraktion, Multiplikation und Division
+
+.Grafische Darstellung einer Längenumrechnung
+image::images/length-title-image.png[Längenumrechnung, 400, 300]
+
+=== Weitere Informationen
+
+Ein vollständiges Tutorial zur Implementierung der Length-Klasse finden Sie unter link:tutorials/length-tutorial.adoc[Length-Tutorial].

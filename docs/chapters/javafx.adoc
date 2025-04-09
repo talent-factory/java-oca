@@ -1,0 +1,36 @@
+== JavaFX: Ein umfassendes Tutorial
+:author: Daniel Senften
+:email: daniel.senften@talent-factory.ch
+
+JavaFX ist eine Bibliothek, die für die Erstellung von Rich Client Applications (RCAs) entwickelt wurde und Java Swing als primäre GUI-Bibliothek für Java ersetzt. JavaFX bietet moderne Grafikfunktionen, Medienfunktionen, sowie verbesserte Unterstützung für UI-Controls und CSS-Styling.
+
+=== Was ist JavaFX?
+
+JavaFX ist eine Plattform für die Entwicklung von Rich Internet Applications (RIAs) und Desktop-Anwendungen mit einer ansprechenden Benutzeroberfläche. Es bietet eine leistungsstarke und flexible Architektur, die auf modernen Grafikverarbeitungstechnologien basiert.
+
+=== Vorteile von JavaFX
+
+* *Moderne UI*: JavaFX bietet moderne UI-Kontrollelemente und -Designs
+* *FXML*: XML-basierte Beschreibungssprache für die Benutzeroberfläche
+* *CSS-Styling*: Vollständige Unterstützung für CSS3
+* *Scene Builder*: Visuelles Designtool für JavaFX-Anwendungen
+* *Multimedia*: Integrierte Unterstützung für Medien (Audio, Video)
+* *Hardware-Beschleunigung*: Nutzt die GPU für bessere Leistung
+* *Plattformunabhängigkeit*: Läuft auf allen gängigen Betriebssystemen
+
+=== Der Scene Graph
+JavaFX verwendet ein Baummodell, den sogenannten Scene Graph, um die UI-Komponenten darzustellen. Jeder Node im Baum kann ein Container, ein Steuerlement oder ein visuelles Element sein.
+
+.JavaFX Grundkomponenten und ihre hierarchische Struktur
+image::images/scene-graph.svg[Scene Graph, 400, 300]
+
+Der Scene Graph bietet mehrere Vorteile:
+
+* *Komponentenbasiertes Design*: Jeder Teil der UI ist ein separater Node
+* *Ereignisverteilung*: Events werden entlang des Baums weitergeleitet
+* *CSS-Styling*: Styling kann auf Teile des Baums angewendet werden
+* *Layoutmechanismen*: Elemente werden automatisch in der Hierarchie positioniert
+
+=== Weitere Informationen
+
+Weitere Informationen zu JavaFX finden Sie im vollständigen link:tutorials/javafx-tutorial.adoc[JavaFX-Tutorial].

@@ -1,1 +1,187 @@
-<svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1322.14" height="688.03" viewBox="0 0 1322.14 688.03"><defs><style>.cls-1,.cls-8{fill:#fff;}.cls-1,.cls-2{stroke:#cd2f89;stroke-width:3px;}.cls-1,.cls-2,.cls-9{stroke-miterlimit:10;}.cls-2{fill:none;}.cls-3{font-size:47px;fill:#424242;font-family:Arial-Black, Arial Black;font-weight:800;}.cls-4{letter-spacing:0.02em;}.cls-5{letter-spacing:0.02em;}.cls-6{letter-spacing:0.01em;}.cls-7,.cls-9{fill:#cd2f89;}.cls-8{font-size:33px;font-family:ArialMT, Arial;}.cls-9{stroke:#424242;stroke-width:2px;}</style></defs><rect class="cls-1" x="1.5" y="1.5" width="1319.14" height="685.03"/><rect class="cls-1" x="35.44" y="98.19" width="1252.8" height="557.48"/><line class="cls-2" x1="356.36" y1="66.27" x2="1320.64" y2="66.27"/><line class="cls-2" x1="1.5" y1="66.27" x2="131.28" y2="66.27"/><g id="_3l2C4k" data-name="3l2C4k"><image id="_3l2C4k-2" data-name="3l2C4k" width="119" height="21" transform="translate(1075.23 12.3) scale(1.91)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAWCAYAAAALmlj4AAAACXBIWXMAAAXYAAAF2AEJGiq9AAACUElEQVRoQ+3Zv08aYRwG8Oc46kG1saN0lRprV2BFQGhIxKTnZKQO1FXO9WITTGyo/wD2R2wNAQJDTbBJTbEmtvEfqEPdWEikFjhjQ1JrBV4Hki6+dww1Lbx5P+M9329yyZP3hvcEQggBxyxTpwGut/GCGccLZhwvmHG8YMaZOw30qkwmg+3t9xAgQBAE6gwhBHdHRhCLxah5N3izsYHbg4OQZZmaV6tVLC8vI5FIUHNmC363tQWL1QL3uAcXF7+v5AIEaCcneL621tUF37ENYWXlKQBcKVnTNMiyDK/XS1ttI4yaCoVIOp02nPlWLhObbchwphsUCh+I0+kk+Xz+zzNNqxGHw0Gera6SRqOhu8vsCWZJIPAAkiQhGl2EJPXB5XJhYsKPR3NziC4sQBRF3V1ecI9wu8fx6uULRBUFxWIR8XgckUjEsFzAoODQ5CQ+7+9Dkvqo+fmvcwT8frzd3KTm3PUbtttRr9dxevoDdvswzObO51N3IpvLotls6sUghMBsvqGbc9erUqkgGAxCWVTgcjoRCk0hlUrB4/EY7ukWPDBwSy/i/rGj8hGm5WnMhsOYfzwPURSxs1OAx+tFLpszLLnzGe9RgsmEaq2KWq2Gs7Of1Pz78TEEobvvekqlEsLhMB7KMhRFgWhqv+/Y2H182tuDz+dDMpmE3x+g7guEsPm7UFVVrL9eh9Vi1Z1ptVoYvTeK3Y+7ujP/m6qquNnfjydLS9QLm8PDr5iZmcXBwRfKNsMFc23d/X3i/hovmHG8YMbxghlnBkD/l8Yx4RL5tGZ0AVdWoAAAAABJRU5ErkJggg=="/></g><text class="cls-3" transform="translate(173.13 66.27)">St<tspan class="cls-4" x="54.8" y="0">a</tspan><tspan x="86.91" y="0">ge</tspan></text><text class="cls-3" transform="translate(174.77 175.68)">Scene</text><text class="cls-3" transform="translate(751.27 176.24)">Scene G<tspan class="cls-5" x="214.16" y="0">r</tspan><tspan class="cls-6" x="235.83" y="0">a</tspan><tspan x="267.63" y="0">ph</tspan></text><rect class="cls-7" x="806.87" y="229.84" width="208.29" height="74.06"/><rect class="cls-7" x="661.84" y="360.98" width="208.29" height="74.06"/><rect class="cls-7" x="496.76" y="492.13" width="208.29" height="74.06"/><rect class="cls-7" x="765.98" y="492.13" width="208.29" height="74.06"/><rect class="cls-7" x="926.95" y="360.98" width="208.29" height="74.06"/><text class="cls-8" transform="translate(831.53 279.16)">Root Node</text><text class="cls-8" transform="translate(956.25 410.71)">Leaf Node</text><text class="cls-8" transform="translate(524.76 542.83)">Leaf Node</text><text class="cls-8" transform="translate(794.65 543.2)">Leaf Node</text><text class="cls-8" transform="translate(671.73 410.35)">Parent Node</text><line class="cls-9" x1="911.01" y1="303.9" x2="784.5" y2="360.98"/><line class="cls-9" x1="912.7" y1="303.9" x2="1033.79" y2="360.98"/><line class="cls-9" x1="765.98" y1="435.04" x2="887.07" y2="492.13"/><line class="cls-9" x1="763.66" y1="435.04" x2="637.14" y2="492.13"/></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="800"
+   height="600"
+   viewBox="0 0 211.67 158.75"
+   version="1.1"
+   id="svg5"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2">
+    <marker
+       style="overflow:visible"
+       id="Arrow1"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="4.0606694"
+       markerHeight="6.7071066"
+       viewBox="0 0 4.0606602 6.7071068"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         d="M 3,-3 0,0 3,3"
+         id="path5057" />
+    </marker>
+  </defs>
+  <g
+     id="layer1">
+    <rect
+       style="fill:#ffffea;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect234"
+       width="189.4421"
+       height="144.44748"
+       x="12.059985"
+       y="6.3804741" />
+    <rect
+       style="fill:#d5e5ff;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1190"
+       width="58.930756"
+       height="20.501163"
+       x="81.539398"
+       y="18.825932" />
+    <text
+       xml:space="preserve"
+       style="font-size:7.7611px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="98.923553"
+       y="31.962177"
+       id="text1246"><tspan
+         id="tspan1244"
+         style="text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="98.923553"
+         y="31.962177">Stage</tspan></text>
+    <rect
+       style="fill:#d5ffea;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1302"
+       width="58.930763"
+       height="20.501164"
+       x="81.539398"
+       y="51.060501" />
+    <text
+       xml:space="preserve"
+       style="font-size:7.7611px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="110.95467"
+       y="64.196747"
+       id="text1306"><tspan
+         id="tspan1304"
+         style="text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="110.95467"
+         y="64.196747">Scene</tspan></text>
+    <rect
+       style="fill:#f9d5ff;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1362"
+       width="58.930763"
+       height="20.501164"
+       x="81.539398"
+       y="83.295074" />
+    <text
+       xml:space="preserve"
+       style="font-size:7.7611px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="111.00493"
+       y="96.579994"
+       id="text1366"><tspan
+         id="tspan1364"
+         style="text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="111.00493"
+         y="96.579994">StackPane</tspan></text>
+    <rect
+       style="fill:#f9ffd5;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1422"
+       width="37.930763"
+       height="20.501164"
+       x="33.539398"
+       y="119.18306" />
+    <rect
+       style="fill:#f9ffd5;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1476"
+       width="37.930763"
+       height="20.501164"
+       x="92.539398"
+       y="119.18306" />
+    <rect
+       style="fill:#f9ffd5;stroke:#000000;stroke-width:0.529;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1478"
+       width="37.930763"
+       height="20.501164"
+       x="148.53941"
+       y="119.18306" />
+    <text
+       xml:space="preserve"
+       style="font-size:7.7611px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="53.04348"
+       y="132.88394"
+       id="text1484"><tspan
+         id="tspan1482"
+         style="text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="53.04348"
+         y="132.88394">Button</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:7.7611px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="111.82957"
+       y="132.47931"
+       id="text1488"><tspan
+         id="tspan1486"
+         style="text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="111.82957"
+         y="132.47931">Label</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:7.7611px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="167.89185"
+       y="132.78426"
+       id="text1492"><tspan
+         id="tspan1490"
+         style="text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="167.89185"
+         y="132.78426">Image</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.529167;stroke-dasharray:none;marker-end:url(#Arrow1)"
+       d="M 110.8701,39.32711 V 51.060499"
+       id="path1557" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.529167;stroke-dasharray:none;marker-end:url(#Arrow1)"
+       d="M 110.8701,71.56167 V 83.295059"
+       id="path1559" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.529167;stroke-dasharray:none;marker-end:url(#Arrow1)"
+       d="M 95.81252,103.79624 60.97842,119.18306"
+       id="path1561" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.529167;stroke-dasharray:none;marker-end:url(#Arrow1)"
+       d="m 110.8701,103.79624 v 15.38682"
+       id="path1563" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.529167;stroke-dasharray:none;marker-end:url(#Arrow1)"
+       d="m 128.51254,103.79624 35.90242,15.38682"
+       id="path1565" />
+    <rect
+       style="fill:#ffffff;stroke:#000000;stroke-width:0.264583;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2325"
+       width="170.27858"
+       height="24.764404"
+       x="23.003023"
+       y="120.05132" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
+       x="26.994535"
+       y="128.8248"
+       id="text2331"><tspan
+         id="tspan2329"
+         style="stroke-width:0.264583"
+         x="26.994535"
+         y="128.8248">Legende:</tspan><tspan
+         style="stroke-width:0.264583"
+         x="26.994535"
+         y="135.88036"
+         id="tspan2333">- Stage: Hauptfenster der Anwendung</tspan><tspan
+         style="stroke-width:0.264583"
+         x="26.994535"
+         y="142.93591"
+         id="tspan2335">- Scene: Container für UI-Elemente</tspan></text>
+  </g>
+</svg>

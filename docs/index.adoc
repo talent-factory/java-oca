@@ -1,0 +1,84 @@
+= Java OCA Projektdokumentation
+:author: Daniel Senften
+:email: daniel.senften@talent-factory.ch
+:doctype: book
+:revnumber: 1.0.0
+:revdate: {localdate}
+:toc: left
+include::locale/attributes-de.adoc[]
+:sectnums:
+:source-highlighter: highlight.js
+:title-page-background-image: image:images/title-image.png[top=0%, align=left, width=20%]
+:pdf-page-size: A4
+
+== Übersicht
+
+Dieses Projekt enthält Code-Beispiele und Übungsaufgaben für die Oracle Certified Associate (OCA) Java SE 8 Programmer I Zertifizierungsprüfung. Es dient sowohl der Vorbereitung auf die Prüfung als auch als Lerngrundlage für Java-Programmierung.
+
+== Struktur des Projekts
+
+Das Projekt ist in verschiedene Themenbereiche unterteilt, die jeweils einem spezifischen Bereich des Java-Ökosystems oder der OCA-Prüfung entsprechen:
+
+* *_01hello*: Einfache Beispiele zum Einstieg in Java
+* *_02operators*: Beispiele zu Operatoren in Java
+* *_03class*: Klassen, Objekte und grundlegende OOP-Konzepte
+* *_05conditionals*: Bedingte Ausführung und Kontrollstrukturen
+* *_09inheritance*: Vererbung und Polymorphismus
+* *_12recursion*: Rekursive Algorithmen und Funktionen
+* *_21function*: Funktionen, Methoden und ihre Eigenschaften
+* *_22generics*: Generische Programmierung in Java
+* *_23lambda*: Lambda-Ausdrücke und funktionale Programmierung
+* *_24optional*: Optional-API für verbesserte Null-Behandlung
+* *_25stream*: Streams und funktionale Datenverarbeitung
+* *_26format*: Formatierung von Ausgaben und Strings
+* *_30swing*: Grundlagen der Swing-GUI-Bibliothek
+* *_31javafx*: JavaFX für moderne Benutzeroberflächen
+* *_40adt*: Abstrakte Datentypen und Datenstrukturen
+* *_50database*: Datenbankanbindung mit JDBC
+* *_60math*: Mathematische Funktionen und Algorithmen
+* *_70reflection*: Reflection-API und Metaprogrammierung
+* *_98stdlib*: Hilfsmittel und Utilities
+* *_99exam*: Spezifische Übungsbeispiele für die OCA-Prüfung
+
+== Wichtige Themen
+
+include::chapters/javafx.adoc[]
+
+include::chapters/length.adoc[]
+
+== Kompilieren und Ausführen
+
+Das Projekt verwendet Gradle als Build-System. Die wichtigsten Build-Befehle sind:
+
+[source,bash]
+----
+# Projekt bauen
+./gradlew build
+
+# Tests ausführen
+./gradlew test
+
+# Einzelne Klasse ausführen (Beispiel)
+./gradlew run --args="_01hello.HelloWorld"
+----
+
+== Lernressourcen
+
+Im Verzeichnis `/docs/books` befinden sich folgende empfohlene Bücher:
+
+* "OCA Java SE 8 Programmer I Certification Guide"
+* "A Programmer's Guide to Java SE 8 Oracle Certified Associate"
+
+== Prüfungsvorbereitung
+
+Die OCA Java SE 8 Programmer I Prüfung umfasst folgende Themenbereiche:
+
+* Java-Grundlagen
+* Arbeiten mit Java-Datentypen
+* Methoden und Kapselung
+* Java-API
+* Kontrollfluss
+* Arbeiten mit Vererbung
+* Ausnahmebehandlung
+
+Für jeden dieser Bereiche gibt es im Projekt entsprechende Beispiele und Übungen.

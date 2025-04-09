@@ -1,0 +1,53 @@
+@startuml TicTacToe
+'https://plantuml.com/de/class-diagram
+
+
+class TicTacToe {
+    + {static} main(args: String[]): void
+}
+
+class Game {
+    - board: Board
+    - humanPlayer: Player
+    - computerPlayer: ComputerPlayer
+    - currentPlayer: Player
+    - scanner: Scanner
+    + Game()
+    + start(): void
+    - processHumanTurn(): void
+    - processComputerTurn(): void
+    - switchPlayer(): void
+    - isGameOver(): boolean
+}
+
+class Board {
+    - grid: char[][]
+    - {static} SIZE: int
+    + Board()
+    - initializeBoard(): void
+    + printBoard(): void
+    + placeMark(position: int, mark: char): boolean
+    + hasWinner(): boolean
+    + isFull(): boolean
+    + getGrid(): char[][]
+    + isPositionEmpty(position: int): boolean
+}
+
+class Player {
+    # mark: char
+    + Player(mark: char)
+    + getMark(): char
+}
+
+class ComputerPlayer {
+    + ComputerPlayer(mark: char)
+    + makeMove(board: Board): void
+}
+
+TicTacToe ---> Game
+Game *-> Board
+Game o--> Player
+Game o--> ComputerPlayer
+Player <|- ComputerPlayer
+
+@enduml
