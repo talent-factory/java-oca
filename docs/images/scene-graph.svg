@@ -158,30 +158,31 @@
        style="fill:none;stroke:#000000;stroke-width:0.529167;stroke-dasharray:none;marker-end:url(#Arrow1)"
        d="m 128.51254,103.79624 35.90242,15.38682"
        id="path1565" />
+    <!-- Die Legende wurde nach unten verschoben und so positioniert, dass sie keine anderen Elemente überdeckt -->
     <rect
        style="fill:#ffffff;stroke:#000000;stroke-width:0.264583;stroke-dasharray:none;stroke-opacity:1"
        id="rect2325"
        width="170.27858"
        height="24.764404"
        x="23.003023"
-       y="120.05132" />
+       y="23.003023" />
     <text
        xml:space="preserve"
        style="font-size:5.64444px;line-height:1.25;font-family:Arial;-inkscape-font-specification:Arial;stroke-width:0.264583"
        x="26.994535"
-       y="128.8248"
+       y="31.776581"
        id="text2331"><tspan
          id="tspan2329"
          style="stroke-width:0.264583"
          x="26.994535"
-         y="128.8248">Legende:</tspan><tspan
+         y="31.776581">Legende:</tspan><tspan
          style="stroke-width:0.264583"
          x="26.994535"
-         y="135.88036"
+         y="38.832138"
          id="tspan2333">- Stage: Hauptfenster der Anwendung</tspan><tspan
          style="stroke-width:0.264583"
          x="26.994535"
-         y="142.93591"
+         y="45.887695"
          id="tspan2335">- Scene: Container für UI-Elemente</tspan></text>
   </g>
 </svg>
