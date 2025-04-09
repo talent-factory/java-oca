@@ -1,7 +1,7 @@
 /*
  * Released under MIT License
  *
- * Copyright (©) 2023. Daniel Senften
+ * Copyright (©) 2025. Daniel Senften
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,32 +23,7 @@
  * OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package _31javafx.tictactoe;
+package _31javafx._01hello;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
-
-@SuppressWarnings("all")
-public class Main extends Application {
-
-    public static void main(String[] args) {
-        launch(args);
-    }
-
-    @Override
-    public void start(Stage primaryStage) {
-        try {
-            BorderPane root = FXMLLoader.load(getClass().getResource("TicTacToe.fxml"));
-            Scene scene = new Scene(root, 300, 320);
-            scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
-            primaryStage.setScene(scene);
-            primaryStage.setResizable(false);
-            primaryStage.show();
-        } catch (Exception e) {
-            System.out.println("Can't start TicTacToe: " + e.getLocalizedMessage());
-        }
-    }
+public class HelloWorld_StackPane {
 }

@@ -5,6 +5,7 @@
 :revnumber: 1.0.0-RC1+0002
 :revdate: {localdate}
 :toc: left
+:imagesdir: ../images
 include::../locale/attributes-de.adoc[]
 :toc-title: Inhaltsverzeichnis
 :sectnums:
@@ -70,36 +71,7 @@ Eine grundlegende JavaFX-Anwendung muss von der Klasse `javafx.application.Appli
 
 [source,java]
 ----
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-
-public class HelloWorldApp extends Application {
-    
-    @Override
-    public void start(Stage primaryStage) {
-        // Button erstellen
-        Button btnHello = new Button("Hello World!");
-        
-        // Layout erstellen und Button hinzufügen
-        StackPane root = new StackPane();
-        root.getChildren().add(btnHello);
-        
-        // Scene erstellen
-        Scene scene = new Scene(root, 300, 200);
-        
-        // Stage konfigurieren
-        primaryStage.setTitle("Hello JavaFX");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-    
-    public static void main(String[] args) {
-        launch(args);
-    }
-}
+include::../../src/main/java/_31javafx/_01hello/HelloWorldApp.java[lines=28..]
 ----
 
 In diesem Beispiel:
@@ -109,11 +81,15 @@ In diesem Beispiel:
 3. Wir erstellen eine Scene mit dem StackPane als Root-Node
 4. Wir setzen die Scene auf die Stage und zeigen die Stage an
 
+.HelloWorldApp
+image::HelloWorldApp.png[width=30%]
+
 === Der Scene Graph
 
 JavaFX verwendet ein Baummodell, den sogenannten Scene Graph, um die UI-Komponenten darzustellen. Jeder Node im Baum kann ein Container, ein Steuerlement oder ein visuelles Element sein.
 
-image::../images/scene-graph.svg[Scene Graph, 400, 300]
+.Scene Graph
+image::scene-graph.svg[Scene Graph, 400, 300]
 
 .JavaFX Grndkomponenten
 Der Scene Graph bietet mehrere Vorteile:
@@ -131,14 +107,15 @@ JavaFX bietet verschiedene Layout Panes, die jeweils unterschiedliche Strategien
 
 `StackPane` stapelt Elemente übereinander. Das zuletzt hinzugefügte Element erscheint oben.
 
+.HelloWorldApp_StackPane.java
 [source,java]
 ----
-StackPane stackPane = new StackPane();
-stackPane.getChildren().addAll(
-    new Rectangle(200, 200, Color.LIGHTBLUE),
-    new Label("Ich bin über dem Rechteck")
-);
+include::../../src/main/java/_31javafx/_01hello/HelloWorldApp_StackPane.java[lines=42..46]
 ----
+
+.HelloWorldApp_StackPane
+image::HelloWorldApp_StackPane.png[width=30%]
+
 
 === HBox und VBox
 
@@ -839,385 +816,92 @@ Wir werden nun ein einfaches TicTacToe-Spiel entwickeln, um die gelernten Konzep
 src/
 ├── main/
 │   ├── java/
-│   │   └── com/
-│   │       └── example/
-│   │           └── tictactoe/
-│   │               ├── TicTacToeApp.java
-│   │               ├── TicTacToeController.java
-│   │               └── model/
-│   │                   └── GameModel.java
+│   │   └── _31javafx/
+│   │       └── tictactoe/
+│   │           ├── TicTacToeApp.java
+│   │           ├── TicTacToeController.java
+│   │           └── GameModel.java
 │   └── resources/
-│       ├── com/
-│       │   └── example/
-│       │       └── tictactoe/
-│       │           └── TicTacToe.fxml
-│       └── styles/
-│           └── tictactoe.css
+│       └── _31javafx/
+│           └── tictactoe/
+│               ├── TicTacToe.fxml
+│               └── tictactoe.css
 ----
 
 === Das Datenmodell (GameModel.java)
 
+Das Datenmodell kapselt die Spiellogik und verwendet das Observable-Pattern von JavaFX:
+
+==== Player-Enum
+
+Das Enum definiert die möglichen Zustände eines Feldes:
+
 [source,java]
 ----
-package com.example.tictactoe.model;
-
-import javafx.beans.property.ReadOnlyObjectProperty;
-import javafx.beans.property.ReadOnlyObjectWrapper;
-
-public class GameModel {
-    
-    public enum Player { EMPTY, X, O }
-    
-    private final int SIZE = 3;
-    private final Player[][] board = new Player[SIZE][SIZE];
-    private final ReadOnlyObjectWrapper<Player> currentPlayer = new ReadOnlyObjectWrapper<>(Player.X);
-    private final ReadOnlyObjectWrapper<Player> winner = new ReadOnlyObjectWrapper<>(Player.EMPTY);
-    private boolean gameOver = false;
-    
-    public GameModel() {
-        resetGame();
-    }
-    
-    public void resetGame() {
-        for (int i = 0; i < SIZE; i++) {
-            for (int j = 0; j < SIZE; j++) {
-                board[i][j] = Player.EMPTY;
-            }
-        }
-        currentPlayer.set(Player.X);
-        winner.set(Player.EMPTY);
-        gameOver = false;
-    }
-    
-    public boolean makeMove(int row, int col) {
-        if (gameOver || row < 0 || row >= SIZE || col < 0 || col >= SIZE || board[row][col] != Player.EMPTY) {
-            return false;
-        }
-        
-        board[row][col] = currentPlayer.get();
-        
-        // Überprüfen, ob der aktuelle Spieler gewonnen hat
-        if (checkWin(currentPlayer.get())) {
-            winner.set(currentPlayer.get());
-            gameOver = true;
-            return true;
-        }
-        
-        // Überprüfen, ob es ein Unentschieden gibt
-        boolean isFull = true;
-        for (int i = 0; i < SIZE; i++) {
-            for (int j = 0; j < SIZE; j++) {
-                if (board[i][j] == Player.EMPTY) {
-                    isFull = false;
-                    break;
-                }
-            }
-            if (!isFull) break;
-        }
-        
-        if (isFull) {
-            gameOver = true;
-            return true;
-        }
-        
-        // Spieler wechseln
-        currentPlayer.set(currentPlayer.get() == Player.X ? Player.O : Player.X);
-        return true;
-    }
-    
-    private boolean checkWin(Player player) {
-        // Zeilen überprüfen
-        for (int i = 0; i < SIZE; i++) {
-            if (board[i][0] == player && board[i][1] == player && board[i][2] == player) {
-                return true;
-            }
-        }
-        
-        // Spalten überprüfen
-        for (int i = 0; i < SIZE; i++) {
-            if (board[0][i] == player && board[1][i] == player && board[2][i] == player) {
-                return true;
-            }
-        }
-        
-        // Diagonalen überprüfen
-        if (board[0][0] == player && board[1][1] == player && board[2][2] == player) {
-            return true;
-        }
-        if (board[0][2] == player && board[1][1] == player && board[2][0] == player) {
-            return true;
-        }
-        
-        return false;
-    }
-    
-    public Player getCell(int row, int col) {
-        return board[row][col];
-    }
-    
-    public ReadOnlyObjectProperty<Player> currentPlayerProperty() {
-        return currentPlayer.getReadOnlyProperty();
-    }
-    
-    public Player getCurrentPlayer() {
-        return currentPlayer.get();
-    }
-    
-    public ReadOnlyObjectProperty<Player> winnerProperty() {
-        return winner.getReadOnlyProperty();
-    }
-    
-    public Player getWinner() {
-        return winner.get();
-    }
-    
-    public boolean isGameOver() {
-        return gameOver;
-    }
-}
+include::../snippets/tictactoe/model-enum.java[]
 ----
+
+==== Eigenschaften des Spielmodells
+
+Die wichtigsten Eigenschaften des Spielmodells:
+
+[source,java]
+----
+include::../snippets/tictactoe/model-properties.java[]
+----
+
+Das Modell verwendet ReadOnlyObjectWrapper für die Observable Properties, die Änderungen am Spielzustand beobachtbar machen.
 
 === Die FXML-Datei (TicTacToe.fxml)
 
+Die FXML-Datei definiert die Benutzeroberfläche deklarativ:
+
 [source,xml]
 ----
-<?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.text.Font?>
-
-<BorderPane xmlns="http://javafx.com/javafx/17"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.tictactoe.TicTacToeController"
-            prefHeight="400.0" prefWidth="400.0"
-            stylesheets="@../../styles/tictactoe.css">
-    <top>
-        <Label text="Tic Tac Toe" styleClass="title-label">
-            <BorderPane.margin>
-                <Insets top="20.0" />
-            </BorderPane.margin>
-            <font>
-                <Font size="24.0" />
-            </font>
-        </Label>
-    </top>
-    <center>
-        <GridPane fx:id="gameBoard" alignment="CENTER" hgap="10.0" vgap="10.0">
-            <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-            </padding>
-        </GridPane>
-    </center>
-    <bottom>
-        <VBox alignment="CENTER" spacing="10">
-            <Label fx:id="statusLabel" text="Spieler X ist am Zug" styleClass="status-label" />
-            <Button fx:id="resetButton" text="Neues Spiel" onAction="#handleReset" styleClass="reset-button" />
-            <padding>
-                <Insets bottom="20.0" />
-            </padding>
-        </VBox>
-    </bottom>
-</BorderPane>
+include::../snippets/tictactoe/fxml-structure.xml[]
 ----
 
 === Die Controller-Klasse (TicTacToeController.java)
 
+Der Controller verbindet die Benutzeroberfläche mit dem Datenmodell:
+
+==== Initialisierung
+
 [source,java]
 ----
-package com.example.tictactoe;
+include::../snippets/tictactoe/controller-initialize.java[]
+----
 
-import com.example.tictactoe.model.GameModel;
-import javafx.fxml.FXML;
-import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.GridPane;
-import javafx.scene.text.Font;
+==== Erstellung von Buttons
 
-public class TicTacToeController {
-    
-    @FXML
-    private GridPane gameBoard;
-    
-    @FXML
-    private Label statusLabel;
-    
-    @FXML
-    private Button resetButton;
-    
-    private GameModel gameModel;
-    private Button[][] buttons;
-    
-    @FXML
-    private void initialize() {
-        gameModel = new GameModel();
-        buttons = new Button[3][3];
-        
-        // Spielfeld erstellen
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                Button button = createButton(row, col);
-                buttons[row][col] = button;
-                gameBoard.add(button, col, row);
-            }
-        }
-        
-        // Spielstatus anzeigen
-        updateStatusLabel();
-        
-        // Aktuellen Spieler überwachen
-        gameModel.currentPlayerProperty().addListener((obs, oldPlayer, newPlayer) -> {
-            updateStatusLabel();
-        });
-        
-        // Gewinner überwachen
-        gameModel.winnerProperty().addListener((obs, oldWinner, newWinner) -> {
-            if (newWinner != GameModel.Player.EMPTY) {
-                statusLabel.setText("Spieler " + newWinner + " hat gewonnen!");
-            } else if (gameModel.isGameOver()) {
-                statusLabel.setText("Unentschieden!");
-            }
-        });
-    }
-    
-    private Button createButton(int row, int col) {
-        Button button = new Button();
-        button.setMinSize(80, 80);
-        button.setPrefSize(80, 80);
-        button.setFont(Font.font(36));
-        button.setAlignment(Pos.CENTER);
-        
-        button.setOnAction(event -> {
-            if (!gameModel.isGameOver() && gameModel.makeMove(row, col)) {
-                updateButton(row, col);
-            }
-        });
-        
-        return button;
-    }
-    
-    private void updateButton(int row, int col) {
-        GameModel.Player player = gameModel.getCell(row, col);
-        Button button = buttons[row][col];
-        
-        switch (player) {
-            case X:
-                button.setText("X");
-                button.getStyleClass().add("x-button");
-                break;
-            case O:
-                button.setText("O");
-                button.getStyleClass().add("o-button");
-                break;
-            default:
-                button.setText("");
-                break;
-        }
-    }
-    
-    private void updateStatusLabel() {
-        if (!gameModel.isGameOver()) {
-            statusLabel.setText("Spieler " + gameModel.getCurrentPlayer() + " ist am Zug");
-        }
-    }
-    
-    @FXML
-    private void handleReset() {
-        gameModel.resetGame();
-        
-        // Spielfeld zurücksetzen
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                buttons[row][col].setText("");
-                buttons[row][col].getStyleClass().removeAll("x-button", "o-button");
-            }
-        }
-        
-        updateStatusLabel();
-    }
-}
+[source,java]
+----
+include::../snippets/tictactoe/controller-button.java[]
+----
+
+==== Aktualisierung der UI
+
+[source,java]
+----
+include::../snippets/tictactoe/controller-update.java[]
 ----
 
 === Die Hauptanwendung (TicTacToeApp.java)
 
+Die Hauptanwendung lädt die FXML-Datei und startet die Anwendung:
+
 [source,java]
 ----
-package com.example.tictactoe;
-
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-
-public class TicTacToeApp extends Application {
-    
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("TicTacToe.fxml"));
-        
-        Scene scene = new Scene(root, 400, 400);
-        
-        primaryStage.setTitle("Tic Tac Toe");
-        primaryStage.setScene(scene);
-        primaryStage.setResizable(false);
-        primaryStage.show();
-    }
-    
-    public static void main(String[] args) {
-        launch(args);
-    }
-}
+include::../snippets/tictactoe/app-start.java[]
 ----
 
 === Das CSS-Styling (tictactoe.css)
 
+Die CSS-Datei definiert das visuelle Erscheinungsbild:
+
 [source,css]
 ----
-.root {
-    -fx-font-family: "Arial";
-    -fx-background-color: #f0f0f0;
-}
-
-.title-label {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #333333;
-}
-
-.status-label {
-    -fx-font-size: 16px;
-    -fx-text-fill: #555555;
-}
-
-.reset-button {
-    -fx-background-color: #4286f4;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-padding: 8 16 8 16;
-}
-
-.reset-button:hover {
-    -fx-background-color: #2a5db0;
-}
-
-.button {
-    -fx-background-color: white;
-    -fx-border-color: #cccccc;
-}
-
-.x-button {
-    -fx-text-fill: #e74c3c;
-}
-
-.o-button {
-    -fx-text-fill: #3498db;
-}
+include::../snippets/tictactoe/css-styles.css[]
 ----
 
 === Analyse des TicTacToe-Beispiels
