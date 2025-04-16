@@ -1,0 +1,438 @@
+= JavaFX Event-Handling
+:revealjs_theme: moon
+:revealjs_history: true
+:revealjs_transition: slide
+:imagesdir: ../images
+:source-highlighter: highlight.js
+:customcss: custom.css
+:icons: font
+
+== Was ist Event-Handling?
+
+[.notes]
+--
+Erläutere hier die grundsätzliche Bedeutung von Event-Handling als reaktives Programmierkonzept.
+--
+
+* Reagieren auf Benutzerinteraktionen
+* Basis interaktiver Anwendungen
+* Asynchrones Programmiermodell
+* Event = "etwas ist passiert"
+
+[.fragment]
+*Events sind das A und O interaktiver Anwendungen!*
+
+== Die Event-Handler-Kette
+
+[.notes]
+--
+Erkläre den Prozess im JavaFX Event-System.
+--
+
+image::event-lifecycle.png[Event Flow]
+
+1. Event wird ausgelöst
+2. Event wird durch Event-Filter verarbeitet (Phase 1)
+3. Event erreicht sein Ziel (Phase 2)
+4. Event "bubbled up" zu übergeordneten Nodes (Phase 3)
+
+== Event-Typen in JavaFX
+
+[cols="1,3"]
+|===
+|Event-Klasse |Beschreibung
+
+|*ActionEvent*
+|Button-Klicks, Menüauswahl
+
+|*MouseEvent*
+|Mausbewegungen, -klicks
+
+|*KeyEvent*
+|Tastatureingaben 
+
+|*WindowEvent*
+|Fensteraktionen (schließen, etc.)
+|===
+
+== Einfachstes Beispiel: Button-Klick
+
+[source,java]
+----
+Button button = new Button("Klick mich");
+
+button.setOnAction(event -> {
+    System.out.println("Button wurde geklickt!");
+});
+----
+
+== Event-Handler mit Anonymer Klasse
+
+[.notes]
+--
+Zeige die traditionelle Methode mit einer anonymen Klasse.
+--
+
+[source,java]
+----
+button.setOnAction(new EventHandler<ActionEvent>() {
+    @Override
+    public void handle(ActionEvent event) {
+        System.out.println("Button wurde geklickt!");
+    }
+});
+----
+
+[.fragment]
+_Ziemlich umständlich, oder?_
+
+== Event-Handler mit Lambda-Ausdruck
+
+[.notes]
+--
+Zeige die moderne Methode mit einem Lambda-Ausdruck.
+--
+
+[source,java]
+----
+button.setOnAction(event -> 
+    System.out.println("Button wurde geklickt!")
+);
+----
+
+[.fragment]
+_Viel besser!_
+
+== Event-Handler mit Methodenreferenz
+
+[.notes]
+--
+Zeige die Verwendung von Methodenreferenzen.
+--
+
+[source,java]
+----
+// Methode definieren
+private void handleButtonClick(ActionEvent event) {
+    System.out.println("Button wurde geklickt!");
+}
+
+// Methode als Handler verwenden
+button.setOnAction(this::handleButtonClick);
+----
+
+[.fragment]
+_Elegant und wiederverwendbar!_
+
+== Maus-Events
+
+[.notes]
+--
+Gehe auf die wichtigsten Maus-Events ein.
+--
+
+[source,java]
+----
+// Verschiedene Maus-Event-Typen
+node.setOnMouseClicked(e -> { /* ... */ });
+node.setOnMousePressed(e -> { /* ... */ });
+node.setOnMouseReleased(e -> { /* ... */ });
+node.setOnMouseMoved(e -> { /* ... */ });
+node.setOnMouseDragged(e -> { /* ... */ });
+node.setOnMouseEntered(e -> { /* ... */ });
+node.setOnMouseExited(e -> { /* ... */ });
+----
+
+== Tastatur-Events
+
+[.notes]
+--
+Gehe auf die wichtigsten Tastatur-Events ein.
+--
+
+[source,java]
+----
+scene.setOnKeyPressed(e -> {
+    if (e.getCode() == KeyCode.SPACE) {
+        // Leertaste wurde gedrückt
+    }
+});
+
+scene.setOnKeyReleased(e -> { /* ... */ });
+scene.setOnKeyTyped(e -> { /* ... */ });
+----
+
+== Event Filtering vs. Event Handling
+
+[.notes]
+--
+Erkläre den Unterschied zwischen Filtern und Handlern.
+--
+
+* *Event Filter*: Wird _vor_ dem Erreichen des Ziels ausgeführt
+* *Event Handler*: Wird _nach_ dem Erreichen des Ziels ausgeführt
+
+[.fragment]
+[source,java]
+----
+// Event-Filter
+node.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> {
+    System.out.println("Filter: Bevor das Event verarbeitet wird");
+});
+
+// Event-Handler
+node.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
+    System.out.println("Handler: Nach dem Event durch Bubbling");
+});
+----
+
+== Event Bubbling
+
+[.notes]
+--
+Erkläre das Event Bubbling Konzept mit einem Beispiel.
+--
+
+image::event-lifecycle.png[Event Bubbling, 400, 300]
+
+* Events "wandern" von unten nach oben im Scene Graph
+* Jeder übergeordnete Node kann auf das Event reagieren
+* Mit `event.consume()` kann das Bubbling gestoppt werden
+
+== Event Consuming
+
+[.notes]
+--
+Zeige, wie Events "konsumiert" werden können.
+--
+
+[source,java]
+----
+childNode.setOnMouseClicked(e -> {
+    System.out.println("Kind wurde geklickt");
+    e.consume(); // Stoppt das Bubbling!
+});
+
+parentNode.setOnMouseClicked(e -> {
+    // Wird nicht ausgeführt, wenn das Kind geklickt 
+    // und das Event konsumiert wurde
+    System.out.println("Elternelement wurde geklickt");
+});
+----
+
+== Nützliche Methoden für Events
+
+[.notes]
+--
+Stelle einige häufig verwendete Methoden vor.
+--
+
+[source,java]
+----
+// Für MouseEvent
+double x = event.getX();       // x-Koordinate
+double y = event.getY();       // y-Koordinate
+boolean shift = event.isShiftDown(); // Modifier-Tasten
+
+// Für KeyEvent
+KeyCode code = event.getCode();  // Welche Taste?
+String text = event.getText();   // Welches Zeichen?
+
+// Für alle Events
+Object source = event.getSource(); // Auslöser des Events
+event.consume();                // Event konsumieren
+----
+
+== Beispiel: Drag & Drop
+
+[.notes]
+--
+Zeige ein einfaches Drag & Drop Beispiel.
+--
+
+[source,java]
+----
+// Start des Drag-Vorgangs
+node.setOnMousePressed(e -> {
+    startX = e.getSceneX() - node.getTranslateX();
+    startY = e.getSceneY() - node.getTranslateY();
+});
+
+// Während des Drag-Vorgangs
+node.setOnMouseDragged(e -> {
+    node.setTranslateX(e.getSceneX() - startX);
+    node.setTranslateY(e.getSceneY() - startY);
+});
+----
+
+== Eigene Events erstellen
+
+[.notes]
+--
+Zeige, wie eigene Event-Typen erstellt werden können.
+--
+
+[source,java]
+----
+// Eigenen Event-Typ definieren
+public class GameEvent extends Event {
+    public static final EventType<GameEvent> GAME_OVER = 
+            new EventType<>(Event.ANY, "GAME_OVER");
+    
+    private final String winner;
+    
+    public GameEvent(String winner) {
+        super(GAME_OVER);
+        this.winner = winner;
+    }
+    
+    public String getWinner() {
+        return winner;
+    }
+}
+----
+
+== Eigene Events auslösen
+
+[.notes]
+--
+Zeige, wie eigene Events ausgelöst werden.
+--
+
+[source,java]
+----
+// Event auslösen
+Button endGameButton = new Button("Spiel beenden");
+endGameButton.setOnAction(e -> {
+    GameEvent gameOverEvent = new GameEvent("Spieler 1");
+    node.fireEvent(gameOverEvent);
+});
+
+// Event behandeln
+node.addEventHandler(GameEvent.GAME_OVER, e -> {
+    System.out.println("Spiel vorbei! " + 
+                      "Gewinner: " + e.getWinner());
+});
+----
+
+== FXML und Event-Handling
+
+[.notes]
+--
+Zeige, wie Events in FXML-Controllern behandelt werden.
+--
+
+.sample.fxml
+[source,xml]
+----
+<Button fx:id="myButton" 
+        text="Klick mich" 
+        onAction="#handleButtonClick"/>
+----
+
+.SampleController.java
+[source,java]
+----
+public class SampleController {
+    @FXML
+    private Button myButton;
+    
+    @FXML
+    private void handleButtonClick(ActionEvent event) {
+        System.out.println("Button wurde geklickt!");
+    }
+}
+----
+
+== Lange Operationen vermeiden
+
+[.notes]
+--
+Erkläre, warum blocking operations in Event-Handlern vermieden werden sollten.
+--
+
+[source,java]
+----
+// NICHT MACHEN:
+button.setOnAction(e -> {
+    try {
+        Thread.sleep(5000); // UI wird einfrieren!
+    } catch (InterruptedException ex) {
+        ex.printStackTrace();
+    }
+});
+
+// Besser:
+button.setOnAction(e -> {
+    new Thread(() -> {
+        // Lange Operation ausführen
+        Platform.runLater(() -> {
+            // UI aktualisieren
+        });
+    }).start();
+});
+----
+
+== Praxistipp: TextField mit Enter-Taste
+
+[.notes]
+--
+Zeige ein praktisches Beispiel für die Verwendung von KeyEvents.
+--
+
+[source,java]
+----
+TextField textField = new TextField();
+textField.setOnKeyPressed(event -> {
+    if (event.getCode() == KeyCode.ENTER) {
+        String text = textField.getText();
+        System.out.println("Eingabe: " + text);
+        textField.clear();
+    }
+});
+----
+
+== Übung: Interaktives TicTacToe
+
+[.notes]
+--
+Stelle hier eine Übungsaufgabe vor, bei der die Studierenden ein interaktives TicTacToe-Spiel erstellen sollen.
+--
+
+* Erstellen Sie ein 3x3-Spielfeld mit Buttons
+* Implementieren Sie die Spiellogik (X und O abwechselnd)
+* Zeigen Sie den aktuellen Spieler an
+* Überprüfen Sie auf Sieg oder Unentschieden
+* Button zum Neustarten des Spiels
+
+== Zusammenfassung
+
+[.notes]
+--
+Fasse die wichtigsten Punkte des Vortrags zusammen.
+--
+
+* Events sind zentral für interaktive JavaFX-Anwendungen
+* Verschiedene Arten, Event-Handler zu implementieren
+* Event-Bubbling und -Filtering für komplexe Interaktionen
+* Multithreading für UI-Responsiveness beachten
+* Eigene Events für spezielle Anwendungsfälle
+
+== Nächste Schritte
+
+[.notes]
+--
+Gib Hinweise, wie die Teilnehmer ihr Wissen vertiefen können.
+--
+
+* Komplexere Event-Verarbeitung mit EventHandler-Komposition
+* JavaFX Properties und Bindings als Alternative
+* JavaFX-Animations mit EventHandler integrieren
+* Netzwerkevents in größeren Anwendungen
+* Anbindung an reaktive Frameworks (RxJava, etc.)
+
+== Fragen?
+
+[.center]
+*Vielen Dank für Ihre Aufmerksamkeit!*
+

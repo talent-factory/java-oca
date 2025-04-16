@@ -1,0 +1,635 @@
+= JavaFX Event-Handling: Ein interaktives Tutorial
+:toc:
+:toc-title: Inhaltsverzeichnis
+:source-highlighter: highlight.js
+:imagesdir: ../images
+:revealjs-theme: moon
+:icons: font
+
+== Einleitung
+
+Dieses Tutorial führt in das Event-Handling in JavaFX ein - einen der wichtigsten Aspekte für die Entwicklung interaktiver Benutzeroberflächen. Wir beginnen mit den grundlegenden Konzepten und steigern uns zu komplexeren Anwendungen.
+
+=== Lernziele
+
+Nach diesem Tutorial werden Sie:
+
+* Das JavaFX Event-Modell verstehen
+* Verschiedene Arten von Events und deren Anwendungen kennen
+* Events mit verschiedenen Techniken verarbeiten können
+* Lambda-Ausdrücke für Event-Handling einsetzen können
+* Event-Filter und Bubbling verstehen und nutzen
+* Eigene Events erstellen und verarbeiten können
+
+== Grundlagen des Event-Handlings
+
+=== Was sind Events?
+
+Events (Ereignisse) sind Meldungen, die vom System oder durch Benutzerinteraktionen ausgelöst werden. Sie teilen der Anwendung mit, dass etwas passiert ist, worauf die Anwendung reagieren sollte.
+
+[NOTE]
+====
+*Beispiele für Events:*
+
+* Ein Benutzer klickt auf einen Button
+* Eine Taste wird gedrückt
+* Die Maus wird bewegt
+* Ein Timer läuft ab
+* Daten werden empfangen
+====
+
+=== Das JavaFX Event-Modell
+
+JavaFX verwendet ein hierarchisches Event-Modell:
+
+1. *Event Source* - Das Objekt, das das Event auslöst (z.B. ein Button)
+2. *Event* - Das Event-Objekt selbst (z.B. MouseEvent, ActionEvent)
+3. *Event Target* - Das Objekt, das auf das Event reagieren soll
+4. *Event Handler* - Der Code, der ausgeführt wird, wenn das Event auftritt
+
+=== Event-Typen in JavaFX
+
+JavaFX bietet verschiedene Event-Klassen für unterschiedliche Ereignistypen:
+
+[cols="1,2,2", options="header"]
+|===
+|Event-Klasse |Beschreibung |Typische Anwendung
+
+|ActionEvent
+|Wird ausgelöst, wenn eine Aktion stattfindet
+|Button-Klicks, Menü-Auswahlen
+
+|MouseEvent
+|Wird bei Mausaktionen ausgelöst
+|Klicks, Bewegungen, Drag-and-Drop
+
+|KeyEvent
+|Wird bei Tastatureingaben ausgelöst
+|Tastenkombinationen, Texteingabe
+
+|WindowEvent
+|Wird bei Fensteraktionen ausgelöst
+|Schließen, Minimieren eines Fensters
+
+|InputEvent
+|Basisklasse für Eingabe-Events
+|Allgemeine Eingabeverarbeitung
+|===
+
+== Praxisbeispiel 1: Einfaches Event-Handling
+
+=== Beispiel: Button-Klick verarbeiten
+
+[source,java]
+----
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
+public class ButtonClickExample extends Application {
+    
+    @Override
+    public void start(Stage primaryStage) {
+        // Button erstellen
+        Button btn = new Button("Klick mich!");
+        
+        // Event-Handler mit anonymer innerer Klasse
+        btn.setOnAction(event -> {
+            System.out.println("Button wurde geklickt!");
+            btn.setText("Danke für den Klick!");
+        });
+        
+        // Layout erstellen und Button hinzufügen
+        StackPane root = new StackPane();
+        root.getChildren().add(btn);
+        
+        // Scene erstellen und anzeigen
+        Scene scene = new Scene(root, 300, 200);
+        primaryStage.setTitle("Button-Klick Beispiel");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+=== Erklärung des Beispiels
+
+1. Wir erstellen einen Button mit dem Text "Klick mich!"
+2. Wir fügen dem Button einen Event-Handler für das ActionEvent hinzu
+3. Im Event-Handler ändern wir den Text des Buttons, wenn er geklickt wird
+4. Wir verwenden einen Lambda-Ausdruck für den Event-Handler
+
+[TIP]
+====
+Lambda-Ausdrücke (eingeführt in Java 8) machen den Code für Event-Handler viel kürzer und lesbarer!
+====
+
+== Verschiedene Arten des Event-Handlings
+
+=== 1. Anonyme innere Klassen (traditioneller Ansatz)
+
+[source,java]
+----
+button.setOnAction(new EventHandler<ActionEvent>() {
+    @Override
+    public void handle(ActionEvent event) {
+        System.out.println("Button wurde geklickt!");
+    }
+});
+----
+
+=== 2. Lambda-Ausdrücke (moderner Ansatz)
+
+[source,java]
+----
+button.setOnAction(event -> System.out.println("Button wurde geklickt!"));
+----
+
+=== 3. Methodenreferenzen (elegant und wiederverwendbar)
+
+[source,java]
+----
+// Separate Methode definieren
+private void handleButtonClick(ActionEvent event) {
+    System.out.println("Button wurde geklickt!");
+}
+
+// Methode als Handler verwenden
+button.setOnAction(this::handleButtonClick);
+----
+
+=== 4. FXML und @FXML Annotation (MVC-Ansatz)
+
+.MainView.fxml
+[source,xml]
+----
+<Button fx:id="myButton" text="Klick mich!" onAction="#handleButtonClick"/>
+----
+
+.MainController.java
+[source,java]
+----
+public class MainController {
+    @FXML
+    private Button myButton;
+    
+    @FXML
+    private void handleButtonClick(ActionEvent event) {
+        System.out.println("Button wurde geklickt!");
+    }
+}
+----
+
+== Praxisbeispiel 2: Maus-Events
+
+=== Beispiel: Verschiedene Maus-Events
+
+[source,java]
+----
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+
+public class MouseEventsExample extends Application {
+    
+    private Label statusLabel;
+    
+    @Override
+    public void start(Stage primaryStage) {
+        // Status-Label erstellen
+        statusLabel = new Label("Bewege die Maus über das Rechteck");
+        
+        // Rechteck erstellen
+        Rectangle rect = new Rectangle(200, 100);
+        rect.setFill(Color.LIGHTBLUE);
+        
+        // Maus-Event-Handler hinzufügen
+        rect.setOnMouseEntered(this::handleMouseEntered);
+        rect.setOnMouseExited(this::handleMouseExited);
+        rect.setOnMouseClicked(this::handleMouseClicked);
+        rect.setOnMouseMoved(this::handleMouseMoved);
+        
+        // Layout erstellen
+        VBox root = new VBox(10);
+        root.getChildren().addAll(statusLabel, rect);
+        
+        // Scene erstellen und anzeigen
+        Scene scene = new Scene(root, 300, 200);
+        primaryStage.setTitle("Maus-Events Beispiel");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+    
+    private void handleMouseEntered(MouseEvent event) {
+        statusLabel.setText("Maus ist im Rechteck");
+        Rectangle rect = (Rectangle) event.getSource();
+        rect.setFill(Color.LIGHTGREEN);
+    }
+    
+    private void handleMouseExited(MouseEvent event) {
+        statusLabel.setText("Maus hat das Rechteck verlassen");
+        Rectangle rect = (Rectangle) event.getSource();
+        rect.setFill(Color.LIGHTBLUE);
+    }
+    
+    private void handleMouseClicked(MouseEvent event) {
+        statusLabel.setText(String.format(
+            "Klick bei (%.1f, %.1f) mit %d Klicks", 
+            event.getX(), event.getY(), event.getClickCount()
+        ));
+    }
+    
+    private void handleMouseMoved(MouseEvent event) {
+        // Optional: Zeige Koordinaten während der Bewegung
+        // statusLabel.setText(String.format("X: %.1f, Y: %.1f", event.getX(), event.getY()));
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+=== Nützliche Methoden des MouseEvent
+
+[cols="1,2", options="header"]
+|===
+|Methode |Beschreibung
+
+|getX(), getY()
+|Position des Events im lokalen Koordinatensystem
+
+|getSceneX(), getSceneY()
+|Position des Events im Koordinatensystem der Scene
+
+|getScreenX(), getScreenY()
+|Position des Events auf dem Bildschirm
+
+|getButton()
+|Welche Maustaste gedrückt wurde
+
+|getClickCount()
+|Wie oft geklickt wurde (Doppelklick = 2)
+
+|isShiftDown(), isControlDown(), isAltDown()
+|Ob Shift/Ctrl/Alt während des Events gedrückt war
+|===
+
+== Event-Bubbling und Event-Filter
+
+=== Event-Bubbling
+
+In JavaFX "bubbles" ein Event nach der Verarbeitung durch den direkten Empfänger zu den übergeordneten Nodes im Scene Graph hoch.
+
+[source,java]
+----
+// Event-Handler auf verschiedenen Ebenen
+Button button = new Button("Klick mich");
+VBox vbox = new VBox(button);
+
+// Event-Handler für den Button
+button.setOnAction(event -> {
+    System.out.println("Button-Handler");
+    // event.consume(); // Würde Bubbling verhindern
+});
+
+// Event-Handler für die VBox (wird durch Bubbling erreicht)
+vbox.addEventHandler(ActionEvent.ANY, event -> {
+    System.out.println("VBox-Handler durch Bubbling");
+});
+----
+
+=== Event-Filter
+
+Event-Filter werden ausgeführt, bevor das Event den eigentlichen Ziel-Node erreicht:
+
+[source,java]
+----
+// Event-Filter für die VBox
+vbox.addEventFilter(ActionEvent.ANY, event -> {
+    System.out.println("VBox-Filter VOR dem Button-Handler");
+    // event.consume(); // Würde verhindern, dass das Event den Button erreicht
+});
+----
+
+=== Der Event-Lifecycle
+
+1. Das Event wird erstellt
+2. Event-Filter werden angewendet (von oben nach unten im Scene Graph)
+3. Der Ziel-Node verarbeitet das Event
+4. Event-Bubbling findet statt (von unten nach oben im Scene Graph)
+5. Das Event wird verarbeitet oder verworfen
+
+.Event-Lifecycle
+image::event-lifecycle.png[Event Lifecycle, width=80%]
+
+== Praxisbeispiel 3: Tastatur-Events
+
+=== Beispiel: Tastatureingabe verarbeiten
+
+[source,java]
+----
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class KeyboardEventsExample extends Application {
+    
+    private Label statusLabel;
+    private TextField textField;
+    
+    @Override
+    public void start(Stage primaryStage) {
+        // UI-Elemente erstellen
+        statusLabel = new Label("Drücke eine Taste im Textfeld");
+        textField = new TextField();
+        
+        // Key-Event-Handler hinzufügen
+        textField.setOnKeyPressed(this::handleKeyPressed);
+        textField.setOnKeyReleased(this::handleKeyReleased);
+        textField.setOnKeyTyped(this::handleKeyTyped);
+        
+        // Layout erstellen
+        VBox root = new VBox(10);
+        root.getChildren().addAll(statusLabel, textField);
+        
+        // Scene erstellen und anzeigen
+        Scene scene = new Scene(root, 300, 200);
+        primaryStage.setTitle("Tastatur-Events Beispiel");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+        
+        // Textfeld fokussieren
+        textField.requestFocus();
+    }
+    
+    private void handleKeyPressed(KeyEvent event) {
+        String modifiers = getModifiersText(event);
+        KeyCode code = event.getCode();
+        
+        statusLabel.setText(String.format(
+            "Taste gedrückt: %s %s", 
+            modifiers, code.getName()
+        ));
+        
+        // Beispiel für spezielle Tastenbehandlung
+        if (code == KeyCode.ESCAPE) {
+            textField.clear();
+        }
+    }
+    
+    private void handleKeyReleased(KeyEvent event) {
+        // Optional: Reagiere auf Loslassen der Taste
+    }
+    
+    private void handleKeyTyped(KeyEvent event) {
+        // KeyTyped wird für druckbare Zeichen ausgelöst
+        // System.out.println("Zeichen eingegeben: " + event.getCharacter());
+    }
+    
+    private String getModifiersText(KeyEvent event) {
+        StringBuilder sb = new StringBuilder();
+        
+        if (event.isShiftDown()) sb.append("Shift+");
+        if (event.isControlDown()) sb.append("Ctrl+");
+        if (event.isAltDown()) sb.append("Alt+");
+        if (event.isMetaDown()) sb.append("Meta+");
+        
+        return sb.toString();
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+=== Unterschied zwischen KeyEvent-Typen
+
+[cols="1,2", options="header"]
+|===
+|Event-Typ |Beschreibung
+
+|KEY_PRESSED
+|Wird ausgelöst, wenn eine Taste gedrückt wird
+
+|KEY_RELEASED
+|Wird ausgelöst, wenn eine Taste losgelassen wird
+
+|KEY_TYPED
+|Wird für druckbare Zeichen ausgelöst
+|===
+
+[IMPORTANT]
+====
+KEY_TYPED liefert keine KeyCode-Information, sondern nur das eingegebene Zeichen (bereits mit Berücksichtigung der Tastaturlayout-Einstellungen).
+====
+
+== Eigene Events erstellen
+
+=== Eigene Event-Klasse
+
+Für spezialisierte Anwendungen kann es sinnvoll sein, eigene Event-Typen zu erstellen:
+
+[source,java]
+----
+import javafx.event.Event;
+import javafx.event.EventType;
+
+public class GameEvent extends Event {
+    // Definieren eigener Event-Typen
+    public static final EventType<GameEvent> ANY = 
+            new EventType<>(Event.ANY, "ANY_GAME_EVENT");
+    
+    public static final EventType<GameEvent> GAME_STARTED = 
+            new EventType<>(ANY, "GAME_STARTED");
+    
+    public static final EventType<GameEvent> GAME_OVER = 
+            new EventType<>(ANY, "GAME_OVER");
+    
+    private final String gameData;
+    
+    public GameEvent(EventType<? extends Event> eventType, String gameData) {
+        super(eventType);
+        this.gameData = gameData;
+    }
+    
+    public String getGameData() {
+        return gameData;
+    }
+}
+----
+
+=== Eigene Events auslösen und behandeln
+
+[source,java]
+----
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class CustomEventExample extends Application {
+    
+    @Override
+    public void start(Stage primaryStage) {
+        Label statusLabel = new Label("Kein Event ausgelöst");
+        Button startButton = new Button("Spiel starten");
+        Button endButton = new Button("Spiel beenden");
+        
+        VBox root = new VBox(10);
+        root.getChildren().addAll(statusLabel, startButton, endButton);
+        
+        // Handler für eigene Events registrieren
+        root.addEventHandler(GameEvent.GAME_STARTED, event -> {
+            statusLabel.setText("Spiel gestartet: " + event.getGameData());
+        });
+        
+        root.addEventHandler(GameEvent.GAME_OVER, event -> {
+            statusLabel.setText("Spiel beendet: " + event.getGameData());
+        });
+        
+        // Events auslösen
+        startButton.setOnAction(event -> {
+            GameEvent gameEvent = new GameEvent(
+                GameEvent.GAME_STARTED, "Neues Spiel gestartet");
+            root.fireEvent(gameEvent);
+        });
+        
+        endButton.setOnAction(event -> {
+            GameEvent gameEvent = new GameEvent(
+                GameEvent.GAME_OVER, "Spieler hat gewonnen");
+            root.fireEvent(gameEvent);
+        });
+        
+        Scene scene = new Scene(root, 300, 200);
+        primaryStage.setTitle("Eigene Events Beispiel");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+== Praktische Übungen
+
+=== Übung 1: Einfacher Taschenrechner
+
+Erstellen Sie einen einfachen Taschenrechner mit Buttons für Zahlen und grundlegende Operationen.
+
+.Anforderungen:
+* Textfeld zur Anzeige der Eingabe und des Ergebnisses
+* Buttons für Zahlen 0-9
+* Buttons für +, -, *, /
+* Button für = (Berechnung)
+* Button für C (Clear)
+
+image::calculator-example.png[Taschenrechner Beispiel, width=40%]
+
+=== Übung 2: Zeichenprogramm
+
+Erstellen Sie ein einfaches Zeichenprogramm, das es ermöglicht, mit der Maus zu zeichnen.
+
+.Anforderungen:
+* Canvas zum Zeichnen
+* Event-Handler für Mausbewegungen
+* Unterschiedliche Modi (Freihand, Linie, Rechteck)
+* Farbauswahl
+
+=== Übung 3: Tastatur-Steuerung
+
+Erstellen Sie ein Spiel oder eine Animation, die mit der Tastatur gesteuert wird.
+
+.Anforderungen:
+* Bewegbares Objekt (z.B. ein Rechteck)
+* Steuerung mit Pfeiltasten
+* Kollisionserkennung mit Hindernissen
+
+== Event-Handling Best Practices
+
+=== Do's
+
+* Trennen Sie UI-Code vom Geschäftslogik-Code
+* Verwenden Sie Lambda-Ausdrücke für kurze Event-Handler
+* Nutzen Sie Methodenreferenzen für wiederverwendbare Handler
+* Behandeln Sie Fehler in Event-Handlern
+* Dokumentieren Sie komplexes Event-Handling
+
+=== Don'ts
+
+* Keine langen, blockierenden Operationen in Event-Handlern
+* Vermeiden Sie zu viele verschachtelte Handler
+* Vermeiden Sie redundante Event-Handler
+* Nicht vergessen, Event-Handler zu entfernen, wenn sie nicht mehr benötigt werden
+
+== Weiterführende Themen
+
+=== Multithreading und JavaFX
+
+Bei längeren Operationen sollten Sie einen separaten Thread verwenden und die UI mit `Platform.runLater()` aktualisieren:
+
+[source,java]
+----
+new Thread(() -> {
+    // Lange Operation
+    final String result = performLongOperation();
+    
+    Platform.runLater(() -> {
+        // UI aktualisieren
+        resultLabel.setText(result);
+    });
+}).start();
+----
+
+=== Bindings und Properties
+
+JavaFX bietet ein leistungsstarkes Property-System, das oft eine Alternative zu Event-Handlern darstellt:
+
+[source,java]
+----
+Slider slider = new Slider(0, 100, 50);
+Label label = new Label();
+
+// Wert der Label automatisch mit Slider verbinden
+label.textProperty().bind(
+    Bindings.format("Wert: %.0f", slider.valueProperty())
+);
+----
+
+== Zusammenfassung
+
+=== Wichtige Konzepte
+
+* Events sind das Herzstück interaktiver JavaFX-Anwendungen
+* Es gibt verschiedene Arten von Events (Mouse, Key, Action, ...)
+* Event-Handler können auf verschiedene Arten implementiert werden
+* Event-Bubbling und Event-Filter ermöglichen hierarchische Ereignisverarbeitung
+* Eigene Event-Typen können für spezialisierte Anwendungen erstellt werden
+
+=== Nächste Schritte
+
+* Vertiefen Sie Ihr Wissen zu speziellen Event-Typen
+* Erkunden Sie die Verbindung zwischen Properties und Events
+* Lernen Sie mehr über die Integration von Events in größere Anwendungsarchitekturen
+* Experimentieren Sie mit komplexeren Interaktionsmustern
