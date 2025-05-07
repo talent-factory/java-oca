@@ -145,10 +145,13 @@ public class SimpleCalculator extends Application {
 
     private void handleButtonAction(String text) {
         if (OPERATORS_REGEX.matcher(text).matches()) {
+            // Wenn ein Operator geklickt wird
             setTextOnDisplayAfterOperatorClicked(text);
         } else if ("=".equals(text)) {
+            // Wenn der Gleichheitsoperator geklickt wird
             setTextOnDisplayAfterEqualOperatorClicked(text);
         } else {
+            // Wenn eine Zahl oder ein Dezimalpunkt geklickt wird
             setTextOnDisplayForOtherButtons(text);
         }
     }
@@ -165,8 +168,18 @@ public class SimpleCalculator extends Application {
      * @param text the text to be set as the value of the operator field
      */
     private void setTextOnDisplayAfterOperatorClicked(String text) {
-        operator = text;
+        // Berechne das Ergebnis der vorherigen Operation
         register = calculateResult();
+        
+        // Setze den neuen Operator
+        operator = text;
+        
+        // Zeige das Zwischenergebnis an
+        display.setText(String.valueOf(register));
+        
+        // Setze die Anzeige auf 0.0 für die nächste Eingabe
+        // und markiere, dass die nächste Ziffer die Anzeige ersetzen soll
+        lastOperator = ""; // Zurücksetzen des letzten Operators
         display.setText("0.0");
     }
 
@@ -199,8 +212,19 @@ public class SimpleCalculator extends Application {
      * @param text the text to be set on the display
      */
     private void setTextOnDisplayForOtherButtons(String text) {
+        // Wenn der Text ein Dezimalpunkt ist, prüfen ob bereits einer vorhanden ist
+        if (".".equals(text) && display.getText().contains(".")) {
+            return; // Ignoriere weitere Dezimalpunkte
+        }
+        
         if ("0.0".equals(display.getText())) {
-            display.setText("");
+            // Bei der ersten Eingabe nach einem Operator
+            if (".".equals(text)) {
+                // Wenn der erste Eingabetext ein Dezimalpunkt ist, behalte die führende 0
+                display.setText("0");
+            } else {
+                display.setText("");
+            }
         }
         display.appendText(text);
     }
@@ -232,17 +256,27 @@ public class SimpleCalculator extends Application {
      * @return the calculated result of the operation
      */
     private double calculateResult() {
+        double displayValue = Double.parseDouble(display.getText());
+        
+        // Wenn kein Operator gesetzt ist oder der letzte Operator "=" war
+        // und kein neuer Operator gesetzt wurde, gib den Anzeigewert zurück
+        if (operator.isEmpty() && !lastOperator.equals("=")) {
+            return displayValue;
+        }
+        
+        // Wenn der letzte Operator "=" war und ein neuer Operator gesetzt wurde
         if (lastOperator.equals("=")) {
             lastOperator = operator;
             return register;
         }
-
+        
+        // Führe die Berechnung basierend auf dem aktuellen Operator durch
         return switch (operator) {
-            case "+" -> register + Double.parseDouble(display.getText());
-            case "-" -> register - Double.parseDouble(display.getText());
-            case "*" -> register * Double.parseDouble(display.getText());
-            case "/" -> register / Double.parseDouble(display.getText());
-            default -> register;
+            case "+" -> register + displayValue;
+            case "-" -> register - displayValue;
+            case "*" -> register * displayValue;
+            case "/" -> displayValue != 0 ? register / displayValue : Double.NaN; // Verhindere Division durch Null
+            default -> displayValue; // Wenn kein Operator, gib den Anzeigewert zurück
         };
     }
 

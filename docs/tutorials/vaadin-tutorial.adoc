@@ -1,0 +1,783 @@
+= Umfassendes Vaadin Tutorial
+:toc: left
+:icons: font
+:source-highlighter: coderay
+:experimental:
+:imagesdir: images
+
+== Einführung in Vaadin
+
+Vaadin ist ein Open-Source-Webframework für Java, das es ermöglicht, moderne Webanwendungen vollständig in Java zu entwickeln, ohne HTML, CSS oder JavaScript schreiben zu müssen. Es eignet sich besonders gut für datenreiche Geschäftsanwendungen und verfolgt einen komponentenbasierten Ansatz für die UI-Entwicklung.
+
+Die aktuelle stabile Version ist Vaadin 24.7 (Stand Anfang 2025), die Java 11 oder neuer erfordert.
+
+=== Hauptmerkmale von Vaadin
+
+* *100% Java-Entwicklung*: Entwickle sowohl Backend als auch Frontend in Java
+* *Komponentenbasierte Architektur*: Über 40 vorgefertigte UI-Komponenten
+* *Server-seitiges Rendering*: Die meiste Logik läuft auf dem Server für bessere Sicherheit
+* *Spring-Integration*: Nahtlose Integration mit Spring Boot
+* *Barrierefreiheit*: WCAG 2.1 Level A und AA zertifizierte Komponenten
+* *Theming-Unterstützung*: Anpassung des Erscheinungsbilds mit CSS-Eigenschaften
+
+=== Vaadin vs. Traditionelle Webentwicklung
+
+Bei der traditionellen Webentwicklung würdest du typischerweise:
+
+1. Ein Backend in Java mit REST-Endpunkten erstellen
+2. Ein Frontend mit HTML, CSS und JavaScript/TypeScript erstellen
+3. Die Kommunikation zwischen Frontend und Backend manuell verwalten
+
+Mit Vaadin:
+
+1. Schreibst du deine gesamte Anwendung in Java
+2. Verwendest du Vaadins Komponenten-API, um die Benutzeroberfläche zu erstellen
+3. Lässt du Vaadin die Kommunikation zwischen Client und Server automatisch verwalten
+
+== Einrichtung der Entwicklungsumgebung
+
+Bevor wir mit der Entwicklung mit Vaadin beginnen, musst du deine Umgebung einrichten:
+
+=== Voraussetzungen
+
+* JDK 11 oder höher
+* Maven oder Gradle
+* Deine bevorzugte Java-IDE (IntelliJ IDEA, Eclipse oder VS Code)
+
+=== Erstellung eines neuen Vaadin-Projekts
+
+Du kannst ein neues Vaadin-Projekt auf verschiedene Arten erstellen:
+
+==== Option 1: Verwendung von start.vaadin.com
+
+1. Besuche https://start.vaadin.com
+2. Konfiguriere dein Projekt:
+   - Wähle die Vaadin-Version (24.7)
+   - Wähle Java oder Kotlin
+   - Wähle Maven oder Gradle
+   - Füge Views und Abhängigkeiten hinzu
+3. Lade das Projekt als ZIP-Datei herunter
+4. Entpacke und importiere es in deine IDE
+
+==== Option 2: Verwendung von Spring Initializr
+
+1. Gehe zu https://start.spring.io
+2. Richte dein Projekt ein:
+   - Projekt: Maven
+   - Sprache: Java
+   - Spring Boot: 3.2.x
+   - Group: com.example
+   - Artifact: vaadin-demo
+   - Abhängigkeiten: Vaadin
+3. Generiere und lade das Projekt herunter
+4. Importiere es in deine IDE
+
+==== Option 3: Verwendung der Maven-Kommandozeile
+
+[source,bash]
+----
+mvn archetype:generate \
+  -DarchetypeGroupId=com.vaadin \
+  -DarchetypeArtifactId=vaadin-archetype-application \
+  -DarchetypeVersion=24.7.3 \
+  -DgroupId=com.example \
+  -DartifactId=vaadin-demo \
+  -Dversion=1.0-SNAPSHOT
+----
+
+== Projektstruktur
+
+Ein typisches Vaadin-Projekt hat folgende Struktur:
+
+[source]
+----
+vaadin-demo/
+├── frontend/                  # Frontend-Assets und Themes
+│   ├── styles/                # CSS-Styles
+│   └── themes/                # Vaadin-Themes
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/vaadindemo/
+│   │   │       ├── views/     # UI-Komponenten und Views
+│   │   │       ├── data/      # Datenmodelle
+│   │   │       └── services/  # Geschäftslogik und Services
+│   │   └── resources/
+│   │       ├── application.properties  # Spring-Konfiguration
+│   │       └── META-INF/
+│   └── test/                  # Testklassen
+└── pom.xml                    # Maven-Konfiguration
+----
+
+== Grundlagen der Vaadin-Komponenten
+
+Vaadin ist eine komponentenbasierte UI-Bibliothek. Jede Komponente wird durch ein Java-Objekt repräsentiert.
+
+=== Einfache Komponenten
+
+Hier sind einige der grundlegenden Komponenten, die Vaadin anbietet:
+
+[source,java]
+----
+// Textfeld erstellen
+TextField nameField = new TextField("Name");
+
+// Button erstellen
+Button saveButton = new Button("Speichern");
+
+// Checkbox erstellen
+Checkbox activeCheckbox = new Checkbox("Aktiv");
+
+// Datum-Auswahl erstellen
+DatePicker birthDate = new DatePicker("Geburtsdatum");
+----
+
+=== Layouts
+
+Layouts steuern die Positionierung und Anordnung von Komponenten:
+
+[source,java]
+----
+// Vertikales Layout - Komponenten werden untereinander angeordnet
+VerticalLayout layout = new VerticalLayout();
+layout.add(nameField, saveButton);
+
+// Horizontales Layout - Komponenten werden nebeneinander angeordnet
+HorizontalLayout toolbar = new HorizontalLayout();
+toolbar.add(new Button("Neu"), new Button("Bearbeiten"), new Button("Löschen"));
+
+// Formular-Layout - optimiert für Formulare
+FormLayout formLayout = new FormLayout();
+formLayout.add(nameField, birthDate, activeCheckbox);
+----
+
+=== Event-Handling
+
+Du kannst Events abfangen und darauf reagieren:
+
+[source,java]
+----
+saveButton.addClickListener(event -> {
+    String name = nameField.getValue();
+    Notification.show("Hallo " + name + "!");
+});
+----
+
+== Erste Anwendung: Todo-Liste
+
+Lass uns eine einfache Todo-Anwendung erstellen, um die Grundkonzepte zu veranschaulichen.
+
+=== Schritt 1: MainView erstellen
+
+[source,java]
+----
+package com.example.vaadindemo.views;
+
+import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.Route;
+
+@Route("")
+public class MainView extends VerticalLayout {
+    
+    public MainView() {
+        // UI-Komponenten erstellen
+        H1 header = new H1("Vaadin Todo");
+        TextField taskField = new TextField("Neue Aufgabe");
+        Button addButton = new Button("Hinzufügen");
+        VerticalLayout todoList = new VerticalLayout();
+        
+        // Layout konfigurieren
+        HorizontalLayout inputLayout = new HorizontalLayout(taskField, addButton);
+        add(header, todoList, inputLayout);
+        
+        // Event-Handling
+        addButton.addClickListener(event -> {
+            if (!taskField.isEmpty()) {
+                Checkbox checkbox = new Checkbox(taskField.getValue());
+                todoList.add(checkbox);
+                taskField.clear();
+                taskField.focus();
+            }
+        });
+        
+        // Tastaturkürzel hinzufügen (Enter-Taste)
+        addButton.addClickShortcut(Key.ENTER);
+        
+        // Set page layout 
+        setSizeFull();
+        setAlignItems(Alignment.CENTER);
+        setJustifyContentMode(JustifyContentMode.START);
+    }
+}
+----
+
+=== Schritt 2: Die Anwendung ausführen
+
+1. Führe die Anwendung aus, indem du die Hauptklasse (die mit @SpringBootApplication annotiert ist) ausführst
+2. Öffne einen Browser und gehe zu http://localhost:8080
+
+== Datenmodelle und Databinding
+
+Eine große Stärke von Vaadin ist das Databinding, das es ermöglicht, UI-Komponenten direkt mit Datenmodellen zu verbinden.
+
+=== Erstellen eines Datenmodells
+
+Zuerst definieren wir ein Datenmodell für unsere Todo-Einträge:
+
+[source,java]
+----
+package com.example.vaadindemo.data;
+
+public class Todo {
+    private String task;
+    private boolean completed;
+    
+    public Todo(String task) {
+        this.task = task;
+        this.completed = false;
+    }
+    
+    // Getter und Setter
+    public String getTask() {
+        return task;
+    }
+    
+    public void setTask(String task) {
+        this.task = task;
+    }
+    
+    public boolean isCompleted() {
+        return completed;
+    }
+    
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+}
+----
+
+=== Erstellen eines Services
+
+Anschließend erstellen wir einen Service, der die Todo-Einträge verwaltet:
+
+[source,java]
+----
+package com.example.vaadindemo.services;
+
+import com.example.vaadindemo.data.Todo;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class TodoService {
+    private List<Todo> todos = new ArrayList<>();
+    
+    public List<Todo> findAll() {
+        return todos;
+    }
+    
+    public void add(Todo todo) {
+        todos.add(todo);
+    }
+    
+    public void delete(Todo todo) {
+        todos.remove(todo);
+    }
+}
+----
+
+=== Aktualisierung der MainView mit Databinding
+
+Jetzt aktualisieren wir unsere MainView, um den Service zu verwenden:
+
+[source,java]
+----
+package com.example.vaadindemo.views;
+
+import com.example.vaadindemo.data.Todo;
+import com.example.vaadindemo.services.TodoService;
+import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.Route;
+
+@Route("")
+public class MainView extends VerticalLayout {
+    
+    private TodoService todoService;
+    private TextField taskField;
+    private VerticalLayout todoList;
+    
+    public MainView(TodoService todoService) {
+        this.todoService = todoService;
+        
+        // UI-Komponenten erstellen
+        H1 header = new H1("Vaadin Todo");
+        this.taskField = new TextField("Neue Aufgabe");
+        Button addButton = new Button("Hinzufügen");
+        this.todoList = new VerticalLayout();
+        
+        // Layout konfigurieren
+        HorizontalLayout inputLayout = new HorizontalLayout(taskField, addButton);
+        add(header, todoList, inputLayout);
+        
+        // Event-Handling
+        addButton.addClickListener(event -> addTodo());
+        
+        // Tastaturkürzel hinzufügen (Enter-Taste)
+        addButton.addClickShortcut(Key.ENTER);
+        
+        // Set page layout 
+        setSizeFull();
+        setAlignItems(Alignment.CENTER);
+        setJustifyContentMode(JustifyContentMode.START);
+        
+        // Bestehende Todos anzeigen
+        updateTodoList();
+    }
+    
+    private void addTodo() {
+        if (!taskField.isEmpty()) {
+            Todo todo = new Todo(taskField.getValue());
+            todoService.add(todo);
+            taskField.clear();
+            taskField.focus();
+            updateTodoList();
+        }
+    }
+    
+    private void updateTodoList() {
+        todoList.removeAll();
+        
+        todoService.findAll().forEach(todo -> {
+            Checkbox checkbox = new Checkbox(todo.getTask());
+            checkbox.setValue(todo.isCompleted());
+            
+            checkbox.addValueChangeListener(event -> {
+                todo.setCompleted(event.getValue());
+            });
+            
+            todoList.add(checkbox);
+        });
+    }
+}
+----
+
+== Fortgeschrittene Komponenten
+
+Vaadin bietet eine Vielzahl fortgeschrittener Komponenten für komplexere Anwendungen.
+
+=== Grid-Komponente
+
+Die Grid-Komponente ist ideal für die Anzeige tabellarischer Daten:
+
+[source,java]
+----
+// Erstellen einer Grid-Komponente für Todo-Einträge
+Grid<Todo> grid = new Grid<>(Todo.class);
+
+// Spaltenkonfiguration
+grid.setColumns("task"); // Verwende nur die Aufgaben-Spalte
+grid.addColumn(Todo::isCompleted).setHeader("Erledigt");
+
+// Daten hinzufügen
+grid.setItems(todoService.findAll());
+
+// Zeilen-Klick-Handler
+grid.asSingleSelect().addValueChangeListener(event -> {
+    if (event.getValue() != null) {
+        Notification.show("Ausgewählt: " + event.getValue().getTask());
+    }
+});
+----
+
+=== Formular mit Binder
+
+Der Binder ermöglicht bidirektionales Databinding zwischen UI-Komponenten und einem Datenmodell:
+
+[source,java]
+----
+// Erstellen der Formularfelder
+TextField taskField = new TextField("Aufgabe");
+Checkbox completedCheckbox = new Checkbox("Erledigt");
+Button saveButton = new Button("Speichern");
+
+// Erstellen des Binders
+Binder<Todo> binder = new Binder<>(Todo.class);
+
+// Binden der Felder an das Modell
+binder.forField(taskField)
+    .asRequired("Aufgabe darf nicht leer sein")
+    .bind(Todo::getTask, Todo::setTask);
+
+binder.forField(completedCheckbox)
+    .bind(Todo::isCompleted, Todo::setCompleted);
+
+// Aktuelle Todo-Instance setzen
+Todo todo = new Todo("Neue Aufgabe");
+binder.setBean(todo);
+
+// Speichern-Button-Handler
+saveButton.addClickListener(event -> {
+    if (binder.validate().isOk()) {
+        // binder hat das todo-Objekt bereits aktualisiert
+        todoService.add(todo);
+        Notification.show("Gespeichert!");
+    }
+});
+----
+
+== Navigation und Routing
+
+Vaadin verwendet das Router-Konzept für die Navigation zwischen verschiedenen Views.
+
+=== Einfaches Routing
+
+Jede View-Klasse sollte mit der @Route-Annotation versehen werden:
+
+[source,java]
+----
+@Route("todos")
+public class TodoListView extends VerticalLayout {
+    // ...
+}
+
+@Route("todos/edit")
+public class TodoEditView extends VerticalLayout {
+    // ...
+}
+----
+
+=== Navigieren zwischen Views
+
+In deinen View-Klassen kannst du dann zur Navigation zwischen den Views verwenden:
+
+[source,java]
+----
+// Navigiere zur Bearbeitungsansicht
+Button editButton = new Button("Bearbeiten");
+editButton.addClickListener(event -> {
+    UI.getCurrent().navigate("todos/edit");
+});
+
+// Mit Parametern
+Button viewButton = new Button("Anzeigen");
+viewButton.addClickListener(event -> {
+    UI.getCurrent().navigate(TodoDetailView.class, todoId);
+});
+----
+
+=== Parameter in Routen
+
+Du kannst auch Parameter in Routen übergeben:
+
+[source,java]
+----
+@Route("todos/detail/:id")
+public class TodoDetailView extends VerticalLayout implements HasUrlParameter<String> {
+    
+    @Override
+    public void setParameter(BeforeEvent event, String parameter) {
+        // 'parameter' enthält die ID aus der URL
+        Notification.show("Todo ID: " + parameter);
+    }
+}
+----
+
+== Styling und Theming
+
+Vaadin verwendet das Lumo-Theme als Standard, das du anpassen kannst.
+
+=== CSS-Eigenschaften anpassen
+
+Du kannst globale CSS-Eigenschaften definieren:
+
+[source,java]
+----
+@Theme(value = Lumo.class, variant = Lumo.DARK)
+@CssImport("./styles/shared-styles.css")
+public class MainView extends VerticalLayout {
+    // ...
+}
+----
+
+Deine CSS-Datei könnte so aussehen:
+
+[source,css]
+----
+/* ./frontend/styles/shared-styles.css */
+h1 {
+    color: var(--lumo-primary-color);
+    font-size: var(--lumo-font-size-xl);
+}
+
+.todo-item {
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+    padding: var(--lumo-space-m);
+}
+----
+
+=== Komponenten mit CSS-Klassen versehen
+
+Du kannst CSS-Klassen zu Komponenten hinzufügen:
+
+[source,java]
+----
+H1 header = new H1("Todo App");
+header.addClassName("app-header");
+
+Button saveButton = new Button("Speichern");
+saveButton.addClassName("save-button");
+----
+
+== Spring Boot Integration
+
+Vaadin integriert sich nahtlos mit Spring Boot, was es einfach macht, mit dem Spring-Ökosystem zu arbeiten.
+
+=== Dependency Injection
+
+Spring-Komponenten können direkt in Vaadin-Views injiziert werden:
+
+[source,java]
+----
+@Route("")
+public class MainView extends VerticalLayout {
+    
+    private final TodoService todoService;
+    
+    // Constructor-Injection
+    public MainView(TodoService todoService) {
+        this.todoService = todoService;
+        // ...
+    }
+}
+----
+
+=== Repository-Integration
+
+Verwende Spring Data für die Datenbankintegration:
+
+[source,java]
+----
+// Entity
+@Entity
+public class Todo {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String task;
+    private boolean completed;
+    
+    // Getter und Setter
+}
+
+// Repository
+public interface TodoRepository extends JpaRepository<Todo, Long> {
+    List<Todo> findByCompleted(boolean completed);
+}
+
+// Service
+@Service
+public class TodoService {
+    private final TodoRepository repository;
+    
+    public TodoService(TodoRepository repository) {
+        this.repository = repository;
+    }
+    
+    public List<Todo> findAll() {
+        return repository.findAll();
+    }
+    
+    // ...
+}
+----
+
+== Sicherheit mit Spring Security
+
+Die Integration von Vaadin mit Spring Security ermöglicht eine einfache Implementierung von Authentifizierung und Autorisierung.
+
+=== Grundlegende Sicherheitskonfiguration
+
+[source,java]
+----
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(authorize -> authorize
+                .requestMatchers(
+                    new AntPathRequestMatcher("/public/**"),
+                    new AntPathRequestMatcher("/VAADIN/**")
+                ).permitAll()
+                .anyRequest().authenticated()
+            )
+            .formLogin(formLogin -> formLogin
+                .loginPage("/login")
+                .permitAll()
+            )
+            .logout(logout -> logout.permitAll());
+        
+        return http.build();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService() {
+        UserDetails user = User.withDefaultPasswordEncoder()
+                .username("user")
+                .password("password")
+                .roles("USER")
+                .build();
+        
+        return new InMemoryUserDetailsManager(user);
+    }
+}
+----
+
+=== Login-Formular
+
+[source,java]
+----
+@Route("login")
+@PageTitle("Login")
+public class LoginView extends VerticalLayout {
+    
+    public LoginView() {
+        TextField username = new TextField("Benutzername");
+        PasswordField password = new PasswordField("Passwort");
+        Button loginButton = new Button("Anmelden");
+        
+        loginButton.addClickListener(e -> {
+            try {
+                UsernamePasswordAuthenticationToken authRequest = 
+                    new UsernamePasswordAuthenticationToken(username.getValue(), password.getValue());
+                
+                SecurityContextHolder.getContext().setAuthentication(
+                    authenticationManager.authenticate(authRequest));
+                
+                UI.getCurrent().navigate("");
+            } catch (AuthenticationException ex) {
+                Notification.show("Falsche Anmeldedaten");
+            }
+        });
+        
+        add(new H1("Anmelden"), username, password, loginButton);
+        
+        setAlignItems(Alignment.CENTER);
+    }
+}
+----
+
+== Produktionsbereitstellung
+
+=== Produktionsbuild erstellen
+
+Um einen Produktions-Build deiner Vaadin-Anwendung zu erstellen, verwende den `production`-Maven-Profil:
+
+[source,bash]
+----
+mvn clean package -Pproduction
+----
+
+Dies erstellt eine optimierte Frontend-JavaScript-Datei und deaktiviert Entwickler-Debugging.
+
+=== Ausführen der Anwendung
+
+Die JAR-Datei kann dann einfach ausgeführt werden:
+
+[source,bash]
+----
+java -jar target/vaadin-demo-1.0-SNAPSHOT.jar
+----
+
+== Fortgeschrittene Konzepte
+
+=== Server-Push
+
+Server-Push ermöglicht es, UI-Änderungen vom Server zu initiieren, ohne auf eine Client-Anfrage zu warten:
+
+[source,java]
+----
+@Push
+@Route("")
+public class PushView extends VerticalLayout {
+    
+    private final H2 timeLabel = new H2();
+    
+    public PushView() {
+        add(new H1("Server-Push-Demo"), timeLabel);
+        
+        // Start a background thread that updates the UI
+        new Thread(() -> {
+            while (true) {
+                try {
+                    Thread.sleep(1000);
+                    // Aktualisiere die UI vom Server aus
+                    UI.getCurrent().access(() -> {
+                        timeLabel.setText("Server-Zeit: " + LocalTime.now().toString());
+                    });
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }).start();
+    }
+}
+----
+
+=== Lazy Loading und Pagination
+
+Für große Datenmengen kannst du Lazy Loading und Paginierung verwenden:
+
+[source,java]
+----
+// Konfiguriere das Grid für Lazy Loading
+Grid<Todo> grid = new Grid<>(Todo.class);
+
+// Erstelle einen CallbackDataProvider
+CallbackDataProvider<Todo, Void> dataProvider = DataProvider.fromCallbacks(
+    // First callback fetches items based on offset and limit
+    query -> {
+        int offset = query.getOffset();
+        int limit = query.getLimit();
+        return todoService.findAll(offset, limit).stream();
+    },
+    // Second callback fetches the total count
+    query -> todoService.count()
+);
+
+grid.setDataProvider(dataProvider);
+----
+
+== Abschluss
+
+Dieser Leitfaden hat die Grundlagen der Entwicklung mit Vaadin abgedeckt, von der Projekteinrichtung bis hin zu fortgeschrittenen Konzepten. Vaadin ist ein leistungsstarkes Framework für die Entwicklung von Webanwendungen in Java, das besonders für Geschäftsanwendungen geeignet ist.
+
+=== Weiterführende Ressourcen
+
+* Offizielle Vaadin-Dokumentation: https://vaadin.com/docs/latest/
+* Vaadin-Komponenten: https://vaadin.com/docs/latest/components
+* Vaadin-Forum: https://vaadin.com/forum
+* Vaadin-Tutorial-Repository: https://github.com/vaadin/tutorial
+
+=== Nächste Schritte
+
+* Erweitere die Todo-Anwendung um eine Datenbank-Integration
+* Füge Benutzerauthentifizierung hinzu
+* Erstelle ein benutzerdefiniertes Theme
+* Erkunde fortgeschrittene Komponenten wie Grid, ComboBox und Charts
