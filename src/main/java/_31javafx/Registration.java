@@ -66,8 +66,7 @@ public class Registration extends Application {
         //Label for reservation
         Text reservationLabel = new Text("Reservation");
 
-        //Toggle button for reservation
-        ToggleButton Reservation = new ToggleButton();
+        //Toggle buttons for reservation
         ToggleButton yes = new ToggleButton("Yes");
         ToggleButton no = new ToggleButton("No");
         ToggleGroup groupReservation = new ToggleGroup();

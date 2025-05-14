@@ -31,9 +31,10 @@ public class Dims {
         int[][] a = {{1, 2}, {3, 4}};
         int[] b = a[1];
 
+        // Casting example with proper usage
         Object o1 = a;
-        int[][] a2 = (int[][]) o1;
-        int[] b2 = (int[]) o1;
+        // Cast and use the object directly
+        System.out.println("Array dimension: " + ((int[][]) o1).length);
 
         System.out.println(b[1]);
     }

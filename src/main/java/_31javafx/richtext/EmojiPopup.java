@@ -248,7 +248,6 @@ public class EmojiPopup extends PopupControl {
 
         private final ObjectProperty<Emoji> focusedEmoji;
         private final GridPane content;
-        private final ToggleGroup skinToneToogleGroup = new ToggleGroup();
 
         // category
         private final ObjectProperty<EmojiCategory> category = new SimpleObjectProperty<>(this, "category");

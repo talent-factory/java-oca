@@ -1,10 +1,8 @@
 package _40adt;
 
 
-import org.eclipse.collections.api.collection.MutableCollection;
-import org.eclipse.collections.api.factory.Lists;
-
-import java.time.LocalDate;
+// Imports removed as they are currently unused
+// Will be uncommented when the collection is implemented
 
 public class EclipseCollectionExample {
 
