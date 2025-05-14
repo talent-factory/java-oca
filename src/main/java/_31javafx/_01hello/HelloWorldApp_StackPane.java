@@ -25,5 +25,35 @@
 
 package _31javafx._01hello;
 
-public class HelloWorld_StackPane {
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+
+public class HelloWorldApp_StackPane extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        // Layout erstellen und Button hinzufügen
+        StackPane stackPane = new StackPane();
+        stackPane.getChildren().addAll(
+                new Rectangle(250, 200, Color.LIGHTBLUE),
+                new Label("Ich bin über dem Rechteck")
+        );
+        // Scene erstellen
+        Scene scene = new Scene(stackPane);
+
+        // Stage konfigurieren
+        primaryStage.setTitle("Hello JavaFX - StackPane");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }

@@ -1,9 +1,17 @@
-= Umfassendes Vaadin Tutorial
+= Vaadin: Ein umfassendes Tutorial
+:author: Daniel Senften
+:email: daniel.senften@talent-factory.ch
+:doctype: book
+:revnumber: 1.0.0-RC1+0002
+:revdate: {localdate}
 :toc: left
-:icons: font
-:source-highlighter: coderay
-:experimental:
-:imagesdir: images
+:imagesdir: ../images
+include::../locale/attributes-de.adoc[]
+:toc-title: Inhaltsverzeichnis
+:sectnums:
+:source-highlighter: highlight.js
+:title-page-background-image: image:../images/title-image.png[top=0%, align=left, width=20%]
+:pdf-page-size: A4
 
 == Einführung in Vaadin
 

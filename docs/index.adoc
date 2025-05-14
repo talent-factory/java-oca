@@ -2,9 +2,10 @@
 :author: Daniel Senften
 :email: daniel.senften@talent-factory.ch
 :doctype: book
-:revnumber: 1.0.0
+:revnumber: 1.0.0-RC1+0002
 :revdate: {localdate}
 :toc: left
+:imagesdir: images
 include::locale/attributes-de.adoc[]
 :sectnums:
 :source-highlighter: highlight.js

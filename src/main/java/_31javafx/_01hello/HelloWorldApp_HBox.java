@@ -28,32 +28,30 @@ package _31javafx._01hello;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
-public class HelloWorldApp_StackPane extends Application {
-
-    @Override
-    public void start(Stage primaryStage) {
-        // Layout erstellen und Button hinzufügen
-        StackPane stackPane = new StackPane();
-        stackPane.getChildren().addAll(
-                new Rectangle(250, 200, Color.LIGHTBLUE),
-                new Label("Ich bin über dem Rechteck")
-        );
-        // Scene erstellen
-        Scene scene = new Scene(stackPane);
-
-        // Stage konfigurieren
-        primaryStage.setTitle("Hello JavaFX - StackPane");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
+public class HelloWorldApp_HBox extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    @Override
+    public void start(Stage primaryStage) {
+        Button btnHello = new Button("Hello World!");
+        HBox hbox = new HBox(10); // 10 Pixel Spacing zwischen Elementen
+        hbox.getChildren().addAll(
+                new Button("Button 1"),
+                new Button("Button 2"),
+                new Button("Button 3"), btnHello
+        );
+        // Scene erstellen
+        Scene scene = new Scene(hbox);
+
+        // Stage konfigurieren
+        primaryStage.setTitle("Hello JavaFX - HBox");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
 }
