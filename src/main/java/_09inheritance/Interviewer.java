@@ -15,7 +15,7 @@ public interface Interviewer {
 
     default void submitInterviewStatus() {
         System.out.println(this);
-        System.out.println(this.MIN_SAL);
+        System.out.println(Interviewer.MIN_SAL); // Access static field using interface name
         System.out.println(this.print());
     }
 
