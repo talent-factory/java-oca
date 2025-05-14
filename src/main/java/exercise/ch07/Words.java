@@ -8,14 +8,14 @@ import java.util.StringTokenizer;
 class Words {
 
     public static void main(String[] args) {
-
-        Scanner keyboard = new Scanner(System.in);
-
         PrintStream cons = System.out;
         cons.print("\n");
 
         cons.print(" Eingabe: ");
-        String eingabe = keyboard.nextLine();
+        String eingabe;
+        try (Scanner keyboard = new Scanner(System.in)) {
+            eingabe = keyboard.nextLine();
+        }
 
         StringTokenizer st = new StringTokenizer(eingabe);
 

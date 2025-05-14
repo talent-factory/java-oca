@@ -108,11 +108,10 @@ public class Game {
      * ensures that the player's symbol is placed in the desired unoccupied cell.
      */
     private void processHumanTurn() {
-
-        Scanner scanner = new Scanner(System.in);
         boolean validMove = false;
 
-        while (!validMove) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            while (!validMove) {
             System.out.print("Bitte eine Zahl [1..9] eingeben: ");
 
             try {
@@ -129,6 +128,7 @@ public class Game {
             } catch (InputMismatchException e) {
                 System.out.println("Bitte eine gültige Zahl eingeben");
                 scanner.nextLine();
+            }
             }
         }
     }

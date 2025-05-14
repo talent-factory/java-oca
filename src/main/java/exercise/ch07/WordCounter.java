@@ -13,8 +13,10 @@ public class WordCounter {
 
         System.out.println("Your words: ");
 
-        Scanner keyboard = new Scanner(System.in);
-        String words = keyboard.nextLine();
+        String words;
+        try (Scanner keyboard = new Scanner(System.in)) {
+            words = keyboard.nextLine();
+        }
 
         StringTokenizer stringTokenizer = new StringTokenizer(words);
         while (stringTokenizer.hasMoreTokens()) {

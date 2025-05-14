@@ -1,7 +1,7 @@
 package ch04;
 
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 
 public class ReadFileExampleWithException {
@@ -18,10 +18,11 @@ public class ReadFileExampleWithException {
     }
 
     public void readFile(String fileName) throws ApplicationException {
-        try {
+        try (InputStream in = new FileInputStream(fileName)) {
             System.out.println("Opening file " + fileName);
-            InputStream in = new FileInputStream(fileName);
-        } catch (FileNotFoundException e) {
+            // Actually use the input stream
+            System.out.println("Available bytes: " + in.available());
+        } catch (IOException e) {
             System.out.println("Exception: " + e.getMessage());
 
             ApplicationException exception = new ApplicationException();

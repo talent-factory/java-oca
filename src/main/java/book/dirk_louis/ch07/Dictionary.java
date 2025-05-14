@@ -20,16 +20,17 @@ public class Dictionary {
         tabelle.put("Reissverschluss", new DictionaryItem("zipper", "Nomen"));
 
         // nach einem Wort suchen
-        Scanner tastatur = new Scanner(cons.reader());
-        cons.printf(" Deutsches Wort: ");
-        String suchString = tastatur.next();
-
-        // In Hashtabelle nachschlagen
-        DictionaryItem ergebnis = tabelle.get(suchString);
-
-        if (ergebnis == null)
-            cons.printf(" %s nicht gefunden! \n", suchString);
-        else
-            cons.printf(" %s heisst auf Englisch %s \n", suchString, ergebnis.word);
+        try (Scanner tastatur = new Scanner(cons.reader())) {
+            cons.printf(" Deutsches Wort: ");
+            String suchString = tastatur.next();
+            
+            // In Hashtabelle nachschlagen
+            DictionaryItem ergebnis = tabelle.get(suchString);
+            
+            if (ergebnis == null)
+                cons.printf(" %s nicht gefunden! \n", suchString);
+            else
+                cons.printf(" %s heisst auf Englisch %s \n", suchString, ergebnis.word);
+        }
     }
 }    

@@ -7,15 +7,15 @@ import java.util.Stack;
 class TurnAround {
 
     public static void main(String[] args) {
-
-        Scanner keyboard = new Scanner(System.in);
-
         PrintStream cons = System.out;
         cons.print("\n");
 
         cons.print(" Text eingeben: ");
 
-        String eingabeWort = keyboard.nextLine();
+        String eingabeWort;
+        try (Scanner keyboard = new Scanner(System.in)) {
+            eingabeWort = keyboard.nextLine();
+        }
 
         int anzahl = eingabeWort.length();
 
