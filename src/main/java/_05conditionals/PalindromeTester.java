@@ -17,9 +17,8 @@ public class PalindromeTester {
         String str, another = "y";
         int left, right;
 
-        Scanner scan = new Scanner(System.in);
-
-        while (another.equalsIgnoreCase("y")) { // allows y or Y
+        try (Scanner scan = new Scanner(System.in)) {
+            while (another.equalsIgnoreCase("y")) { // allows y or Y
 
             str = readString("Enter a potential palindrome:");
 
@@ -41,6 +40,7 @@ public class PalindromeTester {
             System.out.println();
             System.out.print("Test another palindrome (y/n)? ");
             another = scan.nextLine();
+            }
         }
     }
 }

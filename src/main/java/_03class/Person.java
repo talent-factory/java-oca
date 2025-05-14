@@ -25,7 +25,6 @@
 
 package _03class;
 
-import _03class.length.Length;
 import lombok.*;
 
 import java.time.LocalDate;
