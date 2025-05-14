@@ -2,7 +2,6 @@ package book.dirk_louis.ch05.hierarchie;
 
 import book.dirk_louis.ch03.Mitarbeiter;
 
-@SuppressWarnings("unused")
 public class Chef extends Mitarbeiter {
     // keine Erweiterungen
 

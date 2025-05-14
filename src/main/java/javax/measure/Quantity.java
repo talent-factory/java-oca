@@ -92,7 +92,6 @@ package javax.measure;
  * Quantity</a>
  * @since 1.0
  */
-@SuppressWarnings("unused")
 public interface Quantity<Q extends Quantity<Q>> {
 
     /**

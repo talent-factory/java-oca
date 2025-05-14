@@ -53,7 +53,6 @@ import java.util.Set;
  * International System of Units</a>
  * @since 1.0
  */
-@SuppressWarnings("unused")
 public interface SystemOfUnitsService {
 
     /**
@@ -121,7 +120,6 @@ public interface SystemOfUnitsService {
             return (EnumSet) prefixes;
         } else {
             throw new ClassCastException(String.format("%s does not implement Prefix", prefixType));
-            // TODO or should we throw a different exception here, MeasurementException or IllegalArgumentException?
         }
     }
 }

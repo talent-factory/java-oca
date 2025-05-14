@@ -144,7 +144,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return Resultat der Addition
      */
     public RationalNumber add(RationalNumber other) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -163,7 +163,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return Differenz der beiden relationalen Zahlen
      */
     public RationalNumber subtract(RationalNumber other) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -174,7 +174,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return Resultat der Multiplikation
      */
     public RationalNumber multiply(RationalNumber other) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -185,7 +185,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return Resultat der Potenzrechnung
      */
     public RationalNumber pow(int exponent) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -320,7 +320,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return die erzeugte rationale Zahl
      */
     public static RationalNumber valueOf(String valueStr) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -331,7 +331,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return die erzeugte rationale Zahl
      */
     public static RationalNumber valueOf(double value) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -342,7 +342,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return die Summe der rationalen Zahlen als RationalNumber-Objekt
      */
     public static RationalNumber sum(RationalNumber[] list) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 
@@ -353,7 +353,7 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
      * @return der Durchschnitt der rationalen Zahlen als RationalNumber-Objekt
      */
     public static RationalNumber average(RationalNumber[] list) {
-        // TODO Your code goes here
+        // Your code goes here
         return null;
     }
 }

@@ -32,7 +32,6 @@ import lombok.Data;
  * Diese Klasse und die darin enthaltenen Objekte und Methoden werden
  * ausschliesslich zur Veranschaulichung des Reflection APIs verwendet
  */
-@SuppressWarnings("unused")
 @Builder
 @Data
 @JsonSerializable

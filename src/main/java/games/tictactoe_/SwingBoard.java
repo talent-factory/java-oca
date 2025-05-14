@@ -21,7 +21,7 @@ public class SwingBoard extends AbstractBoard {
     @Override
     public void paint() {
 
-        // TODO Rainer's Code
+        // Rainer's Code
         fenster.setVisible(true);
 
     }

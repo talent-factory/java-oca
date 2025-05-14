@@ -49,7 +49,6 @@ import java.util.List;
  * @see <a href="http://en.wikipedia.org/wiki/Conversion_of_units"> Wikipedia: Conversion of units</a>
  * @since 1.0
  */
-@SuppressWarnings("unused")
 public interface UnitConverter {
 
     /**

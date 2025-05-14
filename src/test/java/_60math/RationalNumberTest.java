@@ -72,18 +72,41 @@ class RationalNumberTest {
     @Test
     @DisplayName("1/2 + 1/2 → 1; 1/3 + 1/3 → 2/3")
     void addRationalNumbers() {
-        // TODO
+        // Test: 1/2 + 1/2 = 1
+        RationalNumber oneHalf = new RationalNumber(1, 2);
+        RationalNumber sum1 = oneHalf.add(oneHalf);
+        assertThat(sum1).isEqualTo(RationalNumber.ONE);
+        
+        // Test: 1/3 + 1/3 = 2/3
+        RationalNumber oneThird = new RationalNumber(1, 3);
+        RationalNumber sum2 = oneThird.add(oneThird);
+        assertThat(sum2).isEqualTo(new RationalNumber(2, 3));
     }
 
     @Test
     @DisplayName("3/5 x 1/4 → 3/20")
     void multiplyRationalNumbers() {
-        // TODO
+        // Test: 3/5 * 1/4 = 3/20
+        RationalNumber threeOverFive = new RationalNumber(3, 5);
+        RationalNumber oneQuarter = new RationalNumber(1, 4);
+        RationalNumber product = threeOverFive.multiply(oneQuarter);
+        
+        assertThat(product).isEqualTo(new RationalNumber(3, 20));
     }
 
     @Test
     @DisplayName("(1/2) ^ 2 → 1/4)")
     void powRationalNumbers() {
-        // TODO
+        // Test: (1/2)^2 = 1/4
+        RationalNumber oneHalf = new RationalNumber(1, 2);
+        RationalNumber result = oneHalf.pow(2);
+        
+        assertThat(result).isEqualTo(new RationalNumber(1, 4));
+        
+        // Zusätzlicher Test: (2/3)^3 = 8/27
+        RationalNumber twoThirds = new RationalNumber(2, 3);
+        RationalNumber cubedResult = twoThirds.pow(3);
+        
+        assertThat(cubedResult).isEqualTo(new RationalNumber(8, 27));
     }
 }

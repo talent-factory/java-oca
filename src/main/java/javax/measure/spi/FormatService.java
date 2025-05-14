@@ -40,7 +40,6 @@ import java.util.Set;
  * @version 2.2, June 6, 2021
  * @since 2.0
  */
-@SuppressWarnings("unused")
 public interface FormatService {
 
     /**

@@ -48,7 +48,6 @@ import java.text.ParsePosition;
  * @see Quantity
  * @since 2.0
  */
-@SuppressWarnings("unused")
 public interface QuantityFormat {
 
     /**

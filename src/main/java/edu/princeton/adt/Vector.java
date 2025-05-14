@@ -24,7 +24,6 @@ package edu.princeton.adt;
  *
  */
 
-@SuppressWarnings("unused")
 public class Vector {
 
     private final int n;         // length of the vector

@@ -50,7 +50,6 @@ import java.text.ParsePosition;
  * @see Unit
  * @since 1.0
  */
-@SuppressWarnings("unused")
 public interface UnitFormat {
     /**
      * Formats the specified {@link Unit}.

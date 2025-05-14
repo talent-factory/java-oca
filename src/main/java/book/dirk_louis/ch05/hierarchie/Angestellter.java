@@ -2,7 +2,6 @@ package book.dirk_louis.ch05.hierarchie;
 
 import book.dirk_louis.ch03.Mitarbeiter;
 
-@SuppressWarnings("unused")
 public abstract class Angestellter extends Mitarbeiter {
 
     private static final int MAX_HIERARCHY = 5;

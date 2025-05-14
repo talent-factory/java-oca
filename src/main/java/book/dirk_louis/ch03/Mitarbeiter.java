@@ -2,7 +2,7 @@ package book.dirk_louis.ch03;
 
 import lombok.Data;
 
-@SuppressWarnings({"SameParameterValue", "unused"})
+@SuppressWarnings({"SameParameterValue"})
 @Data
 public class Mitarbeiter {
 

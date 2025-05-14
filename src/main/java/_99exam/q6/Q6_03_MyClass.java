@@ -44,11 +44,3 @@ class Vehicle implements Movable {
         System.out.println("Vehicle move");
     }
 }
-
-class Test {
-
-    // TODO
-
-//        movable.move();
-//    }
-}

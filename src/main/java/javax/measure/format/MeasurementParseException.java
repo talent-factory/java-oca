@@ -33,7 +33,6 @@ import javax.measure.MeasurementException;
  * @version 1.1, March 27, 2018
  * @since 2.0
  */
-@SuppressWarnings("unused")
 public class MeasurementParseException extends MeasurementException {
 
     /**

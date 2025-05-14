@@ -70,7 +70,6 @@ import java.util.Map;
  * @see <a href="http://en.wikipedia.org/wiki/Units_of_measurement">Wikipedia: Units of measurement</a>
  * @since 1.0
  */
-@SuppressWarnings("unused")
 public interface Unit<Q extends Quantity<Q>> {
 
     /* ***************** */

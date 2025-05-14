@@ -32,7 +32,6 @@ import java.util.StringTokenizer;
  * @author Jens Scheffler, Dietmar Ratz
  * @version 2.01 Neue Fassung für <I>Grundkurs Programmieren in Java</I>
  */
-@SuppressWarnings("unused")
 public class IOTools {
 
     private static final BufferedReader in =

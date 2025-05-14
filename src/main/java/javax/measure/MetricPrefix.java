@@ -49,7 +49,7 @@ package javax.measure;
  * @see <a href="http://en.wikipedia.org/wiki/Metric_prefix">Wikipedia: Metric Prefix</a>
  * @since 2.0
  */
-@SuppressWarnings({"unused", "SpellCheckingInspection"})
+@SuppressWarnings({"SpellCheckingInspection"})
 public enum MetricPrefix implements Prefix {
     /**
      * Prefix for 10<sup>24</sup>.

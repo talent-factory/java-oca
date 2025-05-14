@@ -42,7 +42,6 @@ package javax.measure.spi.function;
  * @version 1.0, $Date: 2018-05-10 $
  * @since 0.9
  */
-@SuppressWarnings("unused")
 @FunctionalInterface
 public interface IntPrioritySupplier {
 

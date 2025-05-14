@@ -45,7 +45,7 @@ class TestEJava {
     public static void main(String[] args) {
 
         Programmer a = new Programmer();
-        // TODO
+
         Author b = new Author();
         a.print();
         b.print();

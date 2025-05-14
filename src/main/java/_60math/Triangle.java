@@ -113,7 +113,7 @@ public final class Triangle {
             formatter.printHelp("java " + Triangle.class.getName() + " [options]", options);
         }
 
-        // TODO Berechnung des Dreiecks
+        // Berechnung des Dreiecks
     }
 
     private void assignArguments() {
