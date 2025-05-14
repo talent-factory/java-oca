@@ -14,7 +14,7 @@ import java.util.HashMap;
 public class FeldStatistik {
     // Die Zähler für die jeweiligen Akteurstypen (Fuchs, Hase, etc.)
     // in der Simulation.
-    private HashMap<Class, Zaehler> zaehler;
+    private HashMap<Class<?>, Zaehler> zaehler;
     // Sind die Zählerstände momentan aktuell?
     private boolean zaehlerAktuell;
 
@@ -39,7 +39,7 @@ public class FeldStatistik {
         if (!zaehlerAktuell) {
             ermittleZaehlerstaende(feld);
         }
-        for (Class schluessel : zaehler.keySet()) {
+        for (Class<?> schluessel : zaehler.keySet()) {
             Zaehler info = zaehler.get(schluessel);
             buffer.append(info.gibName());
             buffer.append(": ");
@@ -55,7 +55,7 @@ public class FeldStatistik {
      */
     public void zuruecksetzen() {
         zaehlerAktuell = false;
-        for (Class schluessel : zaehler.keySet()) {
+        for (Class<?> schluessel : zaehler.keySet()) {
             Zaehler einzelZaehler = zaehler.get(schluessel);
             einzelZaehler.zuruecksetzen();
         }
@@ -66,7 +66,7 @@ public class FeldStatistik {
      *
      * @param tierklasse Klasse der Tierart, für die erhöht werden soll
      */
-    public void erhoeheZaehler(Class tierklasse) {
+    public void erhoeheZaehler(Class<?> tierklasse) {
         Zaehler einzelZaehler = zaehler.get(tierklasse);
         if (einzelZaehler == null) {
             // Wir haben noch keinen Z�hler f�r
@@ -96,7 +96,7 @@ public class FeldStatistik {
         if (!zaehlerAktuell) {
             ermittleZaehlerstaende(feld);
         }
-        for (Class schluessel : zaehler.keySet()) {
+        for (Class<?> schluessel : zaehler.keySet()) {
             Zaehler info = zaehler.get(schluessel);
             if (info.gibStand() > 0) {
                 nichtNull++;

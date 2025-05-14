@@ -12,7 +12,7 @@ class Lotto2 {
     public static void main(String[] args) {
 
         boolean eingefuegt;
-        int i, zahl, anzahl = 0;
+        int zahl, anzahl = 0;
         Random generator = new Random();
 
         /*
