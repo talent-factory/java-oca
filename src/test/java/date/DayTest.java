@@ -3,6 +3,7 @@ package date;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DayTest {
@@ -16,11 +17,13 @@ class DayTest {
     @Test
     public void day1() {
         day = new Day(1);
+        assertEquals(1, day.getDay(), "Tag sollte 1 sein");
     }
 
     @Test
     public void day31() {
         day = new Day(31);
+        assertEquals(31, day.getDay(), "Tag sollte 31 sein");
     }
 
     @Test

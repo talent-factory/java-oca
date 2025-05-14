@@ -25,7 +25,7 @@
 
 package _98stdlib;
 
-import _98stdlib.StdIO;
+// StdIO wird direkt verwendet, aber nicht als Import benötigt, da es im selben Package ist
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

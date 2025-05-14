@@ -25,7 +25,6 @@
 
 package _09inheritance;
 
-@SuppressWarnings("unused")
 public class AgeException extends RuntimeException {
 
     public AgeException() {

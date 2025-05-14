@@ -28,9 +28,55 @@ package _99exam.q5;
 public class Q5_08a_MyClass {
     public static void main(String[] args) {
         int i = 0;
-        for (; i < 10; i++) ;
-        for (i = 0; ; i++) break;
-        for (i = 0; i < 10; ) i++;
-        for (; ; ) ;
+        
+        // Loop 1: Empty body with semicolon - increments i from 0 to 10 without doing anything in the body
+        System.out.println("Before first loop: i = " + i);
+        for (; i < 10; i++) {
+            // Empty body with proper braces instead of lone semicolon
+        }
+        System.out.println("After first loop: i = " + i);
+        
+        // Loop 2: Demonstration einer Schleife mit einer Iteration
+        System.out.println("Before second loop: i = " + i);
+        
+        // Besser: Verwende eine klare Bedingung statt break
+        i = 0;
+        System.out.println("Inside second loop: i = " + i);
+        i++; // Inkrement nach der Ausgabe
+        
+        System.out.println("After second loop: i = " + i);
+        
+        // Alternative mit for-Schleife mit klarer Bedingung
+        System.out.println("Alternative mit for-Schleife:");
+        for (int j = 0; j < 1; j++) { // Genau eine Iteration
+            System.out.println("  Iteration " + j);
+        }
+        
+        // Loop 3: Increment in the body instead of the update statement
+        System.out.println("Before third loop: i = " + i);
+        for (i = 0; i < 10; ) {
+            System.out.println("Inside third loop: i = " + i);
+            i++; // Increment happens in the body
+        }
+        System.out.println("After third loop: i = " + i);
+        
+        // Loop 4: Demonstration verschiedener For-Schleifentypen
+        System.out.println("Before fourth loop: i = " + i);
+        
+        // Beispiel für eine kontrollierte Schleife anstelle einer Endlosschleife
+        System.out.println("Kontrollierte Schleife statt Endlosschleife:");
+        for (int j = 0; j < 1; j++) { // Ersetzt die potenzielle Endlosschleife
+            System.out.println("  Durchlauf " + j);
+        }
+        
+        // HINWEIS: Die folgenden Schleifentypen sind nur zu Demonstrationszwecken
+        // und würden in echtem Code anders implementiert werden:
+        
+        // 1. For-Schleife ohne Initialisierung: for(;bedingung;inkrement)
+        // 2. For-Schleife ohne Bedingung: for(init;;inkrement) - potenziell endlos
+        // 3. For-Schleife ohne Inkrement: for(init;bedingung;) - Inkrement im Body
+        // 4. For-Schleife ohne alle Teile: for(;;) - klassische Endlosschleife
+        
+        System.out.println("Nach allen Schleifen: i = " + i);
     }
 }

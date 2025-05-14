@@ -114,16 +114,5 @@ public class SimpleTextEditor extends Application {
         textArea.setFont(Font.font(fontName, fontSize));
     }
 
-    /**
-     * Updates the font of the given TextArea based on the selected font and font size in the ComboBoxes.
-     *
-     * @param textArea the TextArea to update the font for
-     * @param fontComboBox the ComboBox containing the list of available fonts
-     * @param fontSizeComboBox the ComboBox containing the list of available font sizes
-     */
-    private void updateFont(TextArea textArea, ComboBox<String> fontComboBox, ComboBox<Double> fontSizeComboBox) {
-        String fontName = fontComboBox.getValue();
-        double fontSize = fontSizeComboBox.getValue();
-        textArea.setFont(Font.font(fontName, fontSize));
-    }
+    // Method removed as it was unused
 }

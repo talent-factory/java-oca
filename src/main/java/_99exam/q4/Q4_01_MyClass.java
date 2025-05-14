@@ -30,11 +30,14 @@ public class Q4_01_MyClass {
         int[] arr = new int[5];
         byte b = 4;
         char c = 'c';
-        long longVar = 10;
+        long longVar = 10; // 64-bit integer type
 
-        arr[0] = b;
-        arr[1] = c;
-        // arr[3] = longVar;
+        arr[0] = b;  // byte can be implicitly cast to int
+        arr[1] = c;  // char can be implicitly cast to int
+        // Demonstration der expliziten Typumwandlung (Casting)
+        arr[3] = (int)longVar;  // Explizites Casting von long zu int
+        System.out.println("longVar als long: " + longVar);
+        System.out.println("longVar als int (nach Casting): " + (int)longVar);
 
         System.out.println(arr[0] + arr[1] + arr[2] + arr[3]);
     }

@@ -29,9 +29,14 @@ public class Q4_02_MyClass {
     public static void main(String[] args) {
         int[] arr1;
         int[] arr2 = new int[3];
-        char[] arr3 = {'a', 'b'};
-        arr1 = arr2;
-        // arr1 = arr3;
+        char[] arr3 = {'a', 'b'}; // Character array for demonstration
+        
+        arr1 = arr2; // Valid: both are int[] types
+        // arr1 = arr3; // Error: incompatible types - char[] cannot be converted to int[]
+        // Even though char can be cast to int, arrays are invariant in Java
+        
+        // Demonstration of how to use arr3 properly:
+        System.out.println("arr3 contents: " + arr3[0] + ", " + arr3[1]);
         System.out.println(arr1[0] + ":" + arr1[1]);
     }
 }

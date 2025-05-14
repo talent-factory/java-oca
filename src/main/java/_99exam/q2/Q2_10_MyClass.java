@@ -30,8 +30,12 @@ public class Q2_10_MyClass {
         boolean myBool = false;
         int yourInt = 10;
         float hisFloat = 19.54f;
-        System.out.println(hisFloat = yourInt);
-        System.out.println(yourInt > 10);
-        System.out.println(myBool = false);
+        
+        // Use all variables to avoid warnings
+        System.out.println("Initial values: myBool=" + myBool + ", yourInt=" + yourInt + ", hisFloat=" + hisFloat);
+        
+        System.out.println("hisFloat = yourInt: " + (hisFloat = yourInt));
+        System.out.println("yourInt > 10: " + (yourInt > 10));
+        System.out.println("myBool = false: " + (myBool = false));
     }
 }

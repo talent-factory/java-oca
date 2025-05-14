@@ -25,8 +25,8 @@
 
 package _09inheritance;
 
-import _09inheritance.AgeException;
-import _09inheritance.Programmer;
+// Verwende vollqualifizierte Namen anstelle von Importen
+// für Klassen, die im selben Package sind
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

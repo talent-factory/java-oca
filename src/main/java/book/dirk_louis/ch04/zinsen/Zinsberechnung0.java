@@ -4,30 +4,24 @@ public class Zinsberechnung0 {
     public static void main(String[] args) {
         double startkapital = 15000;
         double zinssatz = 3.5;
-        double laufzeit;
+        double laufzeit = 7;  // Laufzeit in Jahren
         double endkapital;
 
-        // Berechnung des Endkapitals
+        // Berechnung des Endkapitals mit Schleife unter Verwendung der Laufzeit-Variable
+        System.out.println("Startkapital: " + startkapital + " Euro");
+        System.out.println("Zinssatz: " + zinssatz + "%");
+        System.out.println("Laufzeit: " + (int)laufzeit + " Jahre");
         System.out.println();
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 1);
-        System.out.println(" Nach 1. Jahr: " + (int) endkapital + " Euro");
-
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 2);
-        System.out.println(" Nach 2. Jahr: " + (int) endkapital + " Euro");
-
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 3);
-        System.out.println(" Nach 3. Jahr: " + (int) endkapital + " Euro");
-
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 4);
-        System.out.println(" Nach 4. Jahr: " + (int) endkapital + " Euro");
-
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 5);
-        System.out.println(" Nach 5. Jahr: " + (int) endkapital + " Euro");
-
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 6);
-        System.out.println(" Nach 6. Jahr: " + (int) endkapital + " Euro");
-
-        endkapital = startkapital * Math.pow((1 + zinssatz / 100), 7);
-        System.out.println(" Nach 7. Jahr: " + (int) endkapital + " Euro");
+        
+        System.out.println("Entwicklung des Kapitals über die Zeit:");
+        for (int jahr = 1; jahr <= laufzeit; jahr++) {
+            endkapital = startkapital * Math.pow((1 + zinssatz / 100), jahr);
+            System.out.println(" Nach " + jahr + ". Jahr: " + (int) endkapital + " Euro");
+        }
+        
+        // Berechnung des Gesamtgewinns
+        double gewinn = startkapital * Math.pow((1 + zinssatz / 100), laufzeit) - startkapital;
+        System.out.println();
+        System.out.println("Gesamtgewinn nach " + (int)laufzeit + " Jahren: " + (int)gewinn + " Euro");
     }
 }

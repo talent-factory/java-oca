@@ -21,6 +21,14 @@ public class Aufgabe {
 
         int rows = readInt("Anzahl der Zeilen: ");
 
-        // TODO Your code goes here
+        // Dreieck mit geschachtelten Schleifen ausgeben
+        for (int i = 1; i <= rows; i++) {
+            // Innere Schleife zur Ausgabe der Sternchen pro Zeile
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            // Zeilenumbruch nach jeder Zeile
+            System.out.println();
+        }
     }
 } 

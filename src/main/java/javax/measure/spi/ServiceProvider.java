@@ -55,7 +55,6 @@ import java.util.stream.StreamSupport;
  * @version 2.2, November 16, 2020
  * @since 1.0
  */
-@SuppressWarnings("unused")
 public abstract class ServiceProvider {
     /**
      * Class name of JSR-330 annotation for naming a service provider.
@@ -275,7 +274,6 @@ public abstract class ServiceProvider {
      * but the filter task shall be used only if the name to search is non-null.
      * The comparator is used in all cases, for sorting providers with higher priority first.
      */
-    @SuppressWarnings("rawtypes")
     private static final class Selector implements Predicate<ServiceProvider>, Comparator<ServiceProvider> {
         /**
          * The name of the provider to search, or {@code null} if no filtering by name is applied.

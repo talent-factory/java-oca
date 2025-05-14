@@ -220,8 +220,11 @@ public class Length {
      * @return true, wenn diese Länge kleiner oder gleich ist, sonst false
      */
     public boolean isLessThanOrEqual(Length other) {
-        // TODO Muss noch implementiert werden
-        return true;
+        // Die andere Länge in diese Einheit umrechnen
+        Length otherConverted = other.to(this.unit);
+        
+        // Prüfen, ob dieser Wert kleiner oder gleich dem anderen Wert ist
+        return this.value <= otherConverted.getValue();
     }
 
     /**
@@ -257,8 +260,9 @@ public class Length {
      * @return Eine neue Length mit abgerundetem Wert
      */
     public Length floor() {
-        // TODO Muss noch implementiert werden
-        return new Length(this.value, this.unit);
+        // Math.floor rundet auf die nächste ganze Zahl ab
+        double flooredValue = Math.floor(this.value);
+        return new Length(flooredValue, this.unit);
     }
 
     /**
@@ -267,8 +271,9 @@ public class Length {
      * @return Eine neue Length mit aufgerundetem Wert
      */
     public Length ceil() {
-        // TODO Muss noch implementiert werden
-        return new Length(this.value, this.unit);
+        // Math.ceil rundet auf die nächste ganze Zahl auf
+        double ceiledValue = Math.ceil(this.value);
+        return new Length(ceiledValue, this.unit);
     }
 
     /**
@@ -279,9 +284,42 @@ public class Length {
      * @throws IllegalArgumentException wenn der String nicht korrekt formatiert ist
      */
     public static Length parse(String lengthString) {
-        // TODO Muss noch implementiert werden
-        return new Length(0, LengthUnit.METER);
-
+        if (lengthString == null || lengthString.trim().isEmpty()) {
+            throw new IllegalArgumentException("Der Längenstring darf nicht null oder leer sein");
+        }
+        
+        // String in Wert und Einheit aufteilen
+        String[] parts = lengthString.trim().split("\\s+", 2);
+        
+        if (parts.length != 2) {
+            throw new IllegalArgumentException("Ungültiges Format. Erwartet: 'Wert Einheit', z.B. '12.5 m'");
+        }
+        
+        try {
+            // Wert parsen
+            double value = Double.parseDouble(parts[0]);
+            
+            // Einheit parsen
+            String unitStr = parts[1].toLowerCase();
+            LengthUnit unit = null;
+            
+            // Einheit anhand der Abkürzung finden
+            for (LengthUnit u : LengthUnit.values()) {
+                if (u.getAbbreviation().equalsIgnoreCase(unitStr)) {
+                    unit = u;
+                    break;
+                }
+            }
+            
+            if (unit == null) {
+                throw new IllegalArgumentException("Unbekannte Einheit: " + unitStr);
+            }
+            
+            return new Length(value, unit);
+            
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Ungültiger Zahlenwert: " + parts[0], e);
+        }
     }
 
 }

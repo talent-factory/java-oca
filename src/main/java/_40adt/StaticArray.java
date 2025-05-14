@@ -34,7 +34,6 @@ import java.util.Iterator;
  *
  * @param <T> the type of elements held in this array
  */
-@SuppressWarnings("unused")
 public class StaticArray<T> implements Buffer<T> {
 
     Object[] array;

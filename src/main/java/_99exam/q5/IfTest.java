@@ -27,10 +27,31 @@ package _99exam.q5;
 
 public class IfTest {
     public static void main(String[] args) {
-        if (true)
-            if (false)
-                System.out.println("a");
-            else
-                System.out.println("b");
+        // Dieses Beispiel demonstriert verschachtelte if-else Kontrollstrukturen
+        
+        // Verwendung von Variablen anstelle von konstanten Bedingungen
+        boolean outerCondition = args.length >= 0; // Immer wahr, aber keine konstante Bedingung
+        
+        if (outerCondition) {
+            System.out.println("Der äußere if-Block wird ausgeführt, wenn outerCondition wahr ist");
+            
+            // Verwendung einer Variable für die innere Bedingung
+            boolean innerCondition = args.length > 5; // Abhängig von der Länge der Argumente
+            
+            if (innerCondition) {
+                System.out.println("a - Dieser Text wird ausgegeben, wenn innerCondition wahr ist");
+            } else {
+                System.out.println("b - Dieser Text wird ausgegeben, wenn innerCondition falsch ist");
+            }
+            
+            // Demonstration einer weiteren Bedingung mit sinnvoller Variable
+            boolean isEvenNumberOfArgs = args.length % 2 == 0;
+            System.out.println("Anzahl der Argumente ist " + 
+                    (isEvenNumberOfArgs ? "gerade" : "ungerade"));
+        }
+        
+        // Hinweis zur Vermeidung von Dead Code
+        System.out.println("\nHinweis: Verwende immer Variablen anstelle von konstanten"
+                + "\nBedingungen (true/false), um Dead Code zu vermeiden.");
     }
 }

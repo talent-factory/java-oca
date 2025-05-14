@@ -36,14 +36,23 @@ class EmployeeTest {
 
     @BeforeEach
     void setUp() {
-
+        // Initialisiere ein Employee-Objekt vor jedem Test
+        employee = new Employee();
     }
 
     @Test
     void testMultipleEmployees() {
-        employee = new Employee();
+        // employee wurde bereits in setUp() initialisiert
+        // Prüfe, ob die Mitarbeiternummer korrekt gesetzt wurde
+        assertEquals(1, employee.getEmployeeNumber(), "Die erste Mitarbeiternummer sollte 1 sein");
+        
+        // Erzeuge einen zweiten Mitarbeiter
         Employee employee2 = new Employee();
-        assertEquals(2, employee2.getEmployeeNumber());
+        assertEquals(2, employee2.getEmployeeNumber(), "Die zweite Mitarbeiternummer sollte 2 sein");
+        
+        // Vergleiche die beiden Mitarbeiter
+        assertNotEquals(employee.getEmployeeNumber(), employee2.getEmployeeNumber(), 
+                "Die Mitarbeiternummern sollten unterschiedlich sein");
     }
 
 }
