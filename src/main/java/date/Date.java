@@ -75,6 +75,16 @@ public class Date {
             case NOV:
                 if (day.getDay() == 31) return false;
                 break;
+                
+            case JAN:
+            case MAR:
+            case MAY:
+            case JUL:
+            case AUG:
+            case OCT:
+            case DEC:
+                // Diese Monate haben 31 Tage, also alle Tage von 1-31 sind gültig
+                break;
 
             case FEB:
                 if (day.getDay() <= 28) return true;

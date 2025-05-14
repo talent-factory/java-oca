@@ -63,6 +63,11 @@ public class TicTacToe {
                 case DRAW:
                     out.println("It's Draw! Bye!");
                     break;
+                case PLAYING:
+                    // Spiel läuft noch, nächster Spieler ist an der Reihe
+                    out.println("Nächster Spieler: " + 
+                        ((currentPlayer == Content.CROSS) ? "O" : "X"));
+                    break;
             }
 
             currentPlayer = (currentPlayer == Content.CROSS)

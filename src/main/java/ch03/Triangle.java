@@ -40,6 +40,7 @@ public class Triangle extends Figure {
 
         {
             double result = triangle.berechneHypothenus();
+            System.out.println("Erstes Dreieck - Hypotenuse: " + result);
             System.out.println(triangle);
         }
 
@@ -47,6 +48,7 @@ public class Triangle extends Figure {
             triangle.setA(4);
             triangle.setB(19);
             double result = triangle.berechneHypothenus();
+            System.out.println("Zweites Dreieck - Hypotenuse: " + result);
             System.out.println(triangle);
         }
 
