@@ -49,9 +49,8 @@ class HelloWorldTest {
 
     @Test
     void testMain() {
-        String[] args = new String[]{"Hello, World"};
-        HelloWorld.main(args);
-        assertEquals("Hello, World\n", outContent.toString());
+        HelloWorld.main(new String[]{});
+        assertEquals("Hello World!\n", outContent.toString());
     }
 
 }

@@ -40,7 +40,7 @@ public class HelloWorld {
      * @param args Argumente, die beim Aufruf übergeben wird
      */
     public static void main(String[] args) {
-        System.out.println(args[0]);
+        System.out.println("Hello World!");
     }
 
 }
