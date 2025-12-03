@@ -56,3 +56,5 @@ hs_err_pid*
 
 /docs/tutorials/*.pdf
 /docs/tutorials/javafx-tutorial.html
+
+.vscode/settings.json
